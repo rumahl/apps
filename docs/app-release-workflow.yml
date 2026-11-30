@@ -1,0 +1,41 @@
+# Template for a rumahl app repository. Copy it to
+# .github/workflows/notify-store.yml after the signing machine has uploaded
+# release.tar.gz to the GitHub release.
+name: Notify rumahl apps
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint a release bot token
+        uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+
+      - name: Dispatch the signed release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP: ${{ vars.APP_ID }}
+          VERSION: ${{ github.event.release.tag_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -n "$APP"
+          version="${VERSION#v}"
+          jq -n \
+            --arg app "$APP" \
+            --arg version "$version" \
+            --arg repository "$REPOSITORY" \
+            '{event_type: "app-release", client_payload: {app: $app, version: $version, repository: $repository}}' \
+            | gh api repos/rumahl/apps/dispatches --input -

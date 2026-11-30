@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "dev.karu.home",
+      "title": "Karu Home",
+      "version": "0.9.0",
+      "summary": "A calmer kind of smart home.",
+      "description": "Routines, rooms and the small things you check every day come together in one interface designed to feel at home. Karu Home keeps the overview quiet: weather, time, calendar and the state of your home at a glance.",
+      "publisher": "Karu",
+      "sourceUrl": "https://karu.kaimdt.dev",
+      "categories": [
+        "Home",
+        "Automation"
+      ],
+      "icon": "showcase/karu-home/icon.png",
+      "featured": true,
+      "runtime": "web",
+      "lifecycle": "always-on",
+      "releaseNotes": "First public preview. Overview, rooms, routines, appearance settings and a dark theme.",
+      "permissions": [
+        "Local network",
+        "Home devices"
+      ],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/karu-home/screenshots/1.jpg",
+        "showcase/karu-home/screenshots/2.jpg",
+        "showcase/karu-home/screenshots/3.jpg"
+      ],
+      "submittedBy": "Karu",
+      "status": "public"
+    },
+    {
+      "id": "dev.karu.admin",
+      "title": "Karu Admin",
+      "version": "0.4.0",
+      "summary": "Admin and management for rumahl OS and Karu Home.",
+      "description": "Karu Admin brings devices, users and home configuration into one place. It is still in development and not public yet.",
+      "publisher": "Karu",
+      "sourceUrl": "https://store.karu.kaimdt.dev",
+      "categories": [
+        "Utilities",
+        "Home"
+      ],
+      "icon": "showcase/karu-admin/icon.png",
+      "featured": false,
+      "runtime": "web",
+      "lifecycle": "on-demand",
+      "releaseNotes": "In development. Not public yet.",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [],
+      "submittedBy": "Karu",
+      "status": "in-development"
+    },
+    {
+      "id": "dev.karu.inspect",
+      "title": "Karu Inspect",
+      "version": "0.2.0",
+      "summary": "Network monitoring for your home.",
+      "description": "Karu Inspect watches traffic, devices and connections around your home. It is still in development and not public yet.",
+      "publisher": "Karu",
+      "sourceUrl": "https://store.karu.kaimdt.dev",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "icon": "showcase/karu-inspect/icon.png",
+      "featured": false,
+      "runtime": "web",
+      "lifecycle": "on-demand",
+      "releaseNotes": "In development. Not public yet.",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [],
+      "submittedBy": "Karu",
+      "status": "in-development"
+    },
+    {
+      "id": "app.homeassistant",
+      "title": "Home Assistant",
+      "version": "2026.11.3",
+      "summary": "Local home automation for lights, sensors and services.",
+      "description": "Home Assistant is an open-source home automation platform that puts local control and privacy first. Connect lights, sensors, media players and services from one local dashboard, and keep the automations in your home.",
+      "publisher": "Home Assistant",
+      "sourceUrl": "https://www.home-assistant.io/",
+      "categories": [
+        "Automation",
+        "Home"
+      ],
+      "icon": "showcase/home-assistant/icon.png",
+      "featured": true,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/home-assistant/screenshots/1.webp",
+        "showcase/home-assistant/screenshots/2.webp"
+      ],
+      "screenshotAspect": "portrait",
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.jellyfin",
+      "title": "Jellyfin",
+      "version": "12.4.0",
+      "summary": "Stream your films, shows, music and books from your own hardware.",
+      "description": "Jellyfin is a free software media system. Organise your films, shows, music and books, stream them to your devices and keep the library on hardware you control.",
+      "publisher": "Jellyfin",
+      "sourceUrl": "https://jellyfin.org/",
+      "categories": [
+        "Media"
+      ],
+      "icon": "showcase/jellyfin/icon.png",
+      "featured": true,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/jellyfin/screenshots/1.webp",
+        "showcase/jellyfin/screenshots/2.webp",
+        "showcase/jellyfin/screenshots/3.webp",
+        "showcase/jellyfin/screenshots/4.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.immich",
+      "title": "Immich",
+      "version": "3.4.2",
+      "summary": "A private home for your photos and videos.",
+      "description": "Immich backs up, organises and searches your photos and videos from your own hardware. Albums, faces, map views and a mobile upload flow keep a personal library independent of a cloud account.",
+      "publisher": "Immich",
+      "sourceUrl": "https://immich.app/",
+      "categories": [
+        "Files",
+        "Media"
+      ],
+      "icon": "showcase/immich/icon.png",
+      "featured": true,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/immich/screenshots/1.webp",
+        "showcase/immich/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.tailscale",
+      "title": "Tailscale",
+      "version": "1.104.7",
+      "summary": "Connect your devices securely with a zero-config mesh network.",
+      "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
+      "publisher": "Tailscale",
+      "sourceUrl": "https://tailscale.com/",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "icon": "showcase/tailscale/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/tailscale/screenshots/1.webp",
+        "showcase/tailscale/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.adguardhome",
+      "title": "AdGuard Home",
+      "version": "1.0.0",
+      "summary": "Network-wide privacy protection for your home.",
+      "description": "AdGuard Home is a network-wide DNS filter. Block ads and trackers, inspect query logs and keep the filtering policy on your own hardware.",
+      "publisher": "AdGuard",
+      "sourceUrl": "https://adguard.com/adguard-home/overview.html",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "icon": "showcase/adguard-home/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/adguard-home/screenshots/1.webp",
+        "showcase/adguard-home/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.pihole",
+      "title": "Pi-hole",
+      "version": "6.6.0",
+      "summary": "Network-wide ad blocking and DNS control.",
+      "description": "Pi-hole is a network-wide DNS sinkhole. Block ads and trackers for every device on your network, inspect queries and keep the filtering policy on your own hardware.",
+      "publisher": "Pi-hole",
+      "sourceUrl": "https://pi-hole.net/",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "icon": "showcase/pi-hole/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/pi-hole/screenshots/1.png",
+        "showcase/pi-hole/screenshots/2.png"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.nginxproxymanager",
+      "title": "Nginx Proxy Manager",
+      "version": "2.17.1",
+      "summary": "Publish self-hosted services with managed TLS.",
+      "description": "Nginx Proxy Manager puts a clean interface in front of Nginx. Publish self-hosted services, manage proxy hosts and request TLS certificates from one dashboard.",
+      "publisher": "Nginx Proxy Manager",
+      "sourceUrl": "https://nginxproxymanager.com/",
+      "categories": [
+        "Networking",
+        "Tools"
+      ],
+      "icon": "showcase/nginx-proxy-manager/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/nginx-proxy-manager/screenshots/1.png",
+        "showcase/nginx-proxy-manager/screenshots/2.png"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.hermesagent",
+      "title": "Hermes Agent",
+      "version": "0.23.5",
+      "summary": "A self-hosted AI agent with memory and skills.",
+      "description": "Hermes Agent is a self-hosted AI agent by Nous Research. It keeps memory across sessions, builds reusable skills and connects to local or hosted model providers while the workspace stays on your hardware.",
+      "publisher": "Nous Research",
+      "sourceUrl": "https://hermes-agent.nousresearch.com/",
+      "categories": [
+        "AI",
+        "Productivity"
+      ],
+      "icon": "showcase/hermes-agent/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/hermes-agent/screenshots/1.png",
+        "showcase/hermes-agent/screenshots/2.png"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.ollama",
+      "title": "Ollama",
+      "version": "0.40.19",
+      "summary": "Run language models on your own hardware.",
+      "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
+      "publisher": "Ollama",
+      "sourceUrl": "https://ollama.com/",
+      "categories": [
+        "AI"
+      ],
+      "icon": "showcase/ollama/icon.png",
+      "featured": true,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/ollama/screenshots/1.webp",
+        "showcase/ollama/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.openwebui",
+      "title": "Open WebUI",
+      "version": "0.13.5",
+      "summary": "A local-first chat workspace for your models.",
+      "description": "Open WebUI is a local-first chat interface for Ollama and OpenAI-compatible models. Conversations, prompts and documents stay on your server, with a familiar workspace for models and tools.",
+      "publisher": "Open WebUI",
+      "sourceUrl": "https://openwebui.com/",
+      "categories": [
+        "AI",
+        "Productivity"
+      ],
+      "icon": "showcase/open-webui/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/open-webui/screenshots/1.webp",
+        "showcase/open-webui/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.paperlessngx",
+      "title": "Paperless-ngx",
+      "version": "3.5.1",
+      "summary": "Organise and search your documents locally.",
+      "description": "Paperless-ngx scans, indexes and archives documents on your own server. Tags, correspondents, document types and full-text search make a paper archive searchable without a cloud service.",
+      "publisher": "Paperless-ngx",
+      "sourceUrl": "https://docs.paperless-ngx.com/",
+      "categories": [
+        "Productivity",
+        "Files"
+      ],
+      "icon": "showcase/paperless-ngx/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/paperless-ngx/screenshots/1.webp",
+        "showcase/paperless-ngx/screenshots/2.webp",
+        "showcase/paperless-ngx/screenshots/3.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    },
+    {
+      "id": "app.nextcloud",
+      "title": "Nextcloud",
+      "version": "35.0.3",
+      "summary": "A self-hosted productivity platform for files, calendars and contacts.",
+      "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
+      "publisher": "Nextcloud GmbH",
+      "sourceUrl": "https://nextcloud.com/",
+      "categories": [
+        "Files",
+        "Productivity"
+      ],
+      "icon": "showcase/nextcloud/icon.png",
+      "featured": true,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/nextcloud/screenshots/1.webp",
+        "showcase/nextcloud/screenshots/2.webp",
+        "showcase/nextcloud/screenshots/3.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public"
+    }
+  ]
+}

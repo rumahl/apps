@@ -1,0 +1,64 @@
+name: Theme submission
+description: Request a theme submission or update for the same public store as apps.
+title: "[Theme] "
+labels: ["submission", "theme"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Themes use the same public store and review workflow as apps. Do not paste private keys or credentials.
+  - type: input
+    id: theme-id
+    attributes:
+      label: Theme ID
+      placeholder: com.example.paper
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      placeholder: Example Studio
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Source or package URL
+      placeholder: https://github.com/example/theme
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences for the store listing.
+      maxlength: 600
+    validations:
+      required: true
+  - type: input
+    id: modes
+    attributes:
+      label: Modes
+      description: Comma-separated light, dark.
+      placeholder: light, dark
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The theme is self-contained and has no remote fonts, images, styles or network calls.
+          required: true
+        - label: The preview is a real screenshot of the theme.
+          required: true
+        - label: I own or maintain this theme and can respond to security reports.
+          required: true

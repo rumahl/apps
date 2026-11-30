@@ -1,0 +1,80 @@
+name: Repository updater
+
+# Imports a signed release from an app's own repository, like the Home
+# Assistant apps repository updater. The bot never signs and never fetches a
+# caller-supplied URL: store.config.json names the source repository and the
+# fixed release asset.
+on:
+  repository_dispatch:
+    types: [app-release]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App id (for example app.pihole)
+        required: true
+      version:
+        description: Signed release version (for example 6.6.0)
+        required: true
+      repository:
+        description: Source repository (must match store.config.json)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-updater
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP: ${{ github.event.client_payload.app || github.event.inputs.app }}
+      VERSION: ${{ github.event.client_payload.version || github.event.inputs.version }}
+      REPOSITORY: ${{ github.event.client_payload.repository || github.event.inputs.repository }}
+      GH_TOKEN: ${{ secrets.UPDATER_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import signed release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$APP" ] || [ -z "$VERSION" ]; then
+            echo "The dispatch payload needs app and version." >&2
+            exit 1
+          fi
+          node scripts/import-release.mjs --app "$APP" --version "$VERSION" --repository "$REPOSITORY"
+
+      - name: Validate the imported release
+        run: node scripts/validate.mjs
+
+      - name: Commit imported release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- apps)" ]; then
+            echo "No imported files to commit."
+            exit 0
+          fi
+          git config user.name "rumahl repository bot"
+          git config user.email "catalog@rumahl.com"
+          git add apps
+          git commit -m "feat(apps): add ${APP} ${VERSION}"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            sleep 5
+          done
+          echo "Pushing the imported release failed after three attempts." >&2
+          exit 1

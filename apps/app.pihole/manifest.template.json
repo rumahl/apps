@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "publisherId": "com.rumahl",
+  "app": {
+    "appId": "app.pihole",
+    "version": "6.6.0",
+    "displayName": "Pi-hole",
+    "runtime": {
+      "kind": "container",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/pihole/pihole@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778",
+          "environment": [
+            {
+              "name": "TZ",
+              "value": "UTC"
+            },
+            {
+              "name": "WEBPASSWORD",
+              "secret": "web-password"
+            },
+            {
+              "name": "FTLCONF_dns_listeningMode",
+              "value": "all"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "etc",
+              "path": "/etc/pihole"
+            },
+            {
+              "name": "dnsmasq",
+              "path": "/etc/dnsmasq.d"
+            }
+          ],
+          "ports": [
+            {
+              "container": 53,
+              "host": 53,
+              "protocol": "udp"
+            },
+            {
+              "container": 53,
+              "host": 53,
+              "protocol": "tcp"
+            },
+            {
+              "container": 80,
+              "host": 80,
+              "protocol": "tcp"
+            }
+          ],
+          "capabilities": [
+            "NET_BIND_SERVICE"
+          ],
+          "user": "image",
+          "readOnlyRootfs": false
+        }
+      ],
+      "entrypoints": [
+        {
+          "id": "main",
+          "kind": "endpoint",
+          "service": "main",
+          "endpoint": "web",
+          "protocol": "http",
+          "port": 80,
+          "path": "/admin",
+          "health": "/admin"
+        }
+      ]
+    },
+    "lifecycle": "always-on",
+    "permissions": [
+      {
+        "id": "com.rumahl.os.network",
+        "scope": "user-selected",
+        "required": true,
+        "reason": "Connect to the services and devices this app manages."
+      }
+    ]
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "storeVersion": 1,
+  "name": "rumahl Apps",
+  "description": "Signed apps and themes for rumahl OS. Public catalog, package storage and review workflow.",
+  "apps": [
+    {
+      "id": "app.adguardhome",
+      "title": "AdGuard Home",
+      "version": "1.0.0",
+      "summary": "Network-wide privacy protection for your home.",
+      "description": "AdGuard Home is a network-wide DNS filter. Block ads and trackers, inspect query logs and keep the filtering policy on your own hardware.",
+      "releaseNotes": "",
+      "publisher": "AdGuard",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.adguardhome/1.0.0.package.json",
+      "sourceUrl": "https://adguard.com/adguard-home/overview.html",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.adguardhome/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.adguardhome/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.adguardhome/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "app.hermesagent",
+      "title": "Hermes Agent",
+      "version": "0.23.5",
+      "summary": "A self-hosted AI agent with memory and skills.",
+      "description": "Hermes Agent is a self-hosted AI agent by Nous Research. It keeps memory across sessions, builds reusable skills and connects to local or hosted model providers while the workspace stays on your hardware.",
+      "releaseNotes": "",
+      "publisher": "Nous Research",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.hermesagent/0.23.5.package.json",
+      "sourceUrl": "https://hermes-agent.nousresearch.com/",
+      "categories": [
+        "AI",
+        "Productivity"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.hermesagent/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.hermesagent/assets/screenshot-1.png",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.hermesagent/assets/screenshot-2.png"
+      ]
+    },
+    {
+      "id": "app.homeassistant",
+      "title": "Home Assistant",
+      "version": "2026.11.3",
+      "summary": "Local home automation for lights, sensors and services.",
+      "description": "Home Assistant is an open-source home automation platform that puts local control and privacy first. Connect lights, sensors, media players and services from one local dashboard, and keep the automations in your home.",
+      "releaseNotes": "",
+      "publisher": "Home Assistant",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.homeassistant/2026.11.3.package.json",
+      "sourceUrl": "https://www.home-assistant.io/",
+      "categories": [
+        "Automation",
+        "Home"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "screenshotAspect": "portrait",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.homeassistant/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.homeassistant/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.homeassistant/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "app.immich",
+      "title": "Immich",
+      "version": "3.4.2",
+      "summary": "A private home for your photos and videos.",
+      "description": "Immich backs up, organises and searches your photos and videos from your own hardware. Albums, faces, map views and a mobile upload flow keep a personal library independent of a cloud account.",
+      "releaseNotes": "",
+      "publisher": "Immich",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich/3.4.2.package.json",
+      "sourceUrl": "https://immich.app/",
+      "categories": [
+        "Files",
+        "Media"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "app.jellyfin",
+      "title": "Jellyfin",
+      "version": "12.4.0",
+      "summary": "Stream your films, shows, music and books from your own hardware.",
+      "description": "Jellyfin is a free software media system. Organise your films, shows, music and books, stream them to your devices and keep the library on hardware you control.",
+      "releaseNotes": "",
+      "publisher": "Jellyfin",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.jellyfin/12.4.0.package.json",
+      "sourceUrl": "https://jellyfin.org/",
+      "categories": [
+        "Media"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-2.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-3.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-4.webp"
+      ]
+    },
+    {
+      "id": "app.nextcloud",
+      "title": "Nextcloud",
+      "version": "35.0.3",
+      "summary": "A self-hosted productivity platform for files, calendars and contacts.",
+      "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
+      "releaseNotes": "",
+      "publisher": "Nextcloud GmbH",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.nextcloud/35.0.3.package.json",
+      "sourceUrl": "https://nextcloud.com/",
+      "categories": [
+        "Files",
+        "Productivity"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/screenshot-2.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/screenshot-3.webp"
+      ]
+    },
+    {
+      "id": "app.nginxproxymanager",
+      "title": "Nginx Proxy Manager",
+      "version": "2.17.1",
+      "summary": "Publish self-hosted services with managed TLS.",
+      "description": "Nginx Proxy Manager puts a clean interface in front of Nginx. Publish self-hosted services, manage proxy hosts and request TLS certificates from one dashboard.",
+      "releaseNotes": "",
+      "publisher": "Nginx Proxy Manager",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.nginxproxymanager/2.17.1.package.json",
+      "sourceUrl": "https://nginxproxymanager.com/",
+      "categories": [
+        "Networking",
+        "Tools"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nginxproxymanager/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nginxproxymanager/assets/screenshot-1.png",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nginxproxymanager/assets/screenshot-2.png"
+      ]
+    },
+    {
+      "id": "app.ollama",
+      "title": "Ollama",
+      "version": "0.40.19",
+      "summary": "Run language models on your own hardware.",
+      "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
+      "releaseNotes": "",
+      "publisher": "Ollama",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.ollama/0.40.19.package.json",
+      "sourceUrl": "https://ollama.com/",
+      "categories": [
+        "AI"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.ollama/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.ollama/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.ollama/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "app.openwebui",
+      "title": "Open WebUI",
+      "version": "0.13.5",
+      "summary": "A local-first chat workspace for your models.",
+      "description": "Open WebUI is a local-first chat interface for Ollama and OpenAI-compatible models. Conversations, prompts and documents stay on your server, with a familiar workspace for models and tools.",
+      "releaseNotes": "",
+      "publisher": "Open WebUI",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.openwebui/0.13.5.package.json",
+      "sourceUrl": "https://openwebui.com/",
+      "categories": [
+        "AI",
+        "Productivity"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.openwebui/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.openwebui/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.openwebui/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "app.paperlessngx",
+      "title": "Paperless-ngx",
+      "version": "3.5.1",
+      "summary": "Organise and search your documents locally.",
+      "description": "Paperless-ngx scans, indexes and archives documents on your own server. Tags, correspondents, document types and full-text search make a paper archive searchable without a cloud service.",
+      "releaseNotes": "",
+      "publisher": "Paperless-ngx",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.paperlessngx/3.5.1.package.json",
+      "sourceUrl": "https://docs.paperless-ngx.com/",
+      "categories": [
+        "Productivity",
+        "Files"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/screenshot-2.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/screenshot-3.webp"
+      ]
+    },
+    {
+      "id": "app.pihole",
+      "title": "Pi-hole",
+      "version": "6.6.0",
+      "summary": "Network-wide ad blocking and DNS control.",
+      "description": "Pi-hole is a network-wide DNS sinkhole. Block ads and trackers for every device on your network, inspect queries and keep the filtering policy on your own hardware.",
+      "releaseNotes": "",
+      "publisher": "Pi-hole",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.pihole/6.6.0.package.json",
+      "sourceUrl": "https://pi-hole.net/",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.pihole/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.pihole/assets/screenshot-1.png",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.pihole/assets/screenshot-2.png"
+      ]
+    },
+    {
+      "id": "app.tailscale",
+      "title": "Tailscale",
+      "version": "1.104.7",
+      "summary": "Connect your devices securely with a zero-config mesh network.",
+      "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
+      "releaseNotes": "",
+      "publisher": "Tailscale",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.tailscale/1.104.7.package.json",
+      "sourceUrl": "https://tailscale.com/",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.tailscale/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.tailscale/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.tailscale/assets/screenshot-2.webp"
+      ]
+    }
+  ],
+  "themes": [],
+  "showcase": [
+    {
+      "id": "dev.karu.home",
+      "title": "Karu Home",
+      "version": "0.9.0",
+      "summary": "A calmer kind of smart home.",
+      "description": "Routines, rooms and the small things you check every day come together in one interface designed to feel at home. Karu Home keeps the overview quiet: weather, time, calendar and the state of your home at a glance.",
+      "releaseNotes": "First public preview. Overview, rooms, routines, appearance settings and a dark theme.",
+      "publisher": "Karu",
+      "submittedBy": "Karu",
+      "sourceUrl": "https://karu.kaimdt.dev/",
+      "packageUrl": "https://karu.kaimdt.dev/",
+      "categories": [
+        "Home",
+        "Automation"
+      ],
+      "permissions": [
+        "Local network",
+        "Home devices"
+      ],
+      "featured": true,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "web",
+      "lifecycle": "always-on",
+      "status": "public",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-home/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-home/screenshots/1.jpg",
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-home/screenshots/2.jpg",
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-home/screenshots/3.jpg"
+      ],
+      "showcase": true
+    },
+    {
+      "id": "dev.karu.admin",
+      "title": "Karu Admin",
+      "version": "0.4.0",
+      "summary": "Admin and management for rumahl OS and Karu Home.",
+      "description": "Karu Admin brings devices, users and home configuration into one place. It is still in development and not public yet.",
+      "releaseNotes": "In development. Not public yet.",
+      "publisher": "Karu",
+      "submittedBy": "Karu",
+      "sourceUrl": "https://store.karu.kaimdt.dev/",
+      "packageUrl": "https://store.karu.kaimdt.dev/",
+      "categories": [
+        "Utilities",
+        "Home"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "web",
+      "lifecycle": "on-demand",
+      "status": "in-development",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-admin/icon.png",
+      "screenshots": [],
+      "showcase": true
+    },
+    {
+      "id": "dev.karu.inspect",
+      "title": "Karu Inspect",
+      "version": "0.2.0",
+      "summary": "Network monitoring for your home.",
+      "description": "Karu Inspect watches traffic, devices and connections around your home. It is still in development and not public yet.",
+      "releaseNotes": "In development. Not public yet.",
+      "publisher": "Karu",
+      "submittedBy": "Karu",
+      "sourceUrl": "https://store.karu.kaimdt.dev/",
+      "packageUrl": "https://store.karu.kaimdt.dev/",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "web",
+      "lifecycle": "on-demand",
+      "status": "in-development",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-inspect/icon.png",
+      "screenshots": [],
+      "showcase": true
+    }
+  ],
+  "editorial": {
+    "hero": {
+      "eyebrow": "App Store",
+      "title": "The App Store for rumahl OS.",
+      "summary": "Self-hosted apps, curated and submitted by rumahl.",
+      "cta": "Browse apps",
+      "target": "featured",
+      "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/jellyfin/screenshots/1.webp"
+    },
+    "featured": [
+      "app.homeassistant",
+      "app.jellyfin",
+      "app.immich",
+      "app.nextcloud",
+      "app.ollama"
+    ],
+    "popular": [
+      "app.homeassistant",
+      "app.jellyfin",
+      "app.immich",
+      "app.nextcloud"
+    ],
+    "recent": [
+      "app.openwebui",
+      "app.hermesagent",
+      "app.pihole",
+      "app.nginxproxymanager"
+    ],
+    "feature": {
+      "eyebrow": "Your private cloud",
+      "title": "Make your data feel at home.",
+      "summary": "Photos, documents, media and everyday tools on your own hardware.",
+      "cta": "Browse apps",
+      "target": "All Apps",
+      "appIds": [
+        "app.immich",
+        "app.nextcloud",
+        "app.paperlessngx",
+        "app.jellyfin",
+        "app.homeassistant",
+        "app.ollama"
+      ]
+    },
+    "collections": [
+      {
+        "id": "home",
+        "title": "A better home server",
+        "summary": "Core apps for a capable, private home.",
+        "category": "All Apps",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/home-assistant/screenshots/1.webp"
+      },
+      {
+        "id": "data",
+        "title": "Your data, your rules",
+        "summary": "Files, photos, documents and media on your own hardware.",
+        "category": "Files",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/nextcloud/screenshots/1.webp"
+      },
+      {
+        "id": "network",
+        "title": "A quieter network",
+        "summary": "Filtering, DNS and access for every device.",
+        "category": "Networking",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/adguard-home/screenshots/1.webp"
+      }
+    ]
+  },
+  "showcaseEditorial": {
+    "hero": {
+      "eyebrow": "App Store",
+      "title": "The App Store for rumahl OS.",
+      "summary": "Self-hosted apps, curated and submitted by rumahl.",
+      "cta": "Browse apps",
+      "target": "featured",
+      "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/jellyfin/screenshots/1.webp"
+    },
+    "featured": [
+      "dev.karu.home"
+    ],
+    "popular": [
+      "dev.karu.home"
+    ],
+    "recent": [
+      "dev.karu.admin",
+      "dev.karu.inspect"
+    ],
+    "feature": {
+      "eyebrow": "Your private cloud",
+      "title": "Make your data feel at home.",
+      "summary": "Photos, documents, media and everyday tools on your own hardware.",
+      "cta": "Browse apps",
+      "target": "All Apps",
+      "appIds": [
+        "dev.karu.home"
+      ]
+    },
+    "collections": [
+      {
+        "id": "home",
+        "title": "A better home server",
+        "summary": "Core apps for a capable, private home.",
+        "category": "All Apps",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/home-assistant/screenshots/1.webp"
+      },
+      {
+        "id": "data",
+        "title": "Your data, your rules",
+        "summary": "Files, photos, documents and media on your own hardware.",
+        "category": "Files",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/nextcloud/screenshots/1.webp"
+      },
+      {
+        "id": "network",
+        "title": "A quieter network",
+        "summary": "Filtering, DNS and access for every device.",
+        "category": "Networking",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/adguard-home/screenshots/1.webp"
+      }
+    ]
+  }
+}

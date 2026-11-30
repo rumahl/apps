@@ -1,0 +1,154 @@
+name: Store bot
+
+# Runs after "Validate submissions" completes. It uses the workflow_run event,
+# so it can write labels and comments for fork pull requests without executing
+# any code from the pull request (the validation itself stays read-only).
+on:
+  workflow_run:
+    workflows: ["Validate submissions"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: store-bot-${{ github.event.workflow_run.pull_requests[0].number || github.event.workflow_run.head_sha || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish report and labels
+        uses: actions/github-script@v7
+        env:
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        with:
+          script: |
+            const marker = "<!-- rumahl-store-bot -->";
+            const {owner, repo} = context.repo;
+            const conclusion = process.env.CONCLUSION;
+            const runUrl = process.env.RUN_URL;
+            const headSha = process.env.HEAD_SHA;
+            if (!headSha) return;
+
+            // workflow_run.pull_requests is empty for some fork runs; fall back
+            // to the open pull request for this head commit.
+            let number = context.payload.workflow_run.pull_requests?.[0]?.number;
+            if (!number) {
+              const {data: pulls} = await github.rest.pulls.list({owner, repo, state: "open", per_page: 100});
+              number = pulls.find((pull) => pull.head.sha === headSha)?.number;
+            }
+            if (!number) {
+              core.notice("No open pull request for this validation run.");
+              return;
+            }
+
+            const {data: pr} = await github.rest.pulls.get({owner, repo, pull_number: number});
+            if (pr.draft) {
+              core.notice("Draft pull request; the bot reports after it is ready for review.");
+              return;
+            }
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: number, per_page: 100
+            });
+            const changed = files.map((file) => file.filename);
+            const apps = [...new Set(changed.filter((file) => file.startsWith("apps/"))
+              .map((file) => file.split("/")[1]).filter(Boolean))].sort();
+            const themes = [...new Set(changed.filter((file) => file.startsWith("themes/"))
+              .map((file) => file.split("/")[1]).filter(Boolean))].sort();
+            const trust = changed.includes("trust/trust-store.json");
+            const tooling = changed.some((file) => file.startsWith("scripts/") || file.startsWith(".github/")
+              || file === "store.config.json" || file === "package.json");
+            const generated = changed.some((file) => /^(store\.json|packages\/|theme-packages\/)/.test(file));
+            const docs = changed.length > 0 && changed.every((file) => /(\.md|\.txt)$/.test(file) || file.startsWith("docs/"));
+            const passed = conclusion === "success";
+            const pending = !["success", "failure", "cancelled", "timed_out", "action_required", "stale"].includes(conclusion);
+            const items = (values) => values.length ? values.map((value) => `\`${value}\``).join(", ") : "—";
+
+            const lines = [
+              marker,
+              "## Store bot",
+              "",
+              `**Validation:** ${pending ? "⏳ running" : passed ? "✅ passed" : "❌ failed"} ([run](${runUrl}))`,
+              `**Apps:** ${items(apps)}`,
+              `**Themes:** ${items(themes)}`,
+              `**Trust store:** ${trust ? "changed — a maintainer must review the key and add `security-approved`" : "unchanged"}`,
+              `**Tooling:** ${tooling ? "validator/workflow changes — `security-approved` required" : "unchanged"}`,
+              `**Generated files:** ${generated ? "edited in this PR — remove `store.json`, `packages/` and `theme-packages/`; the catalog bot regenerates them on main" : "none"}`,
+              "",
+            ];
+            if (pending) {
+              lines.push("The report updates when validation finishes.");
+            } else if (!passed) {
+              lines.push("Open the validation run for the exact error, push a fix, and the report updates automatically.");
+            } else if (trust) {
+              lines.push("A maintainer comments `/bot merge` after adding `security-approved`.");
+            } else {
+              lines.push("A maintainer comments `/bot merge` to enable auto-merge once every required check passes.");
+            }
+            const body = lines.join("\n");
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: number, per_page: 100
+            });
+            const existing = comments.find((comment) =>
+              comment.user?.login === "github-actions[bot]" && comment.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({owner, repo, comment_id: existing.id, body});
+            } else {
+              await github.rest.issues.createComment({owner, repo, issue_number: number, body});
+            }
+
+            const managed = new Set([
+              "app", "theme", "trust-review", "tooling-review", "generated-files", "documentation",
+              "validation-passed", "validation-failed"
+            ]);
+            const wanted = new Set();
+            if (apps.length) wanted.add("app");
+            if (themes.length) wanted.add("theme");
+            if (trust) wanted.add("trust-review");
+            if (tooling) wanted.add("tooling-review");
+            if (generated) wanted.add("generated-files");
+            if (docs) wanted.add("documentation");
+            if (!pending) wanted.add(passed ? "validation-passed" : "validation-failed");
+
+            const ensure = async (name) => {
+              try { await github.rest.issues.getLabel({owner, repo, name}); }
+              catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({
+                  owner, repo, name,
+                  color: name === "validation-failed" ? "d73a4a"
+                    : name === "validation-passed" ? "0e8a16"
+                    : name === "trust-review" ? "fbca04" : "ededed",
+                  description: "Managed by the rumahl store bot"
+                }).catch((createError) => { if (createError.status !== 422) throw createError; });
+              }
+            };
+            for (const name of wanted) await ensure(name);
+            const current = new Set((pr.labels ?? []).map((label) => label.name));
+            const add = [...wanted].filter((name) => !current.has(name));
+            const remove = [...current].filter((name) => managed.has(name) && !wanted.has(name));
+            if (add.length) {
+              await github.rest.issues.addLabels({owner, repo, issue_number: number, labels: add});
+            }
+            for (const name of remove) {
+              await github.rest.issues.removeLabel({owner, repo, issue_number: number, name}).catch(() => {});
+            }
+
+            core.summary
+              .addHeading("Store bot")
+              .addTable([
+                [{data: "Validation", header: true}, {data: passed ? "passed" : pending ? "running" : "failed", header: false}],
+                [{data: "Apps", header: true}, {data: apps.join(", ") || "—", header: false}],
+                [{data: "Trust", header: true}, {data: trust ? "review required" : "unchanged", header: false}],
+              ])
+              .write();

@@ -1,0 +1,111 @@
+name: Store health
+
+# Watches the published catalog and storefront. Opens one issue while a target
+# is failing and closes it after recovery, so Cloudflare 5xx and an empty
+# catalog do not go unnoticed.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe catalog and storefront
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const title = "[bot] Store health check failing";
+            const label = "store-health";
+            const targets = [
+              {id: "store-catalog", url: "https://store.rumahl.com/api/catalog", kind: "catalog"},
+              {id: "raw-catalog", url: "https://raw.githubusercontent.com/rumahl/apps/main/store.json", kind: "catalog"},
+              {id: "store-health", url: "https://store.rumahl.com/api/health", kind: "health"},
+            ];
+            const results = [];
+            for (const target of targets) {
+              const started = Date.now();
+              try {
+                const response = await fetch(target.url, {
+                  headers: {accept: "application/json", "user-agent": "rumahl-store-health"},
+                  signal: AbortSignal.timeout(15_000),
+                });
+                const text = await response.text();
+                let value = null;
+                try { value = JSON.parse(text); } catch { /* reported below */ }
+                let ok = response.ok;
+                let detail = `HTTP ${response.status}`;
+                if (ok && target.kind === "catalog") {
+                  ok = value?.storeVersion === 1 && Array.isArray(value.apps) && value.apps.length > 0;
+                  detail = ok
+                    ? `HTTP ${response.status} · ${value.apps.length} app(s)`
+                    : `HTTP ${response.status} · invalid or empty catalog`;
+                } else if (ok && target.kind === "health") {
+                  ok = value?.status === "ok" && value?.catalogConfigured === true;
+                  detail = ok ? "HTTP 200 · catalog configured" : `HTTP ${response.status} · catalog not configured`;
+                }
+                results.push({...target, ok, detail, ms: Date.now() - started});
+              } catch (error) {
+                results.push({...target, ok: false, detail: String(error?.name === "TimeoutError" ? "timeout" : error?.message ?? error).slice(0, 300), ms: Date.now() - started});
+              }
+            }
+            const failed = results.filter((result) => !result.ok);
+            const summary = results.map((result) =>
+              `- ${result.ok ? "✅" : "❌"} **${result.id}** — ${result.detail}`).join("\n");
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+
+            const ensureLabel = async () => {
+              try { await github.rest.issues.getLabel({owner, repo, name: label}); }
+              catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({
+                  owner, repo, name: label, color: "b60205",
+                  description: "Opened by the store health workflow"
+                }).catch((createError) => { if (createError.status !== 422) throw createError; });
+              }
+            };
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: "open", labels: label, per_page: 100
+            });
+            const existing = open.find((issue) => issue.title === title);
+            const body = [
+              "The scheduled store health check is failing.",
+              "",
+              summary,
+              "",
+              `Workflow run: ${run}`,
+              `Checked: ${new Date().toISOString()}`,
+            ].join("\n");
+
+            if (failed.length === 0) {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: existing.number,
+                  body: `Recovered.\n\n${summary}`
+                });
+                await github.rest.issues.update({
+                  owner, repo, issue_number: existing.number, state: "closed"
+                });
+              }
+              core.summary.addHeading("Store health").addRaw(summary).write();
+              return;
+            }
+
+            await ensureLabel();
+            if (existing) {
+              await github.rest.issues.update({
+                owner, repo, issue_number: existing.number, body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner, repo, title, body, labels: [label]
+              });
+            }
+            core.setFailed(`${failed.length} store target(s) failing`);
+            core.summary.addHeading("Store health").addRaw(summary).write();

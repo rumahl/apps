@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://rumahl.com/security
+    about: Report vulnerabilities privately, never in a public issue.
+  - name: rumahl developer documentation
+    url: https://rumahl.dev/
+    about: Package format, store contract and runtime status.

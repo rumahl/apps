@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "publisherId": "com.rumahl",
+  "app": {
+    "appId": "app.hermesagent",
+    "version": "0.23.5",
+    "displayName": "Hermes Agent",
+    "runtime": {
+      "kind": "container",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/nousresearch/hermes-agent@sha256:bc79a80fc9cb97521f4380c5d5b2ad88e2469e50fc1d5027339bbb42cc206854",
+          "environment": [
+            {
+              "name": "TZ",
+              "value": "UTC"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "data",
+              "path": "/opt/data"
+            }
+          ],
+          "user": "image",
+          "readOnlyRootfs": false
+        }
+      ],
+      "entrypoints": [
+        {
+          "id": "main",
+          "kind": "endpoint",
+          "service": "main",
+          "endpoint": "web",
+          "protocol": "http",
+          "port": 9119,
+          "path": "/",
+          "health": "/"
+        }
+      ]
+    },
+    "lifecycle": "always-on",
+    "permissions": [
+      {
+        "id": "com.rumahl.os.network",
+        "scope": "user-selected",
+        "required": true,
+        "reason": "Connect to the services and devices this app manages."
+      }
+    ]
+  }
+}

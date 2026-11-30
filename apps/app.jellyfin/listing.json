@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "app.jellyfin",
+  "title": "Jellyfin",
+  "summary": "Stream your films, shows, music and books from your own hardware.",
+  "description": "Jellyfin is a free software media system. Organise your films, shows, music and books, stream them to your devices and keep the library on hardware you control.",
+  "publisher": "Jellyfin",
+  "publisherId": "com.rumahl",
+  "release": "12.4.0",
+  "categories": [
+    "Media"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp",
+    "assets/screenshot-3.webp",
+    "assets/screenshot-4.webp"
+  ],
+  "featured": true,
+  "permissions": [],
+  "source": "https://jellyfin.org/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl"
+}

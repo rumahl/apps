@@ -1,0 +1,77 @@
+name: Store bot merge
+
+# A maintainer comments `/bot merge` on a pull request. The bot enables GitHub
+# auto-merge, so the merge still waits for every required check. New publisher
+# keys additionally need the `security-approved` label.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  merge:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/bot merge')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable auto-merge
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const number = context.payload.issue.number;
+            const comment = context.payload.comment;
+            const allowed = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+            const reply = async (body) => github.rest.issues.createComment({
+              owner, repo, issue_number: number, body
+            });
+
+            if (!allowed.has(comment.author_association)) {
+              await github.rest.reactions.createForIssueComment({
+                owner, repo, comment_id: comment.id, content: "-1"
+              }).catch(() => {});
+              await reply("Only repository maintainers can use `/bot merge`.");
+              return;
+            }
+
+            const {data: pr} = await github.rest.pulls.get({owner, repo, pull_number: number});
+            if (pr.state !== "open") {
+              await reply("This pull request is not open.");
+              return;
+            }
+            if (pr.draft) {
+              await reply("Mark the pull request ready for review first.");
+              return;
+            }
+            const labels = new Set((context.payload.issue.labels ?? []).map((label) => label.name));
+            if (!labels.has("validation-passed") || labels.has("validation-failed")) {
+              await reply("The latest validation has not passed. Push a fix and wait for the store bot report.");
+              return;
+            }
+            if (labels.has("generated-files")) {
+              await reply("Remove `store.json`, `packages/` and `theme-packages/` from this pull request; the catalog bot regenerates them on main.");
+              return;
+            }
+            if ((labels.has("trust-review") || labels.has("tooling-review")) && !labels.has("security-approved")) {
+              await reply("This pull request changes publisher keys or the validator. A maintainer must review it and add `security-approved` first.");
+              return;
+            }
+
+            try {
+              await github.graphql(`
+                mutation($id: ID!) {
+                  enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: SQUASH}) {
+                    clientMutationId
+                  }
+                }
+              `, {id: pr.node_id});
+              await github.rest.reactions.createForIssueComment({
+                owner, repo, comment_id: comment.id, content: "+1"
+              }).catch(() => {});
+              await reply("Auto-merge is enabled. The pull request merges as soon as every required check passes.");
+            } catch (error) {
+              await reply(`Auto-merge could not be enabled: ${String(error.message ?? error).slice(0, 500)}. A maintainer can merge manually, or enable auto-merge in the repository settings.`);
+            }

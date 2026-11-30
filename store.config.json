@@ -1,0 +1,43 @@
+{
+  "name": "rumahl Apps",
+  "description": "Signed apps and themes for rumahl OS. Public catalog, package storage and review workflow.",
+  "rawBaseUrl": "https://raw.githubusercontent.com/rumahl/apps/main",
+  "apps": {
+    "app.adguardhome": {
+      "repository": "rumahl/app-adguardhome"
+    },
+    "app.hermesagent": {
+      "repository": "rumahl/app-hermesagent"
+    },
+    "app.homeassistant": {
+      "repository": "rumahl/app-homeassistant"
+    },
+    "app.immich": {
+      "repository": "rumahl/app-immich"
+    },
+    "app.jellyfin": {
+      "repository": "rumahl/app-jellyfin"
+    },
+    "app.nextcloud": {
+      "repository": "rumahl/app-nextcloud"
+    },
+    "app.nginxproxymanager": {
+      "repository": "rumahl/app-nginxproxymanager"
+    },
+    "app.ollama": {
+      "repository": "rumahl/app-ollama"
+    },
+    "app.openwebui": {
+      "repository": "rumahl/app-openwebui"
+    },
+    "app.paperlessngx": {
+      "repository": "rumahl/app-paperlessngx"
+    },
+    "app.pihole": {
+      "repository": "rumahl/app-pihole"
+    },
+    "app.tailscale": {
+      "repository": "rumahl/app-tailscale"
+    }
+  }
+}

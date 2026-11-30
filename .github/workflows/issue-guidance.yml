@@ -1,0 +1,36 @@
+name: Issue guidance
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  guide:
+    if: startsWith(github.event.issue.title, '[App]') || startsWith(github.event.issue.title, '[Theme]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const kind = context.payload.issue.title.startsWith("[Theme]") ? "theme" : "app";
+            const body = [
+              "Thanks for the submission. This issue tracks the request; the package itself reaches the catalog through a pull request.",
+              "",
+              "Next steps:",
+              `1. Add the signed ${kind} release under \`${kind === "theme" ? "themes" : "apps"}/<id>/\`.`,
+              "2. Add `listing.json`, the real icon and screenshots.",
+              "3. For a new publisher, add the public key to `trust/trust-store.json`.",
+              "4. Open a pull request and link this issue.",
+              "5. The `Validate submissions` workflow must pass before review.",
+              "",
+              "Do not paste private keys, tokens or user data here. Security issues go to https://rumahl.com/security."
+            ].join("\n");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });

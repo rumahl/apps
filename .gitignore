@@ -1,0 +1,6 @@
+node_modules/
+.pem
+.key
+.keystore
+.DS_Store
+*.tmp

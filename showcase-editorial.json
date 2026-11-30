@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "hero": {
+    "eyebrow": "App Store",
+    "title": "The App Store for rumahl OS.",
+    "summary": "Self-hosted apps, curated and submitted by rumahl.",
+    "cta": "Browse apps",
+    "target": "featured",
+    "image": "showcase/jellyfin/screenshots/1.webp"
+  },
+  "featured": [
+    "dev.karu.home"
+  ],
+  "popular": [
+    "dev.karu.home"
+  ],
+  "recent": [
+    "dev.karu.admin",
+    "dev.karu.inspect"
+  ],
+  "feature": {
+    "eyebrow": "Your private cloud",
+    "title": "Make your data feel at home.",
+    "summary": "Photos, documents, media and everyday tools on your own hardware.",
+    "cta": "Browse apps",
+    "target": "All Apps",
+    "appIds": [
+      "dev.karu.home"
+    ]
+  },
+  "collections": [
+    {
+      "id": "home",
+      "title": "A better home server",
+      "summary": "Core apps for a capable, private home.",
+      "category": "All Apps",
+      "image": "showcase/home-assistant/screenshots/1.webp"
+    },
+    {
+      "id": "data",
+      "title": "Your data, your rules",
+      "summary": "Files, photos, documents and media on your own hardware.",
+      "category": "Files",
+      "image": "showcase/nextcloud/screenshots/1.webp"
+    },
+    {
+      "id": "network",
+      "title": "A quieter network",
+      "summary": "Filtering, DNS and access for every device.",
+      "category": "Networking",
+      "image": "showcase/adguard-home/screenshots/1.webp"
+    }
+  ]
+}

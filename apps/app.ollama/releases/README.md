@@ -1,0 +1,9 @@
+# Ollama releases
+
+This directory is the release root for `app.ollama`.
+
+The signed release for `0.40.19` contains `package.json` and
+`package.sig.json`. The manifest declares digest-pinned registry images under
+`runtime.services`; there is no embedded `runtime/app.oci` archive.
+
+Sign or re-sign with `rumahl-apps-2026-2`; see `docs/building-machine.md`.

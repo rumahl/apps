@@ -1,0 +1,89 @@
+name: App submission
+description: Request an app submission or update for the public rumahl store.
+title: "[App] "
+labels: ["submission", "app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this issue for a new app, an update, or a removal request. A maintainer will review it and ask for a pull request with the signed package.
+        Do not paste private keys or credentials.
+  - type: input
+    id: app-id
+    attributes:
+      label: App ID
+      description: The stable reverse-domain ID from the signed manifest.
+      placeholder: com.example.notes
+    validations:
+      required: true
+  - type: input
+    id: publisher-id
+    attributes:
+      label: Publisher ID
+      placeholder: com.example
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Web
+        - Container
+        - Native
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Source or package URL
+      description: A public repository or a pull request that contains the package.
+      placeholder: https://github.com/example/notes
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: Signing key ID
+      placeholder: example-1
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences for the store listing.
+      maxlength: 600
+    validations:
+      required: true
+  - type: input
+    id: categories
+    attributes:
+      label: Categories
+      description: Up to six comma-separated names.
+      placeholder: Productivity, Utilities
+  - type: textarea
+    id: testing
+    attributes:
+      label: What should a reviewer test?
+      description: The install, the main flow, a denied permission and an uninstall.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I own or maintain this package and can respond to security reports.
+          required: true
+        - label: The package is signed and the private key is not included.
+          required: true
+        - label: The listing does not claim certification, review or support that does not exist.
+          required: true

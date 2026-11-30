@@ -1,0 +1,51 @@
+name: Validate submissions
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-validate-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Keep generated files out of submissions
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -o pipefail
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          changed="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
+          if printf '%s\n' "$changed" | grep -E '^(store\.json|packages/|theme-packages/)'; then
+            echo "store.json, packages/ and theme-packages/ are generated on main; do not edit them in a pull request." >&2
+            exit 1
+          fi
+      - name: Validate packages, signatures and listings
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/validate.mjs 2>&1 | tee validation.log
+      - name: Validation summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Validation"
+            echo
+            echo '```text'
+            tail -n 80 validation.log 2>/dev/null || echo "No validation output."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

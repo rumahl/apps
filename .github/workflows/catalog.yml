@@ -1,0 +1,73 @@
+name: Regenerate catalog
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - store.json
+      - packages/**
+      - theme-packages/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-main
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    if: "!contains(github.event.head_commit.message, '[skip catalog]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate sources
+        run: node scripts/validate.mjs
+      - name: Build package documents and catalog
+        run: node scripts/build.mjs
+      - name: Validate generated output
+        run: node scripts/validate.mjs
+      - name: Commit generated catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- store.json packages theme-packages)" ]; then
+            echo "Catalog is already current."
+            echo "### Catalog" >> "$GITHUB_STEP_SUMMARY"
+            echo "Already current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "rumahl catalog bot"
+          git config user.email "catalog@rumahl.com"
+          git add store.json packages theme-packages
+          if git diff --cached --quiet; then
+            echo "Catalog is already current."
+            exit 0
+          fi
+          git commit -m "chore(catalog): regenerate [skip catalog]"
+          # A pull request merge can land while the catalog is building. Rebase
+          # and rebuild before retrying instead of failing the run.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "### Catalog" >> "$GITHUB_STEP_SUMMARY"
+              echo "Regenerated and committed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            node scripts/build.mjs
+            git add store.json packages theme-packages
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            sleep 5
+          done
+          echo "Pushing the regenerated catalog failed after three attempts." >&2
+          exit 1

@@ -1,0 +1,442 @@
+# rumahl apps
+
+Public app and theme storage for rumahl OS.
+
+This repository is the package source behind the public storefront and catalog
+API at <https://store.rumahl.com>. The storefront is a separate Next.js
+application in `rumahl/store.rumahl.com`. Package downloads and updates resolve
+to the files generated in this repository.
+
+- **Catalog API:** `https://store.rumahl.com/api/catalog`
+- **GitHub source:** `github:rumahl/apps`
+- **Raw catalog:** `https://raw.githubusercontent.com/rumahl/apps/main/store.json`
+- **Storefront:** <https://store.rumahl.com>
+
+Apps and themes share the same store and the same catalog. The catalog also
+carries the editorial discovery content used by the web storefront (RWDS) and
+by the native Store in rumahl OS (RUI), so both presentations show the same
+featured apps, hero and collections.
+
+## Automation
+
+The repository is maintained by small GitHub Actions instead of a separate
+service:
+
+- **Validate submissions** (`pull_request`, read-only) runs the full validator,
+  keeps `store.json`, `packages/` and `theme-packages/` out of pull requests and
+  writes the output to the job summary.
+- **Store bot** (`workflow_run`, after validation) posts one sticky report
+  comment, adds `app`, `theme`, `trust-review`, `generated-files`,
+  `validation-passed` or `validation-failed`, and links the validation run. It
+  reads the pull request through the GitHub API and **never executes pull
+  request code**, so fork submissions are safe.
+- **`/bot merge`** is a maintainer command. It requires
+  `validation-passed`, refuses generated files, and requires a separate
+  `security-approved` label when `trust/trust-store.json`, `scripts/` or the
+  workflow files changed. It enables GitHub auto-merge; every required check
+  still has to pass.
+- **Regenerate catalog** runs on every push to `main`, validates, builds the
+  package documents and `store.json`, and commits them as `rumahl catalog bot`
+  with `[skip catalog]`. It rebases and retries if another merge landed during
+  the build.
+- **Store health** checks `https://store.rumahl.com/api/catalog`,
+  `https://store.rumahl.com/api/health` and the raw catalog every 30 minutes.
+  It opens one `store-health` issue while a target is down and closes it after
+  recovery.
+- **Repository updater** (`repository_dispatch` or manual) imports a signed
+  release from an app's own repository, following the Home Assistant apps
+  model. It only reads repositories listed in `store.config.json:apps`, never
+  signs, and never accepts a URL from the caller.
+- **Lint** validates the catalog, tests the updater helpers and lints the
+  workflows with yamllint.
+- **Stale** closes abandoned issues and pull requests after 30 + 7 days,
+  except `pinned` and `security`.
+
+New publisher keys and validator changes need a human review before
+`/bot merge`; the bot only marks them, it never approves key material or
+tooling.
+
+## What lives here
+
+```
+apps/<app-id>/
+  listing.json                  display metadata for the store
+  assets/                       icon and screenshots (PNG, JPEG, WebP, GIF, AVIF)
+  releases/<version>/           signed release directory
+    package.json                signed manifest (registry services or embedded payload)
+    package.sig.json            detached Ed25519 signature
+
+themes/<theme-id>/
+  listing.json                  display metadata for the store
+  assets/                       preview image and screenshots
+  releases/<version>/theme.json theme contract plus optional styles/code
+
+packages/<app-id>/<version>.package.json      generated app package document
+theme-packages/<id>/<version>.theme.json      generated inline theme package
+store.json                                    generated public catalog
+store.config.json                             store name, raw base URL and app source repositories
+editorial.json                                shared hero, featured apps, collections
+editorial/                                    shared editorial artwork
+trust/trust-store.json                        accepted publisher keys + revocations
+```
+
+`store.json`, `packages/`, and `theme-packages/` are generated. Edit only
+`apps/`, `themes/`, `editorial.json`, `editorial/`, `showcase.json`,
+`showcase-editorial.json`, `showcase/`, and `trust/`, then let the catalog
+workflow regenerate the rest.
+
+## Release identity
+
+Releases belong to the `rumahl` organization. The bot is a GitHub App
+(`rumahlos[bot]`), not a user account with a personal token. The signing machine
+uses a repository deploy key and keeps the private signing key offline. See
+[release automation](docs/release-automation.md) and the
+[app release workflow template](docs/app-release-workflow.yml).
+
+## Source repositories and the updater
+
+Each app may live in its own repository, like `home-assistant/apps` does. The
+mapping is explicit in `store.config.json`:
+
+```json
+"apps": {
+  "app.pihole": {
+    "repository": "rumahl/app-pihole",
+    "asset": "release.tar.gz"
+  }
+}
+```
+
+When that repository publishes a release, its workflow sends a
+`repository_dispatch` event to this repository. The updater then:
+
+1. Checks that the app and repository are listed in `store.config.json`.
+2. Reads the fixed `release.tar.gz` asset through the GitHub API (no
+   caller-supplied URLs).
+3. Rejects symlinks, hardlinks, path traversal, oversized archives and
+   releases that omit `package.json` or `package.sig.json`.
+4. Extracts the signed release, updates `listing.json` and runs the normal
+   validator.
+5. Commits it as `rumahl repository bot`; the catalog workflow regenerates
+   `store.json` and the package documents.
+
+The app repository only publishes the already signed files. Keep the private
+signing key outside CI.
+
+Example release workflow in the app repository (full template:
+[`docs/app-release-workflow.yml`](docs/app-release-workflow.yml)):
+
+```yaml
+name: Notify rumahl apps
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+      - name: Send signed release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP: app.pihole
+          VERSION: ${{ github.event.release.tag_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          version="${VERSION#v}"
+          jq -n --arg app "$APP" --arg version "$version" --arg repository "$REPOSITORY" \
+            '{event_type: "app-release", client_payload: {app: $app, version: $version, repository: $repository}}' \
+            | gh api repos/rumahl/apps/dispatches --input -
+```
+
+The release token comes from the `rumahlos` GitHub App, not a personal
+account. Setup and the hardening checklist are in
+[`docs/release-automation.md`](docs/release-automation.md). If the source repository is private, add an `UPDATER_TOKEN` secret
+here with read access to it; otherwise the updater uses `GITHUB_TOKEN`. A
+missing release or a failed signature check leaves the repository unchanged and
+fails the updater run.
+
+The release asset must be a gzipped tar of the release directory:
+
+```
+package.json
+package.sig.json
+<optional payload files>
+```
+
+Run the updater manually from **Actions → Repository updater → Run workflow**
+with `app`, `version` and optionally `repository`.
+
+## Submit an app or theme
+
+1. Open an issue using the **App submission** or **Theme submission** form.
+2. A maintainer reviews the request and asks for the signed package files, or
+   you open a pull request directly.
+3. Open a pull request that adds the listing, release directory, assets, and,
+   for a new publisher, the public key in `trust/trust-store.json`.
+4. The `Validate submissions` workflow runs the local validator. A pull request
+   is mergeable only when every signature, digest, path, and catalog field is
+   valid.
+5. After merge, the `Regenerate catalog` workflow rebuilds `store.json`,
+   `packages/`, and `theme-packages/` and commits the generated output.
+
+Use an issue for removal, revocation, ownership changes, or reports. A pull
+request is the reviewable change; an issue is the request and discussion.
+
+### Signing
+
+Never commit a private key or a keystore. The repository stores only public
+keys in `trust/trust-store.json`.
+
+The signing flow is the same as rumahl OS:
+
+```sh
+openssl genpkey -algorithm ED25519 -out publisher.pem
+node scripts/key-info.mjs publisher.pem --key-id example-1 --publisher com.example
+```
+
+Add the printed public key entry to `trust/trust-store.json`, then sign a
+release directory:
+
+```sh
+node scripts/sign-release.mjs \
+  --release apps/com.example.notes/releases/1.0.0 \
+  --manifest apps/com.example.notes/manifest.template.json \
+  --key publisher.pem \
+  --key-id example-1
+```
+
+The signer writes `package.json` and `package.sig.json` into the release
+directory. The release directory must not contain a private key.
+
+### Container services
+
+A signed container manifest may declare `runtime.services` instead of a single
+embedded `container-artifact`:
+
+```json
+{
+  "kind": "container",
+  "services": [
+    {
+      "id": "app",
+      "image": "ghcr.io/example/app@sha256:…",
+      "environment": [{"name": "DB_PASSWORD", "secret": "db-password"}],
+      "volumes": [{"name": "data", "path": "/data"}],
+      "dependsOn": ["database"],
+      "user": "image"
+    }
+  ],
+  "entrypoints": [
+    {"id": "main", "kind": "endpoint", "service": "app", "endpoint": "web", "port": 8080, "path": "/"}
+  ]
+}
+```
+
+Each image is pinned by `@sha256:` digest. `secret` values are generated once
+per installation and shared by services that use the same name. `volumes` map a
+stable name to a persistent data directory. The optional `ports`, `capabilities`,
+`devices`, `sysctls`, `network` and `readOnlyRootfs` fields are validated against
+a small allowlist. The OS pulls the images at install time, so the generated
+package document stays small.
+
+### Shared editorial content
+
+`editorial.json` is the shared discovery layer for both storefronts:
+
+- `hero` is the large editorial banner (copy, CTA, target, artwork). Hero and
+  collection artwork references real screenshots from the showcase assets; the
+  storefronts never substitute illustrations for app previews.
+- `featured` orders the five apps in the featured row.
+- `popular` and `recent` order the rank rows on the storefront home page.
+- `feature` is the tinted editorial band with its own app icon set.
+- `collections` describes the three rich category cards.
+
+`showcase.json` and `showcase-editorial.json` power the web storefront's
+real project listings: upstream apps with their own names, metadata and
+artwork, not yet signed as rumahl packages and therefore never included in the
+OS `apps` array. The current batch includes Home Assistant, Jellyfin, Immich,
+Tailscale, AdGuard Home, Pi-hole, Nginx Proxy Manager, Hermes Agent, Ollama,
+Open WebUI, Paperless-ngx and Nextcloud, all submitted by rumahl. Signed
+releases are added under `apps/` as they are packaged. The native Store and the OS
+installer ignore the `showcase` and `showcaseEditorial` fields; only the signed
+`apps` array is installable. Add `"screenshotAspect": "portrait"` to a showcase
+entry whose screenshots are phone captures; the storefront then uses the narrow
+gallery layout.
+
+`publisher` is the project or company behind an app. `submittedBy` is the
+account that uploaded the listing; it defaults to `rumahl` and is shown
+separately under the app icon. The storefront links both the publisher byline
+and the developer row to a publisher page that lists every app from that
+publisher.
+
+The build validates every referenced image and app id and writes absolute media
+URLs into `store.json`. The web storefront can rewrite those URLs through its
+same-origin image proxy; the native Store loads them through the rumahl OS image
+proxy. Custom stores can omit `editorial`; both presentations then derive a
+hero and collections from the catalog.
+
+### Themes
+
+Theme packages are JSON documents. `theme.json` may name sibling `styles.css`,
+`code.js`, and `preview.png`; the catalog build inlines CSS, code, and preview
+assets into `theme-packages/<id>/<version>.theme.json`. Theme code is a separate
+trust decision in rumahl OS. Themes use the same public store as apps.
+
+## Signed registry-pull apps
+
+All twelve apps under `apps/` are signed. Their manifests declare
+`runtime.services` with digest-pinned registry images; the release document
+contains only `package.json`, `package.sig.json`, and the signed manifest, so a
+package download is a few kilobytes. rumahl OS pulls each declared image from
+its registry at install time and verifies the immutable `sha256:` digest.
+
+The current batch uses the `rumahl-apps-2026-2` signing key. The older
+`rumahl-apps-2026-1` key stays in the trust store so previously signed releases
+keep verifying. The private keys live outside this repository and must never be
+committed. On this development machine the current key is:
+
+```
+C:\Users\kaima\.keys\rumahl-apps\rumahl-apps-2026-2.pem
+```
+
+Sign a registry release with:
+
+```sh
+node scripts/sign-release.mjs \
+  --release apps/app.homeassistant/releases/2026.11.3 \
+  --manifest apps/app.homeassistant/manifest.template.json \
+  --key /path/to/rumahl-apps-2026-2.pem \
+  --key-id rumahl-apps-2026-2
+```
+
+The release directory must contain only the signer output; the registry images
+are named in the signed manifest, not embedded in the package.
+
+## Building releases
+
+See [docs/building-machine.md](docs/building-machine.md) for the build machine
+guide: image mirroring, digest pinning, signing with `rumahl-apps-2026-2`,
+validation and publishing. The embedded `container-artifact` path still exists
+for very small single-container packages; the public catalog uses registry
+references because real application images exceed the embedded transport limit.
+
+## Validation
+
+```sh
+node scripts/validate.mjs
+node scripts/build.mjs
+```
+
+Validation checks:
+
+- every app and theme listing schema;
+- every manifest signature against `trust/trust-store.json`;
+- publisher/key revocations;
+- container service ids, digest-pinned images, environment, volumes, ports,
+  capabilities, devices and sysctls;
+- every payload digest and file-size limit;
+- package paths, symlinks, unlisted files, and missing files;
+- generated package size against the rumahl OS package transport limit;
+- theme ids, versions, modes, inline assets, and remote resource use.
+
+The build regenerates `store.json`, `packages/`, and `theme-packages/`. It is
+deterministic; no timestamp is written.
+
+Set `STORE_RAW_BASE_URL` when building for a fork or a preview branch:
+
+```sh
+STORE_RAW_BASE_URL=https://raw.githubusercontent.com/example/apps/my-branch \
+  node scripts/build.mjs
+```
+
+## Catalog shape
+
+The root `store.json` uses `storeVersion: 1`, so a GitHub source can consume it
+directly. It contains the OS-compatible `apps` array plus a `themes` array used
+by the storefront:
+
+```json
+{
+  "storeVersion": 1,
+  "name": "rumahl Apps",
+  "description": "Apps and themes for rumahl OS.",
+  "editorial": {
+    "hero": {
+      "eyebrow": "Featured",
+      "title": "Build a more private, capable home server",
+      "summary": "Essential apps for your rumahl OS, curated for your home, and life.",
+      "cta": "Explore the collection",
+      "target": "featured",
+      "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/jellyfin/screenshots/1.webp"
+    },
+    "featured": ["com.example.notes"],
+    "collections": [
+      {
+        "id": "home",
+        "title": "A better home server",
+        "summary": "Core apps for a capable, private home.",
+        "category": "All Apps",
+        "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/home-assistant/screenshots/1.webp"
+      }
+    ]
+  },
+  "apps": [
+    {
+      "id": "com.example.notes",
+      "title": "Notes",
+      "version": "1.0.0",
+      "summary": "A quiet place for quick notes.",
+      "publisher": "Example",
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.example.notes/1.0.0.package.json",
+      "sourceUrl": "https://github.com/example/notes",
+      "categories": ["Productivity"],
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.example.notes/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.example.notes/assets/screenshot-1.png"
+      ],
+      "permissions": [],
+      "fullAccess": false
+    }
+  ],
+  "themes": []
+}
+```
+
+rumahl OS ignores the `themes` array when it installs apps. The storefront API
+at `store.rumahl.com` exposes both lists plus `editorial` and rewrites media URLs
+through its same-origin image proxy, because app-host media must share the
+catalog origin.
+
+## Current catalog
+
+The catalog currently carries twelve signed registry-pull apps: Home Assistant,
+Jellyfin, Immich, Tailscale, AdGuard Home, Pi-hole, Nginx Proxy Manager, Hermes
+Agent, Ollama, Open WebUI, Paperless-ngx and Nextcloud. Each release pins its
+upstream image digests; the packages are small and installable from the store.
+
+## Store API contract
+
+The storefront is expected to expose:
+
+- `GET /api/catalog` — this repository's catalog, with same-origin media URLs;
+- `GET /media?url=…` — an allowlisted proxy for repository media;
+- `GET /api/health` — service health.
+
+The catalog is not a certification. A valid signature proves publisher
+identity and integrity, not safety, review, or support.
+
+## Security
+
+Report vulnerabilities through <https://rumahl.com/security>, never in a public
+issue. Do not put secrets, private keys, license keys, or user data in this
+repository.
