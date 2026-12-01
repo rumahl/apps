@@ -52,6 +52,7 @@ body:
     id: key
     attributes:
       label: Signing key ID
+      description: The label you chose for the Ed25519 key, for example example-1. Create one with scripts/new-signing-key.mjs; see docs/signing-keys.md in the repository.
       placeholder: example-1
     validations:
       required: true

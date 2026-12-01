@@ -108,9 +108,10 @@ function trustedKey(trust, publisherId, keyId) {
   return keys.some((key) => key?.keyId === keyId && key?.publisherId === publisherId);
 }
 
-function addCheck(checks, label, ok, value = "") {
-  checks.push({label, ok: Boolean(ok), value});
-  return ok;
+function addCheck(checks, label, ok, value = "", state = "") {
+  const resolved = state || (ok ? "ok" : "fail");
+  checks.push({label, ok: Boolean(ok), state: resolved, value});
+  return state ? state !== "fail" : Boolean(ok);
 }
 
 function appPlan({fields, config, trust, existingVersions}) {
@@ -144,13 +145,23 @@ function appPlan({fields, config, trust, existingVersions}) {
   if (!addCheck(checks, "Confirmations", confirmations.length === 3, `${confirmations.length} of 3 checked`)) {
     errors.push("All three confirmations must be checked.");
   }
-  const keyTrusted = trustedKey(trust, publisherId, keyId);
-  if (!addCheck(checks, "Trusted publisher key", keyTrusted, `${keyId || "(missing)"} for ${publisherId || "(missing)"}`)) {
-    errors.push(`The key ${keyId || "(missing)"} is not trusted for publisher ${publisherId || "(missing)"}. A new publisher key must be added to trust/trust-store.json by a maintainer.`);
-  }
-
   const configured = config?.apps?.[appId];
   const known = Boolean(configured && typeof configured === "object");
+
+  const keyTrusted = trustedKey(trust, publisherId, keyId);
+  if (!keyTrusted && !known && KEY_ID.test(keyId) && PUBLISHER_ID.test(publisherId)) {
+    // First submission of a new publisher: the key is added in the same
+    // listing pull request, so this is pending, not a reason to block.
+    addCheck(
+      checks,
+      "Trusted publisher key",
+      false,
+      `${keyId} not registered yet`,
+      "pending",
+    );
+  } else if (!addCheck(checks, "Trusted publisher key", keyTrusted, `${keyId || "(missing)"} for ${publisherId || "(missing)"}`)) {
+    errors.push(`The key ${keyId || "(missing)"} is not trusted for publisher ${publisherId || "(missing)"}. A new publisher key must be added to trust/trust-store.json by a maintainer.`);
+  }
   if (known) {
     if (!addCheck(checks, "Configured repository", configured.repository === repository, configured.repository)) {
       errors.push(`${appId} is already configured for ${configured.repository}, not ${repository}.`);
@@ -161,7 +172,7 @@ function appPlan({fields, config, trust, existingVersions}) {
     errors.push(`${appId} ${version} is already imported; publish a new version.`);
   }
   if (!known && errors.length === 0) {
-    warnings.push("This app is not in store.config.json yet; a maintainer must add the source repository.");
+    warnings.push("This app is not in store.config.json yet; a maintainer must add the source repository and the publisher key.");
   }
   if (known && errors.length === 0) {
     warnings.push("The importer and validator still check the signature, every digest and the release layout.");
@@ -255,7 +266,10 @@ function reportTable(plan) {
   const rows = [
     "| Check | Result |",
     "| --- | --- |",
-    ...plan.checks.map((check) => `| ${check.label} | ${check.ok ? "✅" : "❌"}${check.value ? ` · ${cell(check.value)}` : ""} |`),
+    ...plan.checks.map((check) => {
+      const mark = check.state === "pending" ? "⏳" : check.ok ? "✅" : "❌";
+      return `| ${check.label} | ${mark}${check.value ? ` · ${cell(check.value)}` : ""} |`;
+    }),
   ];
   return rows.join("\n");
 }

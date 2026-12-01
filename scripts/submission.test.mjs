@@ -154,3 +154,16 @@ test("app reports include the checks and the approval checklist", () => {
   assert.match(comment, /Trusted publisher key/);
   assert.match(comment, /Install, launch and uninstall the package/);
 });
+
+test("a new publisher key is pending, not blocking, for a new app", () => {
+  const plan = submissionPlan({
+    body: body({"App ID": "com.example.notes", "Source or package URL": "https://github.com/example/notes", "Signing key ID": "new-key-1"}),
+    config,
+    trust,
+  });
+  assert.equal(plan.action, "needs-listing");
+  const check = plan.checks.find((item) => item.label === "Trusted publisher key");
+  assert.equal(check.state, "pending");
+  assert.match(submissionComment(plan), /⏳/);
+  assert.match(submissionComment(plan), /Add the public signing key to `trust\/trust-store\.json`/);
+});

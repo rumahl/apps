@@ -196,15 +196,16 @@ request is the reviewable change; an issue is the request and discussion.
 Never commit a private key or a keystore. The repository stores only public
 keys in `trust/trust-store.json`.
 
-The signing flow is the same as rumahl OS:
+You choose the key ID; it is a short, stable label for one Ed25519 key. Create
+the key and print the trust-store entry:
 
 ```sh
-openssl genpkey -algorithm ED25519 -out publisher.pem
-node scripts/key-info.mjs publisher.pem --key-id example-1 --publisher com.example
+node scripts/new-signing-key.mjs \
+  --key-id example-1 --publisher com.example --out ~/keys/example-1.pem
 ```
 
-Add the printed public key entry to `trust/trust-store.json`, then sign a
-release directory:
+Add the printed entry to `trust/trust-store.json` in your listing pull
+request, then sign a release directory:
 
 ```sh
 node scripts/sign-release.mjs \
@@ -216,6 +217,10 @@ node scripts/sign-release.mjs \
 
 The signer writes `package.json` and `package.sig.json` into the release
 directory. The release directory must not contain a private key.
+
+Read [docs/signing-keys.md](docs/signing-keys.md) for registration, rotation and
+the separate device trust store. A catalog key that is not in the device trust
+store can be reviewed and listed, but a device will reject the install.
 
 ### Container services
 

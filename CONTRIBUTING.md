@@ -13,7 +13,9 @@ request when the app is already configured; see
   opens the import pull request.
 - Use a stable app or theme ID and publisher ID.
 - Sign the release with a key that is already in `trust/trust-store.json`, or add
-  the public key in the same pull request.
+  the public key in the same pull request. See
+  [docs/signing-keys.md](docs/signing-keys.md) for key generation, the key ID
+  and rotation.
 - Never commit a private key, keystore, signing seed, token or user data.
 - Keep a release immutable. Publish a new version instead of replacing files in
   an existing version directory.
