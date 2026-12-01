@@ -127,6 +127,16 @@ the pull request, the listing and the install behaviour, then merge. The
 maintainer checklist is in every bot report and in the pull request. The bot
 never merges and never signs.
 
+The approval paths are:
+
+- merge the pull request after `Validate submissions` is green, or
+- comment `/bot merge` as an owner, member or collaborator; the bot enables
+  GitHub auto-merge, so every required check still has to pass first.
+
+The store bot adds `validation-passed` / `validation-failed` from the completed
+validation run. A pull request that changes publisher keys or the validator
+additionally needs the `security-approved` label before `/bot merge`.
+
 If the `rumahlos` GitHub App is configured (`RELEASE_BOT_APP_ID` /
 `RELEASE_BOT_PRIVATE_KEY`), the created pull request also triggers the normal
 `Validate submissions` workflow; otherwise the bot ran the same validator and a
