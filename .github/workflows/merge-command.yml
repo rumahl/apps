@@ -11,6 +11,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: read
 
 jobs:
   merge:
@@ -24,16 +25,29 @@ jobs:
             const {owner, repo} = context.repo;
             const number = context.payload.issue.number;
             const comment = context.payload.comment;
-            const allowed = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
             const reply = async (body) => github.rest.issues.createComment({
               owner, repo, issue_number: number, body
             });
 
-            if (!allowed.has(comment.author_association)) {
+            // Membership in the organization is not the same as maintainer
+            // rights on this repository. Ask for the effective permission.
+            let permission = "";
+            try {
+              const {data} = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner, repo, username: comment.user.login,
+              });
+              permission = data.permission;
+            } catch {
+              permission = "";
+            }
+            // If the token cannot read collaborator permissions, fall back to
+            // the comment association so the owner is not locked out.
+            const associationAllowed = ["OWNER", "MEMBER"].includes(comment.author_association);
+            if (!["admin", "maintain"].includes(permission) && !(permission === "" && associationAllowed)) {
               await github.rest.reactions.createForIssueComment({
                 owner, repo, comment_id: comment.id, content: "-1"
               }).catch(() => {});
-              await reply("Only repository maintainers can use `/bot merge`.");
+              await reply(`Only repository maintainers can use \`/bot merge\` (effective permission: \`${permission || "none"}\`).`);
               return;
             }
 
@@ -46,17 +60,32 @@ jobs:
               await reply("Mark the pull request ready for review first.");
               return;
             }
-            const labels = new Set((context.payload.issue.labels ?? []).map((label) => label.name));
-            if (!labels.has("validation-passed") || labels.has("validation-failed")) {
-              await reply("The latest validation has not passed. Push a fix and wait for the store bot report.");
+            // Bind the approval to the exact commit that was validated. A
+            // stale `validation-passed` label is not enough.
+            const {data: runs} = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: "validate.yml", head_sha: pr.head.sha, per_page: 10,
+            });
+            const validated = (runs.workflow_runs ?? []).some((run) =>
+              run.head_sha === pr.head.sha && run.conclusion === "success");
+            if (!validated) {
+              await reply("The current commit has no successful `Validate submissions` run. Push a fix or re-run the workflow, then comment again.");
               return;
             }
-            if (labels.has("generated-files")) {
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: number, per_page: 100,
+            });
+            const changed = files.map((file) => file.filename);
+            if (changed.some((file) => /^(store\.json|packages\/|theme-packages\/)/.test(file))) {
               await reply("Remove `store.json`, `packages/` and `theme-packages/` from this pull request; the catalog bot regenerates them on main.");
               return;
             }
-            if ((labels.has("trust-review") || labels.has("tooling-review")) && !labels.has("security-approved")) {
-              await reply("This pull request changes publisher keys or the validator. A maintainer must review it and add `security-approved` first.");
+            const trust = changed.includes("trust/trust-store.json");
+            const tooling = changed.some((file) => file.startsWith("scripts/") || file.startsWith(".github/")
+              || file === "store.config.json" || file === "package.json");
+            const labels = new Set((context.payload.issue.labels ?? []).map((label) => label.name));
+            if ((trust || tooling) && !labels.has("security-approved")) {
+              await reply("This pull request changes publisher keys, the validator or the update configuration. A maintainer must review it and add `security-approved` first.");
               return;
             }
 

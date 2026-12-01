@@ -8,3 +8,6 @@ node_modules/
 # Local output of scripts/submission-plan.mjs.
 /comment.md
 /plan.json
+
+# Written by scripts/import-release.mjs when an update needs review.
+/import-review.json

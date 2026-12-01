@@ -16,7 +16,7 @@ import {promises as fs} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
-import {appSource, normalizeVersion, releaseNotes, releaseTagCandidates, selectReleaseAsset, validateArchive, UpdaterError} from "./lib/release.mjs";
+import {appSource, normalizeVersion, releaseNotes, releasePolicy, releaseTagCandidates, selectReleaseAsset, validateArchive, UpdaterError} from "./lib/release.mjs";
 import {readJson, writeJson, ValidationError} from "./lib/util.mjs";
 
 const MAX_BYTES = 64 * 1024 * 1024;
@@ -63,15 +63,17 @@ async function findRelease(repository, version) {
 async function download(url) {
   // The asset endpoint redirects to a signed object URL. Do not forward the
   // Authorization header to that host.
+  const signal = AbortSignal.timeout(60_000);
   const first = await fetch(url, {
     headers: {accept: "application/octet-stream", authorization: `Bearer ${token}`},
     redirect: "manual",
+    signal,
   });
   let response = first;
   if (first.status >= 300 && first.status < 400) {
     const location = first.headers.get("location");
     if (!location) throw new UpdaterError("release asset redirect has no location");
-    response = await fetch(location, {headers: {accept: "application/octet-stream"}});
+    response = await fetch(location, {headers: {accept: "application/octet-stream"}, signal});
   }
   if (!response.ok || !response.body) {
     throw new UpdaterError(`release asset download returned ${response.status}`);
@@ -92,7 +94,7 @@ async function download(url) {
 function tarEntries(archive) {
   const names = execFileSync("tar", ["-tzf", archive], {encoding: "utf8", env: {...process.env, LC_ALL: "C"}})
     .split("\n").map((line) => line.replace(/\r$/, "")).filter(Boolean);
-  const verbose = execFileSync("tar", ["-tvzf", archive], {encoding: "utf8", env: {...process.env, LC_ALL: "C"}});
+  const verbose = execFileSync("tar", ["--numeric-owner", "-tvzf", archive], {encoding: "utf8", env: {...process.env, LC_ALL: "C"}});
   return {names, verbose};
 }
 
@@ -111,6 +113,12 @@ async function main() {
   if (release.draft === true) throw new UpdaterError(`${source.repository} ${version} is still a draft`);
   const asset = selectReleaseAsset(release.assets, source.asset);
 
+  const listingPath = path.join(root, "apps", app, "listing.json");
+  const listing = await readJson(listingPath);
+  if (listing.id !== app) throw new UpdaterError(`listing id ${listing.id} does not match ${app}`);
+  const reviewPath = path.join(root, "import-review.json");
+  await fs.rm(reviewPath, {force: true});
+
   const releaseRoot = path.join(root, "apps", app, "releases", version);
   try {
     await fs.access(releaseRoot);
@@ -118,6 +126,15 @@ async function main() {
     return;
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
+  }
+
+  let currentManifest = null;
+  if (typeof listing.release === "string" && listing.release) {
+    try {
+      currentManifest = await readJson(path.join(root, "apps", app, "releases", listing.release, "package.json"));
+    } catch {
+      currentManifest = null;
+    }
   }
 
   const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "rumahl-release-"));
@@ -132,13 +149,27 @@ async function main() {
       "--no-same-owner", "--no-same-permissions", "--no-overwrite-dir",
     ], {env: {...process.env, LC_ALL: "C"}});
 
-    const listingPath = path.join(root, "apps", app, "listing.json");
-    const listing = await readJson(listingPath);
-    if (listing.id !== app) throw new UpdaterError(`listing id ${listing.id} does not match ${app}`);
-    listing.release = version;
-    const notes = releaseNotes(release.body);
-    if (notes) listing.releaseNotes = notes;
-    await writeJson(listingPath, listing);
+    const nextManifest = await readJson(path.join(releaseRoot, "package.json"));
+    const policy = releasePolicy({listing, version, currentManifest, nextManifest});
+    if (policy.reasons.length > 0) {
+      throw new UpdaterError(policy.reasons.join(" "));
+    }
+    if (!policy.noop) {
+      listing.release = version;
+      const notes = releaseNotes(release.body);
+      if (notes) listing.releaseNotes = notes;
+      await writeJson(listingPath, listing);
+    }
+    if (policy.review.length > 0) {
+      await writeJson(reviewPath, {
+        app,
+        version,
+        previousVersion: listing.release === version ? currentManifest?.app?.version ?? "" : listing.release,
+        reasons: policy.review,
+        repository: source.repository,
+      });
+      console.log(`Review required before this update reaches main: ${policy.review.join(" ")}`);
+    }
     console.log(`Imported ${app} ${version} from ${source.repository} (${release.tag_name}).`);
   } catch (error) {
     await fs.rm(releaseRoot, {recursive: true, force: true});

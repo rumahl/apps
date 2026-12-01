@@ -781,6 +781,9 @@ async function loadShowcase(root, rawBaseUrl) {
       description: text(value.description, `${file}:apps[${index}].description`, 12000, {optional: true}),
       releaseNotes: text(value.releaseNotes, `${file}:apps[${index}].releaseNotes`, 6000, {optional: true}),
       publisher: text(value.publisher, `${file}:apps[${index}].publisher`, 256),
+      publisherId: value.publisherId === undefined
+        ? ""
+        : validatePublisherId(value.publisherId, `${file}:apps[${index}].publisherId`),
       submittedBy: text(value.submittedBy, `${file}:apps[${index}].submittedBy`, 256, {optional: true}) || "rumahl",
       sourceUrl,
       packageUrl: sourceUrl,
@@ -823,6 +826,7 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     description: app.description,
     releaseNotes: app.releaseNotes,
     publisher: app.publisher,
+    publisherId: app.publisherId,
     submittedBy: app.submittedBy,
     packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(app.release)}.package.json`,
     sourceUrl: app.source || null,

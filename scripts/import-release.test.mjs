@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  appSource, normalizeVersion, releaseNotes, releaseTagCandidates,
-  selectReleaseAsset, validateArchive, UpdaterError
+  appSource, compareVersions, isPrerelease, normalizeVersion, releaseNotes,
+  releasePolicy, releaseTagCandidates, selectReleaseAsset, validateArchive, UpdaterError
 } from "./lib/release.mjs";
 
 test("the source repository and asset come from the store config", () => {
@@ -50,4 +50,47 @@ test("release notes are bounded plain text", () => {
   assert.equal(releaseNotes("  notes\n"), "notes");
   assert.equal(releaseNotes(undefined), "");
   assert.equal(releaseNotes("x".repeat(10_000)).length, 6000);
+});
+
+test("versions compare numerically and prereleases sort before stable", () => {
+  assert.equal(compareVersions("1.10.0", "1.9.0"), 1);
+  assert.equal(compareVersions("1.2.3", "1.2.3"), 0);
+  assert.equal(compareVersions("1.2.3-beta.1", "1.2.3"), -1);
+  assert.equal(compareVersions("1.2.3-beta.2", "1.2.3-beta.1"), 1);
+  assert.equal(compareVersions("v1.2", "1.2.0"), 0);
+  assert.equal(isPrerelease("1.2.3-rc.1"), true);
+  assert.equal(isPrerelease("1.2.3"), false);
+});
+
+test("an update policy blocks downgrades, prereleases and publisher changes", () => {
+  const listing = {release: "1.2.0"};
+  assert.equal(releasePolicy({listing, version: "1.1.0"}).reasons.length, 1);
+  assert.equal(releasePolicy({listing, version: "1.2.0"}).noop, true);
+  assert.equal(releasePolicy({listing, version: "1.3.0-beta.1"}).reasons.length, 1);
+
+  const currentManifest = {publisherId: "com.rumahl", app: {appId: "app.x", runtime: {kind: "container"}, permissions: [{id: "a"}]}};
+  const publisherChange = releasePolicy({
+    listing,
+    version: "1.3.0",
+    currentManifest,
+    nextManifest: {...currentManifest, publisherId: "com.other"},
+  });
+  assert.equal(publisherChange.reasons.length, 1);
+
+  const permissionChange = releasePolicy({
+    listing,
+    version: "1.3.0",
+    currentManifest,
+    nextManifest: {...currentManifest, app: {...currentManifest.app, permissions: [{id: "a"}, {id: "b"}]}},
+  });
+  assert.equal(permissionChange.reasons.length, 0);
+  assert.equal(permissionChange.review.length, 1);
+
+  const runtimeChange = releasePolicy({
+    listing,
+    version: "1.3.0",
+    currentManifest,
+    nextManifest: {...currentManifest, app: {...currentManifest.app, runtime: {kind: "native"}}},
+  });
+  assert.equal(runtimeChange.review.length, 1);
 });

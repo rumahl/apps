@@ -83,6 +83,10 @@ For a third-party app without the dispatch workflow:
 Either way:
 
 - keep the same app/theme ID and publisher identity;
+- publish a higher stable version; downgrades and prereleases are not imported
+  into the stable catalog;
+- permission or runtime changes are imported into a pull request for review,
+  not directly on `main`;
 - add a new release directory with a newer version;
 - keep old releases in place so installations and rollback stay inspectable;
 - a publisher or key revocation is a trust-store change and needs a separate

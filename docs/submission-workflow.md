@@ -64,6 +64,22 @@ editing the catalog:
 The importer never accepts a URL from the caller and never signs anything.
 `store.config.json` names the only repository and asset it may read.
 
+### Update policy
+
+The importer refuses to publish a regression:
+
+- a **lower version** than `listing.release` is rejected;
+- a **prerelease** (`-beta`, `-rc`, …) is not imported into the stable catalog
+  yet;
+- a **publisher or app-id change** is rejected; a new identity is a new listing;
+- a **runtime kind or permission change** is imported but lands in a pull
+  request, never directly on `main`;
+- after a rebase the validator runs again before the bot pushes.
+
+The repository updater opens `update/<app>-<version>` with the reasons when a
+maintainer must review the consent surface. The submission bot already opens a
+pull request for issue-driven updates.
+
 ### Apps that cannot use the dispatch
 
 - **Issue route (default):** open an App submission issue with the new version.
@@ -133,9 +149,11 @@ The approval paths are:
 - comment `/bot merge` as an owner, member or collaborator; the bot enables
   GitHub auto-merge, so every required check still has to pass first.
 
-The store bot adds `validation-passed` / `validation-failed` from the completed
-validation run. A pull request that changes publisher keys or the validator
-additionally needs the `security-approved` label before `/bot merge`.
+`/bot merge` asks GitHub for the commenter's **effective repository
+permission** (`admin` or `maintain`) and checks that the current head commit has
+a successful `Validate submissions` run. A stale label is not enough. A pull
+request that changes publisher keys, the validator or the update configuration
+additionally needs the `security-approved` label.
 
 If the `rumahlos` GitHub App is configured (`RELEASE_BOT_APP_ID` /
 `RELEASE_BOT_PRIVATE_KEY`), the created pull request also triggers the normal
