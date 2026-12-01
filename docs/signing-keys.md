@@ -78,31 +78,49 @@ Enter the same key ID in the **Signing key ID** field of the submission form.
 
 ## The device trust store
 
-There are two trust stores:
+Devices do not need a new OS image for a new publisher key. The device ships a
+small **root of trust** and fetches a **root-signed store trust document**:
 
-| Trust store | Used by | Contents |
-| --- | --- | --- |
-| `trust/trust-store.json` | The catalog validator, the submission bot and the storefront | Every key the public catalog accepts |
-| `/etc/rumahl/package-trust-store.json` on the device | Installation and launch verification in rumahl OS | The keys the OS image was built with |
+| Document | Where | Signed by | Contents |
+| --- | --- | --- | --- |
+| `trust/root-keys.json` | Apps repo and OS image | — | Offline root public keys |
+| `trust/store-trust.json` | Apps repo, served at `/api/trust` | Root key | Publisher keys, catalog keys, revocations, version, expiry |
+| `/etc/rumahl/package-trust-store.json` | OS image | — | Built-in fallback keys |
 
-The catalog can list an app whose key is only in the repository trust store, but
-a device installs it only if its image trusts the same key. The official image
-is built with the curated publisher keys; a new third-party publisher key
-therefore has to reach the device trust store as well.
+A device verifies the root signature, checks the version and expiry, merges the
+publisher keys with its built-in store and writes a runtime trust store that
+installation uses. New keys therefore reach devices **without an OS update**,
+typically within the refresh interval (about six hours). A compromised
+storefront cannot add keys because it cannot sign the document.
 
-Today that is a release decision:
+What still needs an OS image:
 
-- the maintainer adds the publisher key to the official image trust store and
-  ships it in an OS image build (`--trust-store`), or
-- the app stays installable only on devices whose trust store was updated.
+- a **root key** change or compromise (the root keys live in the image), and
+- images that predate this mechanism.
 
-A key rotation or revocation that must reach installed devices is an OS update,
-not a catalog change. Keep old keys trusted until every supported image has the
-new one.
+What needs a **root signature**, not an OS update:
 
-This is a known limitation of third-party publishing: the catalog review and the
-device trust are separate gates. Do not promise installation until the key is
-in the device trust store.
+- a new publisher key,
+- a key or publisher revocation,
+- a new catalog signing key.
+
+The maintainer updates `trust/store-trust.json`, bumps `version`, and signs it
+offline:
+
+```sh
+node scripts/sign-store-trust.mjs \
+  --key /run/secrets/rumahl-store-root-2026-1.pem \
+  --key-id rumahl-store-root-2026-1
+node scripts/verify-store-trust.mjs
+```
+
+`trust/trust-store.json` (used by the validator and the storefront) must stay in
+sync; the verifier fails otherwise. The signed document is served byte-for-byte
+at `https://store.rumahl.com/api/trust` with its signature at
+`/api/trust-signature`.
+
+Revocations propagate the same way. A device that never reaches the store keeps
+its last verified trust document; expired or rolled-back documents are rejected.
 
 ## Rotation and revocation
 

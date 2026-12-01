@@ -93,6 +93,15 @@ Nothing is auto-merged from a public issue. The dispatch route (a trusted app
 repository with a working signature) is the only path that commits to `main`
 without a pull request, and it still runs the validator first.
 
+## Publisher trust without an OS update
+
+`trust/store-trust.json` is signed by the offline root key and lists the
+publisher keys, catalog keys and revocations. Devices verify the root signature,
+reject rollbacks and expired documents, and merge the keys into their runtime
+trust store. A new publisher key therefore becomes installable without a new OS
+image; only a root key change needs one. See `docs/signing-keys.md` and
+`docs/store-trust.md` here and in the OS repository.
+
 ## What the validator enforces
 
 - Listing schema and display limits.
