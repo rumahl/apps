@@ -9,16 +9,6 @@
   "formatVersion": 1,
   "publisherKeys": [
     {
-      "keyId": "rumahl-examples-1",
-      "publicKey": "rpIDQ_YOm4dUVCXikFTxwLQrSvPiVteRh5xEhOiEJe4",
-      "publisherId": "com.rumahl.examples"
-    },
-    {
-      "keyId": "rumahl-examples-2",
-      "publicKey": "oxdrsLNzdbL_FtVRCjJNqs-9TSZ5SaIr-BNfVpSlAm4",
-      "publisherId": "com.rumahl.examples"
-    },
-    {
       "keyId": "rumahl-apps-2026-1",
       "publicKey": "tnZFsXxJJf_8hKUOPIwloJoGVYgbCii1juk0qWUqLFU",
       "publisherId": "com.rumahl"

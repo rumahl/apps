@@ -29,11 +29,15 @@ if (!verify(null, bytes, publicKey, Buffer.from(envelope.signature, "base64url")
   throw new Error("store-trust.json: invalid root signature");
 }
 
-const normalize = (keys) => keys
-  .map((key) => `${key.keyId}\u0000${key.publisherId}\u0000${key.publicKey}`)
-  .sort();
-if (JSON.stringify(normalize(document.publisherKeys)) !== JSON.stringify(normalize(trust.keys))) {
-  throw new Error("store-trust.json: publisherKeys do not match trust/trust-store.json; re-sign after changing the trust store");
+// Every key published to devices must exist in the validator store. The
+// validator store may contain test-only keys (for example the example
+// publishers) that must never reach a device.
+const published = new Map((trust.keys ?? []).map((key) => [key.keyId, key]));
+for (const key of document.publisherKeys) {
+  const known = published.get(key.keyId);
+  if (!known || known.publisherId !== key.publisherId || known.publicKey !== key.publicKey) {
+    throw new Error(`store-trust.json: publisher key ${key.keyId} is not in trust/trust-store.json`);
+  }
 }
 if (JSON.stringify([...(document.revokedKeys ?? [])].sort()) !== JSON.stringify([...(trust.revokedKeys ?? [])].sort())) {
   throw new Error("store-trust.json: revokedKeys do not match trust/trust-store.json");
