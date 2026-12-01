@@ -1,0 +1,175 @@
+name: Submission import
+
+# Turns an App submission issue into a reviewed import pull request.
+#
+# The issue is untrusted input. The plan is computed by scripts/submission.mjs,
+# the release comes from the repository configured in store.config.json, and
+# the normal importer and validator check the signature and every digest. A
+# maintainer still reviews and merges.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  submission:
+    if: startsWith(github.event.issue.title, '[App]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Write the issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$ISSUE_BODY" > "$RUNNER_TEMP/issue.md"
+
+      - name: Plan the submission
+        id: plan
+        env:
+          ISSUE_BODY_FILE: ${{ runner.temp }}/issue.md
+        run: node scripts/submission-plan.mjs
+
+      # A GitHub App token lets the created pull request trigger the normal
+      # validation workflow. Without it the fallback token still creates the
+      # branch and pull request, and the bot ran the validator itself.
+      - id: app-token
+        if: ${{ vars.RELEASE_BOT_APP_ID != '' }}
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+
+      - name: Import the signed release
+        id: import
+        if: steps.plan.outputs.action == 'import'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="${{ steps.plan.outputs.branch }}"
+          git config user.name "rumahl submission bot"
+          git config user.email "catalog@rumahl.com"
+          git checkout -B "$branch"
+          node scripts/import-release.mjs \
+            --app "${{ steps.plan.outputs.app }}" \
+            --version "${{ steps.plan.outputs.version }}" \
+            --repository "${{ steps.plan.outputs.repository }}"
+          node scripts/validate.mjs | tee validation.log
+          git add apps
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -m "feat(apps): add ${{ steps.plan.outputs.app }} ${{ steps.plan.outputs.version }}"
+          git push --force origin "$branch"
+
+      - name: Open the import pull request
+        if: steps.plan.outputs.action == 'import' && steps.import.outcome == 'success'
+        id: pull
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+          APP: ${{ steps.plan.outputs.app }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          ISSUE: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="$(gh pr list --head "$BRANCH" --json url --jq '.[0].url // empty')"
+          if [ -z "$url" ]; then
+            {
+              echo "Imports the signed release for \`$APP\` \`$VERSION\` requested in #$ISSUE."
+              echo
+              echo "The submission bot imported the fixed asset from the source repository"
+              echo "configured in \`store.config.json\`, ran \`scripts/validate.mjs\` and"
+              echo "attached the release under \`apps/$APP/releases/$VERSION/\`."
+              echo
+              echo "Review checklist: listing copy and screenshots, runtime and permissions,"
+              echo "install behaviour, and the source repository. A passing validation does"
+              echo "not certify the app."
+              echo
+              echo "Closes #$ISSUE"
+            } > "$RUNNER_TEMP/pull.md"
+            url="$(gh pr create --base main --head "$BRANCH" \
+              --title "feat(apps): add $APP $VERSION" \
+              --body-file "$RUNNER_TEMP/pull.md")"
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Report on the issue
+        uses: actions/github-script@v7
+        env:
+          PULL_URL: ${{ steps.pull.outputs.url }}
+          IMPORT_OUTCOME: ${{ steps.import.outcome }}
+          ACTION: ${{ steps.plan.outputs.action }}
+        with:
+          script: |
+            const fs = require("node:fs");
+            const marker = "<!-- rumahl-submission-bot -->";
+            let comment = fs.readFileSync("comment.md", "utf8").trim();
+            if (process.env.ACTION === "import" && process.env.IMPORT_OUTCOME !== "success") {
+              comment = [
+                marker,
+                "The signed release could not be imported.",
+                "",
+                "Check that the version exists as a published GitHub release with the",
+                "`release.tar.gz` asset, that the tag matches the version, and that the",
+                "signature and digests validate. The workflow log has the exact error.",
+              ].join("\n");
+            } else if (process.env.PULL_URL) {
+              comment = comment.replace(
+                "The import pull request is being prepared.",
+                `The review happens in ${process.env.PULL_URL}.`,
+              );
+            }
+            const {owner, repo} = context.repo;
+            const issue_number = context.issue.number;
+            const {data: comments} = await github.rest.issues.listComments({owner, repo, issue_number, per_page: 100});
+            const existing = comments.find((item) => item.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({owner, repo, comment_id: existing.id, body: comment});
+            } else {
+              await github.rest.issues.createComment({owner, repo, issue_number, body: comment});
+            }
+
+      - name: Label the issue
+        uses: actions/github-script@v7
+        env:
+          ACTION: ${{ steps.plan.outputs.action }}
+          IMPORT_OUTCOME: ${{ steps.import.outcome }}
+        with:
+          script: |
+            const state = process.env.ACTION === "import" && process.env.IMPORT_OUTCOME !== "success"
+              ? "blocked"
+              : process.env.ACTION;
+            const name = `submission:${state}`;
+            const {owner, repo} = context.repo;
+            try {
+              await github.rest.issues.createLabel({
+                owner, repo, name, color: "5319e7",
+                description: "Managed by the submission bot",
+              });
+            } catch (error) {
+              if (error.status !== 422) throw error;
+            }
+            await github.rest.issues.addLabels({owner, repo, issue_number: context.issue.number, labels: [name]});

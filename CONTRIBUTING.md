@@ -2,6 +2,9 @@
 
 This repository is curated storage, not an automatically published marketplace.
 Every change reaches the public catalog through an issue and a pull request.
+The Submission import workflow turns an App issue into a validated import pull
+request when the app is already configured; see
+[docs/submission-workflow.md](docs/submission-workflow.md).
 
 ## Before you open a pull request
 
@@ -60,12 +63,24 @@ does not mean the app is certified, reviewed for safety, or supported by rumahl.
 
 ## Updates
 
-- Keep the same app/theme ID and publisher identity for an update.
-- Add a new release directory with a newer version.
-- Update `listing.json` to point at the new release.
-- Keep old releases in place so existing installations and rollback are
-  inspectable.
-- A publisher or key revocation is a trust-store change and needs a separate
+Once an app is listed and its repository is in `store.config.json`, a published
+signed release updates the catalog automatically: the app repository dispatches
+`app-release`, `Repository updater` imports the signed asset, verifies every
+digest, and the catalog regenerates. No pull request is needed for that path.
+
+For a third-party app without the dispatch workflow:
+
+- open an **App submission** issue with the new version; the Submission import
+  workflow opens the import pull request, which a maintainer merges, or
+- ask a maintainer to run `Repository updater` with `workflow_dispatch` and the
+  app id plus version.
+
+Either way:
+
+- keep the same app/theme ID and publisher identity;
+- add a new release directory with a newer version;
+- keep old releases in place so installations and rollback stay inspectable;
+- a publisher or key revocation is a trust-store change and needs a separate
   review.
 
 ## Removal and revocation
