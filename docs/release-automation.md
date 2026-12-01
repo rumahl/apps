@@ -116,13 +116,13 @@ jobs:
 
 A full template lives in `docs/app-release-workflow.yml`.
 
-### 4. Store repository: publish the image
+### 4. Store repository: deploy on Vercel
 
-The store repository builds and pushes `ghcr.io/rumahl/store` with
-`GITHUB_TOKEN` (`packages: write`). The production host pulls the image and
-mounts the generated `rumahl/apps` catalog; no personal account is involved.
-Use an `environment: production` with required reviewers for the deploy step if
-the host is updated from Actions.
+The store is a standard Next.js project hosted on Vercel. Import
+`rumahl/store.rumahl.com`, keep the default `CATALOG_URL` (the public raw
+catalog) or override it explicitly, and let Vercel deploy every push to the
+production branch. The catalog is read at runtime, so app releases do not
+trigger a store deployment. No container image or personal account is involved.
 
 ## If you insist on the `rumahlos` user
 
@@ -152,7 +152,7 @@ This works, but it is strictly worse than the GitHub App + deploy key model.
 - Pin third-party actions to a full commit SHA in production (our workflows use
   major tags for readability; the actions-lock pattern from
   `home-assistant/apps` can be adopted once the repository is public).
-- Store deployment: `environment: production` with required reviewers; the host
-  pulls the GHCR image, so no SSH key is stored in Actions.
+- Store deployment: Vercel production branch with its own access control; no
+  SSH key or container registry credential is stored in Actions.
 - Never add a package-signing key to GitHub, Actions, the bot account or the
-  store image.
+  store deployment.
