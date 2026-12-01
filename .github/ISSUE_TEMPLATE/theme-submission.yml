@@ -40,7 +40,6 @@ body:
     attributes:
       label: Summary
       description: One or two sentences for the store listing.
-      maxlength: 600
     validations:
       required: true
   - type: input
