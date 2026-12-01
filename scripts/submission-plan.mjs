@@ -22,10 +22,18 @@ async function readIssueBody() {
   return process.env.ISSUE_BODY ?? "";
 }
 
-async function existingVersions(appId) {
+function issueKind() {
+  const title = process.env.ISSUE_TITLE ?? "";
+  if (title.startsWith("[Theme]")) return "theme";
+  if (title.startsWith("[App]")) return "app";
+  return "";
+}
+
+async function existingVersions(kind, appId) {
   if (!appId) return [];
+  const base = kind === "theme" ? "themes" : "apps";
   try {
-    const entries = await fs.readdir(path.join(root, "apps", appId, "releases"), {withFileTypes: true});
+    const entries = await fs.readdir(path.join(root, base, appId, "releases"), {withFileTypes: true});
     return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
   } catch {
     return [];
@@ -33,12 +41,14 @@ async function existingVersions(appId) {
 }
 
 async function main() {
+  const kind = issueKind();
+  if (!kind) throw new Error("the issue title must start with [App] or [Theme]");
   const body = await readIssueBody();
   const config = await readJson(path.join(root, "store.config.json"));
   const trust = await readJson(path.join(root, "trust", "trust-store.json"));
-  const fields = parseIssueForm(body);
-  const versions = await existingVersions(String(fields.appId ?? "").trim());
-  const plan = submissionPlan({body, config, trust, existingVersions: versions});
+  const fields = parseIssueForm(body, kind);
+  const versions = await existingVersions(kind, String(fields.appId ?? "").trim());
+  const plan = submissionPlan({kind, body, config, trust, existingVersions: versions});
   const comment = submissionComment(plan);
 
   await fs.writeFile(path.join(root, "plan.json"), `${JSON.stringify(plan, null, 2)}\n`);
@@ -47,6 +57,7 @@ async function main() {
 
   if (process.env.GITHUB_OUTPUT) {
     const outputs = {
+      kind: plan.kind,
       action: plan.action,
       app: plan.appId,
       version: plan.version,

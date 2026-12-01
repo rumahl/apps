@@ -8,7 +8,9 @@ request when the app is already configured; see
 
 ## Before you open a pull request
 
-- Open an **App submission** or **Theme submission** issue.
+- Open an **App submission** or **Theme submission** issue. The submission bot
+  validates it, posts a report with a maintainer checklist, and for a listed app
+  opens the import pull request.
 - Use a stable app or theme ID and publisher ID.
 - Sign the release with a key that is already in `trust/trust-store.json`, or add
   the public key in the same pull request.
@@ -58,8 +60,9 @@ A maintainer checks:
 - that the package can be installed in rumahl OS;
 - that a removal or revocation is possible without breaking installed users.
 
-The `Validate submissions` workflow must pass before merge. A passing workflow
-does not mean the app is certified, reviewed for safety, or supported by rumahl.
+The `Validate submissions` workflow must pass before merge, and a maintainer
+approves the pull request. A passing workflow does not mean the app is
+certified, reviewed for safety, or supported by rumahl.
 
 ## Updates
 

@@ -1,11 +1,13 @@
 name: Submission import
 
-# Turns an App submission issue into a reviewed import pull request.
+# Primary handler for App and Theme submission issues.
 #
-# The issue is untrusted input. The plan is computed by scripts/submission.mjs,
-# the release comes from the repository configured in store.config.json, and
-# the normal importer and validator check the signature and every digest. A
-# maintainer still reviews and merges.
+# The issue is untrusted input. The plan is computed by scripts/submission.mjs.
+# Apps: a known, trusted app is imported from the repository configured in
+# store.config.json; the normal importer and validator check the signature and
+# every digest. Themes: the bot validates the request and reports the package
+# layout for the pull request. Every issue gets a report with a maintainer
+# approval checklist; the bot never merges.
 on:
   issues:
     types: [opened, edited]
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   submission:
-    if: startsWith(github.event.issue.title, '[App]')
+    if: startsWith(github.event.issue.title, '[App]') || startsWith(github.event.issue.title, '[Theme]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -43,6 +45,7 @@ jobs:
         id: plan
         env:
           ISSUE_BODY_FILE: ${{ runner.temp }}/issue.md
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: node scripts/submission-plan.mjs
 
       # A GitHub App token lets the created pull request trigger the normal

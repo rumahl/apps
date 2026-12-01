@@ -98,3 +98,59 @@ test("invalid versions and missing fields are reported, not guessed", () => {
   assert.ok(plan.errors.some((error) => error.includes("version must look like")));
   assert.ok(plan.errors.some((error) => error.includes("Choose a runtime")));
 });
+
+function themeBody(overrides = {}) {
+  const values = {
+    "Theme ID": "com.example.paper",
+    Author: "Example Studio",
+    Version: "1.0.0",
+    "Source or package URL": "https://github.com/example/paper-theme",
+    Summary: "A warm paper theme.",
+    Modes: "light, dark",
+    Confirmations: "- [x] The theme is self-contained and has no remote fonts, images, styles or network calls.\n- [x] The preview is a real screenshot of the theme.\n- [x] I own or maintain this theme and can respond to security reports.",
+    ...overrides,
+  };
+  return Object.entries(values)
+    .map(([label, value]) => `### ${label}\n\n${value || "_No response_"}\n`)
+    .join("\n");
+}
+
+test("a complete theme submission is ready for a package pull request", () => {
+  const plan = submissionPlan({kind: "theme", body: themeBody()});
+  assert.equal(plan.kind, "theme");
+  assert.equal(plan.action, "review");
+  assert.equal(plan.appId, "com.example.paper");
+  assert.equal(plan.errors.length, 0);
+  const comment = submissionComment(plan);
+  assert.match(comment, /Theme submission report/);
+  assert.match(comment, /themes\/com\.example\.paper\/listing\.json/);
+  assert.match(comment, /Maintainer approval required/);
+  assert.match(comment, /Approve and merge the pull request; the bot never merges\./);
+});
+
+test("theme modes and confirmations are validated", () => {
+  const badModes = submissionPlan({kind: "theme", body: themeBody({Modes: "sepia"})});
+  assert.equal(badModes.action, "blocked");
+  assert.ok(badModes.errors.some((error) => error.includes("Modes must be light, dark or both")));
+
+  const partial = submissionPlan({kind: "theme", body: themeBody({"Confirmations": "- [x] The preview is a real screenshot of the theme."})});
+  assert.equal(partial.action, "blocked");
+  assert.ok(partial.errors.some((error) => error.includes("All three confirmations")));
+});
+
+test("theme reports show the submitted fields and a pass/fail table", () => {
+  const plan = submissionPlan({kind: "theme", body: themeBody()});
+  const comment = submissionComment(plan);
+  assert.match(comment, /\| Theme ID \| `?com\.example\.paper`? \|/);
+  assert.match(comment, /\| Check \| Result \|/);
+  assert.match(comment, /✅/);
+});
+
+test("app reports include the checks and the approval checklist", () => {
+  const plan = submissionPlan({body: body(), config, trust});
+  const comment = submissionComment(plan, {pullRequest: "PR #12"});
+  assert.match(comment, /App submission report/);
+  assert.match(comment, /PR #12/);
+  assert.match(comment, /Trusted publisher key/);
+  assert.match(comment, /Install, launch and uninstall the package/);
+});

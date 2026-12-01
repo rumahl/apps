@@ -99,23 +99,35 @@ Automation verifies bytes. It does not certify behaviour, safety or support.
 
 ## The submission workflow
 
-`.github/workflows/submission.yml` runs on every opened or edited App issue:
+`.github/workflows/submission.yml` is the primary handler for **App and Theme**
+issues. It runs on every opened or edited submission:
 
 1. `scripts/submission.mjs` parses the issue form and builds a plan without
    executing anything from the issue.
-2. Malformed fields, an untrusted key, a repository mismatch or an already
-   imported version produce a comment listing the exact fixes and the
-   `submission:blocked` label.
-3. A new app gets the listing checklist and the `submission:needs-listing`
-   label.
-4. A known app is imported on a `submission/<app>-<version>` branch, validated,
-   pushed and opened as a pull request with `submission:imported`.
+2. Every issue gets a bot report: the submitted fields, a pass/fail table, the
+   verdict and a **maintainer approval checklist**. Labels:
+   `submission:imported`, `submission:needs-listing`, `submission:review` or
+   `submission:blocked`.
+3. A known, trusted app is imported on a `submission/<app>-<version>` branch,
+   validated, pushed and opened as a pull request.
+4. A new app gets the listing checklist and the `submission:needs-listing`
+   label; the pull request with the listing comes next.
+5. A valid theme gets `submission:review` and the exact package layout for the
+   pull request. Theme packages are committed, not imported from a release
+   asset.
 
-The bot only imports and validates. Merging remains a human decision. If the
-`rumahlos` GitHub App is configured (`RELEASE_BOT_APP_ID` /
+Malformed fields, an untrusted key, a repository mismatch, invalid theme modes
+or an already imported version produce a `submission:blocked` report listing
+the exact fixes.
+
+### Approval
+
+The bot only imports, validates and reports. **A maintainer approves**: review
+the pull request, the listing and the install behaviour, then merge. The
+maintainer checklist is in every bot report and in the pull request. The bot
+never merges and never signs.
+
+If the `rumahlos` GitHub App is configured (`RELEASE_BOT_APP_ID` /
 `RELEASE_BOT_PRIVATE_KEY`), the created pull request also triggers the normal
 `Validate submissions` workflow; otherwise the bot ran the same validator and a
 maintainer can re-run it.
-
-Themes are still handled manually through the Theme submission issue and a
-pull request.

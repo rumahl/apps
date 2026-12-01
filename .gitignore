@@ -4,3 +4,7 @@ node_modules/
 .keystore
 .DS_Store
 *.tmp
+
+# Local output of scripts/submission-plan.mjs.
+/comment.md
+/plan.json
