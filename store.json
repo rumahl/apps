@@ -593,7 +593,7 @@
       }
     ]
   },
-  "catalogVersion": 3,
-  "expires": "2027-01-01T05:27:20Z",
-  "trustVersion": 1
+  "catalogVersion": 4,
+  "expires": "2027-01-01T05:33:23Z",
+  "trustVersion": 2
 }
