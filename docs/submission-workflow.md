@@ -28,6 +28,11 @@ offline publisher key. Devices verify the store signature through the root-signe
 trust metadata. This is the same model as a curated app store, but with a
 verifiable package instead of an unverified Git tree.
 
+Signing is optional. An unsigned release is listed as `signed: false`; the
+Store warns and the device requires an explicit consent before installing it.
+The curated CI key signs unsigned release archives by default, so a deliberately
+unsigned curated package must be committed without going through the importer.
+
 Independent publisher keys (the future verified-publisher tier and community
 stores) are still supported; see `docs/signing-keys.md`. They are not part of
 the curated submission path.

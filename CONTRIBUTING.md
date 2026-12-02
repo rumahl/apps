@@ -16,7 +16,8 @@ request when the app is already configured; see
   name and `submittedBy` is the maintainer.
 - Curated packages are signed after review with the store key (or the curated
   CI key for an unsigned archive). You do not need a signing key for the
-  official store. Independent publisher
+  official store. Unsigned releases are allowed; the catalog marks them and
+  the device requires explicit consent to install. Independent publisher
   keys (the future verified-publisher tier and community stores) are described
   in [docs/signing-keys.md](docs/signing-keys.md).
 - Never commit a private key, keystore, signing seed, token or user data.

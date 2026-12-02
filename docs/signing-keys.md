@@ -24,6 +24,10 @@ root key stays offline. Rotate the key by replacing the secret and adding the
 new public key to `trust/trust-store.json`, then bumping and re-signing
 `store-trust.json`.
 
+Signing is optional. An unsigned release is allowed: the catalog marks it as
+unsigned, the Store shows an "Unsigned package" warning, and the device asks
+for explicit consent before installing it. OS updates stay signature-only.
+
 The rest of this page is for **independent publishers** — the future verified
 publisher tier and community stores. The official curated store does not need
 it.

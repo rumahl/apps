@@ -507,13 +507,23 @@ export async function loadApps(root, trust) {
       throw new ValidationError(listingPath, "publisherId does not match the signed manifest");
     }
     const envelopePath = path.join(releaseRoot, "package.sig.json");
-    const envelope = await readJson(envelopePath);
-    verifyWithTrust(trust, {
-      manifestBytes,
-      manifest: validated.manifest,
-      envelope,
-      file: envelopePath,
-    });
+    let signed = true;
+    try {
+      await fs.access(envelopePath);
+    } catch {
+      // Unsigned packages are allowed. The OS asks for explicit consent and
+      // the catalog marks the entry as unsigned.
+      signed = false;
+    }
+    if (signed) {
+      const envelope = await readJson(envelopePath);
+      verifyWithTrust(trust, {
+        manifestBytes,
+        manifest: validated.manifest,
+        envelope,
+        file: envelopePath,
+      });
+    }
     const actualFiles = await listFiles(releaseRoot);
     const actual = new Map(actualFiles.map((file) => [file.relative, file.absolute]));
     for (const [relative, expected] of validated.files) {
@@ -538,6 +548,7 @@ export async function loadApps(root, trust) {
       screenshots,
       permissions: listing.permissions.length ? listing.permissions : derivedPermissions,
       manifest: validated.manifest,
+      signed,
       releaseRoot,
       appRoot,
     });
@@ -830,7 +841,7 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     publisher: app.publisher,
     developer: app.developer,
     publisherId: app.publisherId,
-    signed: true,
+    signed: app.signed,
     submittedBy: app.submittedBy,
     packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(app.release)}.package.json`,
     sourceUrl: app.source || null,
