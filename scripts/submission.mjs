@@ -13,6 +13,7 @@
  */
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/;
+const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 /// The official store signs curated packages. Submitters never provide a key.
 const CURATED_PUBLISHER = "com.rumahl";
 const VERSION = /^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$/;
@@ -114,6 +115,8 @@ function appPlan({fields, config, existingVersions}) {
   const checks = [];
   const appId = String(fields.appId ?? "").trim();
   const developer = String(fields.developer ?? "").trim();
+  const developerGithub = String(fields.developerGithub ?? "").trim();
+  const developerOrg = String(fields.developerOrg ?? "").trim();
   const version = String(fields.version ?? "").trim().replace(/^v/, "");
   const repository = normalizeRepository(fields.repository);
   const runtime = String(fields.runtime ?? "").trim().toLowerCase();
@@ -124,6 +127,11 @@ function appPlan({fields, config, existingVersions}) {
 
   if (!addCheck(checks, "App ID", ID.test(appId), appId)) errors.push("The app ID must look like com.example.notes.");
   if (!addCheck(checks, "Developer", Boolean(developer), developer)) errors.push("The upstream developer or project name is required.");
+  if (developerGithub && !LOGIN.test(developerGithub)) errors.push("The developer GitHub account is not a valid login.");
+  if (developerOrg && !LOGIN.test(developerOrg)) errors.push("The GitHub organization is not a valid login.");
+  if (developerGithub || developerOrg) {
+    warnings.push("GitHub membership is verified by a maintainer with `node scripts/verify-developer.mjs` and annotated in the listing.");
+  }
   if (!addCheck(checks, "Version", VERSION.test(version), version)) errors.push("The version must look like 1.2.3.");
   if (!addCheck(checks, "Runtime", ["web", "container", "native"].includes(runtime), runtime)) errors.push("Choose a runtime: Web, Container or Native.");
   if (!addCheck(checks, "Source repository", Boolean(repository), fields.repository)) errors.push("Use a public GitHub repository (owner/repo or its URL).");
@@ -260,11 +268,13 @@ function submittedTable(plan) {
   const fields = plan.fields ?? {};
   const keys = plan.kind === "theme"
     ? ["appId", "author", "version", "repository", "modes", "summary"]
-    : ["appId", "developer", "version", "runtime", "repository", "publisherId", "categories", "summary"];
+    : ["appId", "developer", "developerGithub", "developerOrg", "version", "runtime", "repository", "publisherId", "categories", "summary"];
   const labels = {
     appId: plan.kind === "theme" ? "Theme ID" : "App ID",
     author: "Author",
     developer: "Developer",
+    developerGithub: "Developer GitHub",
+    developerOrg: "Developer organization",
     version: "Version",
     runtime: "Runtime",
     repository: "Source",

@@ -63,6 +63,10 @@ apps/<app-id>/assets/screenshot-*.png
 store.config.json               (add the source repository)
 ```
 
+If you provide a GitHub account and organization, a maintainer verifies the
+membership with `node scripts/verify-developer.mjs` and annotates the listing.
+See `docs/developer-verification.md`.
+
 Add these in one pull request, link the issue, and let `Validate submissions`
 pass. A maintainer signs the package after approval (or CI signs an unsigned
 release archive with the curated key). After merge, later releases are

@@ -25,6 +25,18 @@ body:
     validations:
       required: true
   - type: input
+    id: developer-github
+    attributes:
+      label: Developer GitHub account (optional)
+      description: The GitHub user who maintains the upstream project. Used to verify the developer.
+      placeholder: example
+  - type: input
+    id: developer-org
+    attributes:
+      label: GitHub organization (optional)
+      description: If the developer belongs to an organization, name it here. A maintainer verifies membership with the CLI.
+      placeholder: example-org
+  - type: input
     id: version
     attributes:
       label: Version

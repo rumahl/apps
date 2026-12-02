@@ -11,7 +11,9 @@ request when the app is already configured; see
 - Open an **App submission** or **Theme submission** issue. The submission bot
   validates it, posts a report with a maintainer checklist, and for a listed app
   opens the import pull request.
-- Use a stable app or theme ID. Curated apps use the store as the signing
+- Use a stable app or theme ID. Optionally provide the developer's GitHub
+  account and organization; a maintainer verifies membership with the CLI and
+  annotates the listing. Curated apps use the store as the signing
   publisher (`publisherId: com.rumahl`); the upstream project is the display
   name and `submittedBy` is the maintainer.
 - Curated packages are signed after review with the store key (or the curated

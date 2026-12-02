@@ -416,6 +416,28 @@ async function readMedia(root, relative, field) {
   return value;
 }
 
+function githubLogin(value, field, optional = true) {
+  const login = text(value, field, 64, {optional});
+  if (!login) return "";
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(login)) {
+    throw new ValidationError(field, "must be a GitHub login");
+  }
+  return login;
+}
+
+function developerVerification(value, field) {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "object" || Array.isArray(value)) throw new ValidationError(field, "must be an object");
+  const method = text(value.method, `${field}:method`, 32);
+  const user = githubLogin(value.user, `${field}:user`, false);
+  const org = value.org === undefined || value.org === null ? "" : githubLogin(value.org, `${field}:org`, false);
+  const checkedAt = text(value.checkedAt, `${field}:checkedAt`, 32);
+  if (method !== "github-cli" || !user || !/^\d{4}-\d{2}-\d{2}T/.test(checkedAt)) {
+    throw new ValidationError(field, "is invalid");
+  }
+  return {method, user, org: org || null, checkedAt};
+}
+
 function commonListing(value, file, kind) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new ValidationError(file, "must be an object");
   if (value.schemaVersion !== 1) throw new ValidationError(file, "schemaVersion must be 1");
@@ -454,6 +476,9 @@ function commonListing(value, file, kind) {
     source: httpsUrl(value.source, `${file}:source`),
     publisher: kind === "app" ? text(value.publisher, `${file}:publisher`, 256) : "",
     developer: kind === "app" ? text(value.developer, `${file}:developer`, 256) : "",
+    developerGithub: kind === "app" ? githubLogin(value.developerGithub, `${file}:developerGithub`) : "",
+    developerOrg: kind === "app" ? githubLogin(value.developerOrg, `${file}:developerOrg`) : "",
+    developerVerified: kind === "app" ? developerVerification(value.developerVerified, `${file}:developerVerified`) : null,
     publisherId: kind === "app" ? validatePublisherId(value.publisherId, `${file}:publisherId`) : "",
     submittedBy: text(value.submittedBy, `${file}:submittedBy`, 256, {optional: true}) || "rumahl",
     author: kind === "theme" ? text(value.author, `${file}:author`, 256) : "",
@@ -840,6 +865,9 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     releaseNotes: app.releaseNotes,
     publisher: app.publisher,
     developer: app.developer,
+    developerGithub: app.developerGithub,
+    developerOrg: app.developerOrg,
+    developerVerified: app.developerVerified,
     publisherId: app.publisherId,
     signed: app.signed,
     submittedBy: app.submittedBy,
