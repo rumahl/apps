@@ -819,6 +819,11 @@ async function loadShowcase(root, rawBaseUrl) {
       description: text(value.description, `${file}:apps[${index}].description`, 12000, {optional: true}),
       releaseNotes: text(value.releaseNotes, `${file}:apps[${index}].releaseNotes`, 6000, {optional: true}),
       publisher: text(value.publisher, `${file}:apps[${index}].publisher`, 256),
+      developer: text(value.developer, `${file}:apps[${index}].developer`, 256, {optional: true}) || text(value.publisher, `${file}:apps[${index}].publisher`, 256),
+      developerGithub: githubLogin(value.developerGithub, `${file}:apps[${index}].developerGithub`),
+      developerOrg: githubLogin(value.developerOrg, `${file}:apps[${index}].developerOrg`),
+      developerVerified: developerVerification(value.developerVerified, `${file}:apps[${index}].developerVerified`),
+      signed: false,
       publisherId: value.publisherId === undefined
         ? ""
         : validatePublisherId(value.publisherId, `${file}:apps[${index}].publisherId`),

@@ -449,8 +449,18 @@
       "description": "Routines, rooms and the small things you check every day come together in one interface designed to feel at home. Karu Home keeps the overview quiet: weather, time, calendar and the state of your home at a glance.",
       "releaseNotes": "First public preview. Overview, rooms, routines, appearance settings and a dark theme.",
       "publisher": "Karu",
+      "developer": "Karu",
+      "developerGithub": "itskaru",
+      "developerOrg": "",
+      "developerVerified": {
+        "method": "github-cli",
+        "user": "itskaru",
+        "org": null,
+        "checkedAt": "2026-12-02T12:02:14Z"
+      },
+      "signed": false,
       "publisherId": "",
-      "submittedBy": "Karu",
+      "submittedBy": "itskaru",
       "sourceUrl": "https://karu.kaimdt.dev/",
       "packageUrl": "https://karu.kaimdt.dev/",
       "categories": [
@@ -484,8 +494,18 @@
       "description": "Karu Admin brings devices, users and home configuration into one place. It is still in development and not public yet.",
       "releaseNotes": "In development. Not public yet.",
       "publisher": "Karu",
+      "developer": "Karu",
+      "developerGithub": "itskaru",
+      "developerOrg": "",
+      "developerVerified": {
+        "method": "github-cli",
+        "user": "itskaru",
+        "org": null,
+        "checkedAt": "2026-12-02T12:02:15Z"
+      },
+      "signed": false,
       "publisherId": "",
-      "submittedBy": "Karu",
+      "submittedBy": "itskaru",
       "sourceUrl": "https://store.karu.kaimdt.dev/",
       "packageUrl": "https://store.karu.kaimdt.dev/",
       "categories": [
@@ -512,8 +532,18 @@
       "description": "Karu Inspect watches traffic, devices and connections around your home. It is still in development and not public yet.",
       "releaseNotes": "In development. Not public yet.",
       "publisher": "Karu",
+      "developer": "Karu",
+      "developerGithub": "itskaru",
+      "developerOrg": "",
+      "developerVerified": {
+        "method": "github-cli",
+        "user": "itskaru",
+        "org": null,
+        "checkedAt": "2026-12-02T12:02:15Z"
+      },
+      "signed": false,
       "publisherId": "",
-      "submittedBy": "Karu",
+      "submittedBy": "itskaru",
       "sourceUrl": "https://store.karu.kaimdt.dev/",
       "packageUrl": "https://store.karu.kaimdt.dev/",
       "categories": [
@@ -653,7 +683,7 @@
       }
     ]
   },
-  "catalogVersion": 14,
-  "expires": "2027-01-01T11:56:39Z",
+  "catalogVersion": 15,
+  "expires": "2027-01-01T12:03:03Z",
   "trustVersion": 3
 }

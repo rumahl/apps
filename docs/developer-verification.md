@@ -49,8 +49,18 @@ The script:
 4. writes `developerGithub`, `developerOrg` and `developerVerified` with a UTC
    timestamp.
 
-Without `--org` it verifies only that the GitHub account exists. Re-run it after
-a developer or organization change; remove the fields to withdraw the mark.
+Without `--org` it verifies only that the GitHub account exists. Showcase
+entries (projects that are not installable packages yet) use the same check:
+
+```sh
+node scripts/verify-developer.mjs \
+  --showcase showcase.json --app dev.karu.home --user itskaru
+```
+
+Karu apps are owned by the GitHub organization
+[`itskaru`](https://github.com/itskaru), are published unsigned, and carry that
+annotation. Re-run the check after a developer or organization change; remove
+the fields to withdraw the mark.
 
 ## Maintainer pages
 

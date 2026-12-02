@@ -28,8 +28,17 @@
         "showcase/karu-home/screenshots/2.jpg",
         "showcase/karu-home/screenshots/3.jpg"
       ],
-      "submittedBy": "Karu",
-      "status": "public"
+      "submittedBy": "itskaru",
+      "status": "public",
+      "developer": "Karu",
+      "developerGithub": "itskaru",
+      "signed": false,
+      "developerVerified": {
+        "method": "github-cli",
+        "user": "itskaru",
+        "org": null,
+        "checkedAt": "2026-12-02T12:02:14Z"
+      }
     },
     {
       "id": "dev.karu.admin",
@@ -51,8 +60,17 @@
       "permissions": [],
       "fullAccess": false,
       "screenshots": [],
-      "submittedBy": "Karu",
-      "status": "in-development"
+      "submittedBy": "itskaru",
+      "status": "in-development",
+      "developer": "Karu",
+      "developerGithub": "itskaru",
+      "signed": false,
+      "developerVerified": {
+        "method": "github-cli",
+        "user": "itskaru",
+        "org": null,
+        "checkedAt": "2026-12-02T12:02:15Z"
+      }
     },
     {
       "id": "dev.karu.inspect",
@@ -74,8 +92,17 @@
       "permissions": [],
       "fullAccess": false,
       "screenshots": [],
-      "submittedBy": "Karu",
-      "status": "in-development"
+      "submittedBy": "itskaru",
+      "status": "in-development",
+      "developer": "Karu",
+      "developerGithub": "itskaru",
+      "signed": false,
+      "developerVerified": {
+        "method": "github-cli",
+        "user": "itskaru",
+        "org": null,
+        "checkedAt": "2026-12-02T12:02:15Z"
+      }
     },
     {
       "id": "app.homeassistant",

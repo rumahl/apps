@@ -96,7 +96,9 @@ Either way:
 - add a new release directory with a newer version;
 - keep old releases in place so installations and rollback stay inspectable;
 - a publisher or key revocation is a trust-store change and needs a separate
-  review.
+  review;
+- Karu apps are owned by [`itskaru`](https://github.com/itskaru) and are
+  published unsigned.
 
 ## Removal and revocation
 
