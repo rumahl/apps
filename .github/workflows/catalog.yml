@@ -5,9 +5,13 @@ on:
     branches: [main]
     paths-ignore:
       - store.json
+      - store.sig.json
       - packages/**
       - theme-packages/**
   workflow_dispatch:
+  schedule:
+    # Refresh the catalog expiry and version even when nothing else changes.
+    - cron: '0 3 * * 0'
 
 permissions:
   contents: write
@@ -32,8 +36,25 @@ jobs:
         run: node scripts/validate.mjs
       - name: Build package documents and catalog
         run: node scripts/build.mjs
+      - name: Sign the catalog
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$CATALOG_SIGNING_KEY" ]; then
+            echo "::error::CATALOG_SIGNING_KEY is not configured; refusing to publish an unsigned catalog."
+            exit 1
+          fi
+          key="$RUNNER_TEMP/catalog.pem"
+          printf '%s' "$CATALOG_SIGNING_KEY" > "$key"
+          chmod 600 "$key"
+          node scripts/sign-catalog.mjs --key "$key" --key-id rumahl-catalog-2026-1
       - name: Validate generated output
-        run: node scripts/validate.mjs
+        run: |
+          node scripts/validate.mjs
+          node scripts/verify-catalog.mjs
+          node scripts/verify-store-trust.mjs
       - name: Commit generated catalog
         shell: bash
         run: |
@@ -46,7 +67,7 @@ jobs:
           fi
           git config user.name "rumahl catalog bot"
           git config user.email "catalog@rumahl.com"
-          git add store.json packages theme-packages
+          git add store.json store.sig.json packages theme-packages
           if git diff --cached --quiet; then
             echo "Catalog is already current."
             exit 0
@@ -63,7 +84,8 @@ jobs:
             git fetch origin main
             git rebase origin/main
             node scripts/build.mjs
-            git add store.json packages theme-packages
+            node scripts/sign-catalog.mjs --key "$RUNNER_TEMP/catalog.pem" --key-id rumahl-catalog-2026-1
+            git add store.json store.sig.json packages theme-packages
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
             fi

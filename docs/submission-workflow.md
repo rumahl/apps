@@ -102,6 +102,15 @@ trust store. A new publisher key therefore becomes installable without a new OS
 image; only a root key change needs one. See `docs/signing-keys.md` and
 `docs/store-trust.md` here and in the OS repository.
 
+## Catalog signature
+
+Every generated `store.json` is signed by an authorized catalog key
+(`store.sig.json`, Ed25519 over the exact bytes) with a monotonic
+`catalogVersion` and a 30-day expiry. CI signs with the `CATALOG_SIGNING_KEY`
+secret and verifies the result; a weekly schedule renews the expiry. Devices
+verify the signature for the official store and reject rollbacks or expired
+catalogs. Community sources are not verified.
+
 ## What the validator enforces
 
 - Listing schema and display limits.

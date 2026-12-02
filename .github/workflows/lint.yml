@@ -22,8 +22,10 @@ jobs:
           node-version: 22
       - name: Validate catalog, packages and signatures
         run: node scripts/validate.mjs
-      - name: Verify the signed store trust document
-        run: node scripts/verify-store-trust.mjs
+      - name: Verify the signed store trust document and catalog
+        run: |
+          node scripts/verify-store-trust.mjs
+          node scripts/verify-catalog.mjs
       - name: Test updater helpers and import flow
         run: node --test scripts/*.test.mjs
 

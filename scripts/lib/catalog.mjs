@@ -906,7 +906,7 @@ export async function validatePackageDocuments(root, {rawBaseUrl}) {
   }
 }
 
-export async function writePackages(root, {rawBaseUrl}) {
+export async function writePackages(root, {rawBaseUrl, catalogVersion, expires, trustVersion}) {
   const {catalog, apps, themes} = await buildCatalog(root, {rawBaseUrl});
   const packagesRoot = path.join(root, "packages");
   const themesRoot = path.join(root, "theme-packages");
@@ -939,6 +939,12 @@ export async function writePackages(root, {rawBaseUrl}) {
     await writeBytes(path.join(themesRoot, theme.id, `${theme.release}.theme.json`), document);
   }
 
-  await writeJson(path.join(root, "store.json"), catalog);
-  return catalog;
+  const document = {
+    ...catalog,
+    ...(Number.isInteger(catalogVersion) ? {catalogVersion} : {}),
+    ...(typeof expires === "string" ? {expires} : {}),
+    ...(Number.isInteger(trustVersion) ? {trustVersion} : {}),
+  };
+  await writeJson(path.join(root, "store.json"), document);
+  return document;
 }
