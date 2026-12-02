@@ -39,7 +39,8 @@ test("archives may only contain regular files and safe paths", () => {
   assert.throws(() => validateArchive(["../package.json"], verbose), UpdaterError);
   assert.throws(() => validateArchive(["./"], verbose), UpdaterError);
   assert.throws(() => validateArchive(names, verbose + "lrwxrwxrwx 0 0 1 Jan 1 00:00 link -> /etc\n"), UpdaterError);
-  assert.throws(() => validateArchive(["package.json"], verbose), UpdaterError);
+  // An unsigned archive is allowed; the curated importer signs it.
+  assert.doesNotThrow(() => validateArchive(["package.json"], verbose));
   assert.doesNotThrow(() => validateArchive(
     ["./", "package.json", "package.sig.json"],
     "drwxr-xr-x 0 0 0 Jan 1 00:00 ./\n-rw-r--r-- 0 0 0 Jan 1 00:00 package.json\n-rw-r--r-- 0 0 0 Jan 1 00:00 package.sig.json\n"
