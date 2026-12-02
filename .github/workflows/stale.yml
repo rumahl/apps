@@ -13,9 +13,20 @@ jobs:
   stale:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Mint the stale bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
+        with:
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
       - uses: actions/stale@v11.0.0
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          repo-token: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
           days-before-issue-stale: 30
           days-before-issue-close: 7
           days-before-pr-stale: 30

@@ -63,6 +63,9 @@ apps/<app-id>/assets/screenshot-*.png
 store.config.json               (add the source repository)
 ```
 
+Permission IDs are validated by the OS. Network access has three scopes; see
+`docs/permissions.md` for what each one means for web and container apps.
+
 If you provide a GitHub account and organization, a maintainer verifies the
 membership with `node scripts/verify-developer.mjs` and annotates the listing.
 See `docs/developer-verification.md`.
@@ -203,7 +206,8 @@ a successful `Validate submissions` run. A stale label is not enough. A pull
 request that changes publisher keys, the validator or the update configuration
 additionally needs the `security-approved` label.
 
-If the `rumahlos` GitHub App is configured (`RELEASE_BOT_APP_ID` /
-`RELEASE_BOT_PRIVATE_KEY`), the created pull request also triggers the normal
-`Validate submissions` workflow; otherwise the bot ran the same validator and a
-maintainer can re-run it.
+If the GitHub App is configured (`CATALOG_BOT_APP_ID` /
+`CATALOG_BOT_PRIVATE_KEY`, or the `RELEASE_BOT_*` fallback), the created branch,
+commit, pull request and report carry the bot identity and the pull request
+also triggers the normal `Validate submissions` workflow; otherwise the bot ran
+the same validator and a maintainer can re-run it. See `docs/bot.md`.

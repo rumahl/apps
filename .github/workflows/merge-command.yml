@@ -1,8 +1,9 @@
-name: Store bot merge
+name: Store bot commands
 
 # A maintainer comments `/bot merge` on a pull request. The bot enables GitHub
 # auto-merge, so the merge still waits for every required check. New publisher
-# keys additionally need the `security-approved` label.
+# keys additionally need the `security-approved` label. `/bot help` lists the
+# commands; unknown commands get a pointer to the help.
 on:
   issue_comment:
     types: [created]
@@ -15,12 +16,24 @@ permissions:
 
 jobs:
   merge:
-    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/bot merge')
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/bot')
     runs-on: ubuntu-latest
     steps:
-      - name: Enable auto-merge
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Mint the store bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
+        with:
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+      - name: Run the bot command
         uses: actions/github-script@v7
         with:
+          github-token: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
           script: |
             const {owner, repo} = context.repo;
             const number = context.payload.issue.number;
@@ -28,6 +41,28 @@ jobs:
             const reply = async (body) => github.rest.issues.createComment({
               owner, repo, issue_number: number, body
             });
+
+            // Never answer the bot itself: the report and help text mention
+            // `/bot` commands and must not start a loop.
+            if (comment.user?.type === "Bot") return;
+
+            const body = comment.body.trim();
+            const command = body.split(/\s+/).slice(0, 2).join(" ");
+            if (command !== "/bot merge") {
+              if (command === "/bot help") {
+                await reply([
+                  "### Store bot",
+                  "",
+                  "- `/bot merge` — enable auto-merge after `Validate submissions` passed and `security-approved` is present when required.",
+                  "- `/bot help` — show this message.",
+                  "",
+                  "The bot never approves key material or tooling changes and never merges without the required checks.",
+                ].join("\n"));
+              } else {
+                await reply(`Unknown command \`${command}\`. Try \`/bot help\`.`);
+              }
+              return;
+            }
 
             // Membership in the organization is not the same as maintainer
             // rights on this repository. Ask for the effective permission.

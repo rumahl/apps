@@ -24,13 +24,27 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Mint the store bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
+        with:
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
       - name: Publish report and labels
         uses: actions/github-script@v7
         env:
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          BOT_LOGIN: ${{ steps.bot.outputs.login }}
+          BOT_CONFIGURED: ${{ steps.bot.outputs.configured }}
         with:
+          github-token: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
           script: |
             const marker = "<!-- rumahl-store-bot -->";
             const {owner, repo} = context.repo;
@@ -73,9 +87,12 @@ jobs:
             const pending = !["success", "failure", "cancelled", "timed_out", "action_required", "stale"].includes(conclusion);
             const items = (values) => values.length ? values.map((value) => `\`${value}\``).join(", ") : "—";
 
+            const botLogin = process.env.BOT_LOGIN || "github-actions[bot]";
             const lines = [
               marker,
               "## Store bot",
+              "",
+              `**Identity:** \`${botLogin}\`${process.env.BOT_CONFIGURED === "true" ? "" : " (no GitHub App configured — set CATALOG_BOT_APP_ID / CATALOG_BOT_PRIVATE_KEY; see docs/bot.md)"}`,
               "",
               `**Validation:** ${pending ? "⏳ running" : passed ? "✅ passed" : "❌ failed"} ([run](${runUrl}))`,
               `**Apps:** ${items(apps)}`,
@@ -99,8 +116,12 @@ jobs:
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner, repo, issue_number: number, per_page: 100
             });
+            // Match the marker from any bot identity. That keeps one sticky
+            // comment when the repository moves from the default Actions
+            // identity to the GitHub App bot, and still ignores humans quoting
+            // the marker.
             const existing = comments.find((comment) =>
-              comment.user?.login === "github-actions[bot]" && comment.body?.includes(marker));
+              comment.user?.type === "Bot" && comment.body?.includes(marker));
             if (existing) {
               await github.rest.issues.updateComment({owner, repo, comment_id: existing.id, body});
             } else {

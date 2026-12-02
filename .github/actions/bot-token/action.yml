@@ -1,0 +1,73 @@
+name: rumahl bot token
+description: >-
+  Mints a short-lived token for the rumahl GitHub App so comments, commits and
+  merges carry the bot identity instead of the default Actions identity. Falls
+  back to github-actions[bot] with a warning when no App is configured.
+
+inputs:
+  app-id:
+    description: GitHub App id (CATALOG_BOT_APP_ID or RELEASE_BOT_APP_ID)
+    required: false
+    default: ""
+  private-key:
+    description: GitHub App private key
+    required: false
+    default: ""
+  owner:
+    description: Organization that owns the App installation
+    required: false
+    default: rumahl
+  repositories:
+    description: Comma-separated repositories the token is limited to
+    required: false
+    default: apps
+
+outputs:
+  token:
+    description: Installation token; empty when no App is configured
+    value: ${{ steps.app.outputs.token }}
+  login:
+    description: Bot login, for example rumahl-catalog[bot]
+    value: ${{ steps.identity.outputs.login }}
+  email:
+    description: Git author email that attributes commits to the bot
+    value: ${{ steps.identity.outputs.email }}
+  configured:
+    description: "'true' when a GitHub App token was minted"
+    value: ${{ steps.identity.outputs.configured }}
+
+runs:
+  using: composite
+  steps:
+    - id: app
+      if: ${{ inputs.app-id != '' && inputs.private-key != '' }}
+      uses: actions/create-github-app-token@v1
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.private-key }}
+        owner: ${{ inputs.owner }}
+        repositories: ${{ inputs.repositories }}
+
+    - id: identity
+      shell: bash
+      env:
+        GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+        APP_SLUG: ${{ steps.app.outputs.app-slug }}
+      run: |
+        set -euo pipefail
+        if [ -n "${APP_SLUG:-}" ]; then
+          login="${APP_SLUG}[bot]"
+          # A GitHub App bot is a real user account. The noreply address uses
+          # that account's numeric id, not the App id, so commits carry the
+          # bot's avatar and attribution.
+          id="$(gh api "users/${login}" --jq .id)"
+          email="${id}+${login}@users.noreply.github.com"
+          printf 'login=%s\n' "$login" >> "$GITHUB_OUTPUT"
+          printf 'email=%s\n' "$email" >> "$GITHUB_OUTPUT"
+          echo 'configured=true' >> "$GITHUB_OUTPUT"
+        else
+          printf 'login=%s\n' 'github-actions[bot]' >> "$GITHUB_OUTPUT"
+          printf 'email=%s\n' '41898282+github-actions[bot]@users.noreply.github.com' >> "$GITHUB_OUTPUT"
+          echo 'configured=false' >> "$GITHUB_OUTPUT"
+          echo "::warning::No GitHub App configured (CATALOG_BOT_APP_ID / CATALOG_BOT_PRIVATE_KEY). Comments and commits use github-actions[bot]. See docs/bot.md."
+        fi

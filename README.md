@@ -20,7 +20,10 @@ featured apps, hero and collections.
 ## Automation
 
 The repository is maintained by small GitHub Actions instead of a separate
-service:
+service. The workflows run as a **GitHub App bot** (`<slug>[bot]`, for example
+`rumahl-catalog[bot]`), so comments, commits, labels and merges carry one real
+bot identity with its own avatar. See `docs/bot.md`; without the App the
+workflows fall back to `github-actions[bot]` and warn.
 
 - **Validate submissions** (`pull_request`, read-only) runs the full validator,
   keeps `store.json`, `packages/` and `theme-packages/` out of pull requests and
@@ -30,15 +33,17 @@ service:
   `validation-passed` or `validation-failed`, and links the validation run. It
   reads the pull request through the GitHub API and **never executes pull
   request code**, so fork submissions are safe.
-- **`/bot merge`** is a maintainer command. It requires
+- **`/bot merge`** is a maintainer command (`/bot help` lists the commands).
+  It requires
   `validation-passed`, refuses generated files, and requires a separate
   `security-approved` label when `trust/trust-store.json`, `scripts/` or the
   workflow files changed. It enables GitHub auto-merge; every required check
   still has to pass.
 - **Regenerate catalog** runs on every push to `main`, validates, builds the
-  package documents and `store.json`, and commits them as `rumahl catalog bot`
-  with `[skip catalog]`. It rebases and retries if another merge landed during
-  the build.
+  package documents and `store.json`, and commits them as the catalog bot with
+  `[skip catalog]`. It rebases and retries if another merge landed during the
+  build. The commit author is the App's bot account, so GitHub shows its avatar
+  and keeps the action in the audit log.
 - **Store health** checks `https://store.rumahl.com/api/catalog`,
   `https://store.rumahl.com/api/health` and the raw catalog every 30 minutes.
   It opens one `store-health` issue while a target is down and closes it after
@@ -117,8 +122,9 @@ When that repository publishes a release, its workflow sends a
    releases that omit `package.json` or `package.sig.json`.
 4. Extracts the signed release, updates `listing.json` and runs the normal
    validator.
-5. Commits it as `rumahl repository bot`; the catalog workflow regenerates
-   `store.json` and the package documents.
+5. Commits it as the repository bot (`<slug>[bot]`, for example
+   `rumahl-catalog[bot]`); the catalog workflow regenerates `store.json` and
+   the package documents.
 
 The app repository only publishes the already signed files. Keep the private
 signing key outside CI.
@@ -160,7 +166,8 @@ jobs:
 The release token comes from the `rumahlos` GitHub App, not a personal
 account. Setup and the hardening checklist are in
 [`docs/release-automation.md`](docs/release-automation.md). If the source repository is private, add an `UPDATER_TOKEN` secret
-here with read access to it; otherwise the updater uses `GITHUB_TOKEN`. A
+here with read access to it; otherwise the updater uses the GitHub App bot
+token. A
 missing release or a failed signature check leaves the repository unchanged and
 fails the updater run.
 

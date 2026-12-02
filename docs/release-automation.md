@@ -3,8 +3,9 @@
 Short answer: **do not let a personal account own releases.** Use the `rumahl`
 organization, a GitHub App for short-lived tokens and a per-repository deploy
 key for the offline signing machine. You can name the GitHub App `rumahlos` so
-its bot identity is `rumahlos[bot]` without handing a user account long-lived
-credentials.
+its bot identity is `rumahlos[bot]`, or use a dedicated `rumahl-catalog` App
+(`rumahl-catalog[bot]`) for the store automation. Both are real bot accounts;
+the setup, identity and fallback are described in `bot.md`.
 
 ## Why not the `rumahlos` user account?
 
@@ -36,7 +37,10 @@ Repository permissions:
 
 Install it only on `rumahl/apps`, the app repositories and the store
 repository. No webhook is required. Store the App ID and private key as
-organization secrets (`RELEASE_BOT_APP_ID`, `RELEASE_BOT_PRIVATE_KEY`).
+organization variables/secrets (`CATALOG_BOT_APP_ID`,
+`CATALOG_BOT_PRIVATE_KEY`). The App ID may live in a variable or a secret. The workflows also accept
+`RELEASE_BOT_APP_ID` / `RELEASE_BOT_PRIVATE_KEY` as a fallback, so an existing
+`rumahlos` App keeps working.
 
 Workflows mint a token per job:
 
@@ -64,11 +68,12 @@ The private signing key stays on that machine (or in an HSM/secure enclave).
 CI and GitHub never see it. Upload the signed asset to a **draft** release and
 publish it only after `release.tar.gz` is attached; the app workflow runs on
 `release: published` and expects the asset to be there. If the machine also
-pushes directly to a repository, set the commit identity to the release bot:
+pushes directly to a repository, set the commit identity to the bot account.
+The numeric id is the bot user's id, not the App id:
 
 ```sh
-git config user.name "rumahlos"
-git config user.email "releases@rumahl.com"
+git config user.name "rumahlos[bot]"
+git config user.email "<bot-user-id>+rumahlos[bot]@users.noreply.github.com"
 ```
 
 ### 3. App repository: build, publish, dispatch

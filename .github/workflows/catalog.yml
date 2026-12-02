@@ -29,6 +29,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Mint the catalog bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
+        with:
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+      - name: Use the catalog bot identity
+        env:
+          TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ steps.bot.outputs.login }}
+          EMAIL: ${{ steps.bot.outputs.email }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "$LOGIN"
+          git config user.email "$EMAIL"
+          # Push with the App token so the commit is attributed to the bot and
+          # follow-up workflows are not suppressed by GITHUB_TOKEN recursion.
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -65,8 +87,6 @@ jobs:
             echo "Already current." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git config user.name "rumahl catalog bot"
-          git config user.email "catalog@rumahl.com"
           git add store.json store.sig.json packages theme-packages
           if git diff --cached --quiet; then
             echo "Catalog is already current."

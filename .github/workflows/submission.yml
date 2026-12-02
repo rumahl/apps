@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -48,32 +49,43 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
         run: node scripts/submission-plan.mjs
 
-      # A GitHub App token lets the created pull request trigger the normal
-      # validation workflow. Without it the fallback token still creates the
-      # branch and pull request, and the bot ran the validator itself.
-      - id: app-token
-        if: ${{ vars.RELEASE_BOT_APP_ID != '' }}
-        uses: actions/create-github-app-token@v1
+      # The GitHub App token makes the branch, commit, pull request and
+      # comments carry the bot identity and lets the created pull request
+      # trigger the normal validation workflow. Without it the fallback token
+      # still creates the branch and pull request, and the bot ran the
+      # validator itself.
+      - name: Mint the submission bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
         with:
-          app-id: ${{ vars.RELEASE_BOT_APP_ID }}
-          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
           owner: rumahl
           repositories: apps
+      - name: Use the submission bot identity
+        env:
+          TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ steps.bot.outputs.login }}
+          EMAIL: ${{ steps.bot.outputs.email }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "$LOGIN"
+          git config user.email "$EMAIL"
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
       - name: Import the signed release
         id: import
         if: steps.plan.outputs.action == 'import'
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
           CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
           CURATED_KEY_ID: rumahl-curated-2026-1
         shell: bash
         run: |
           set -euo pipefail
           branch="${{ steps.plan.outputs.branch }}"
-          git config user.name "rumahl submission bot"
-          git config user.email "catalog@rumahl.com"
           git checkout -B "$branch"
           node scripts/import-release.mjs \
             --app "${{ steps.plan.outputs.app }}" \
@@ -92,7 +104,7 @@ jobs:
         if: steps.plan.outputs.action == 'import' && steps.import.outcome == 'success'
         id: pull
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
           BRANCH: ${{ steps.plan.outputs.branch }}
           APP: ${{ steps.plan.outputs.app }}
           VERSION: ${{ steps.plan.outputs.version }}
