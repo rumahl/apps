@@ -14,8 +14,9 @@ request when the app is already configured; see
 - Use a stable app or theme ID. Curated apps use the store as the signing
   publisher (`publisherId: com.rumahl`); the upstream project is the display
   name and `submittedBy` is the maintainer.
-- Curated packages are signed by a maintainer with the store key after review.
-  You do not need a signing key for the official store. Independent publisher
+- Curated packages are signed after review with the store key (or the curated
+  CI key for an unsigned archive). You do not need a signing key for the
+  official store. Independent publisher
   keys (the future verified-publisher tier and community stores) are described
   in [docs/signing-keys.md](docs/signing-keys.md).
 - Never commit a private key, keystore, signing seed, token or user data.

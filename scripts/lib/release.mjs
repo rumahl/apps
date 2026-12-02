@@ -1,3 +1,5 @@
+import {createPrivateKey, sign} from "node:crypto";
+
 /**
  * Pure helpers for the repository updater. No network or filesystem access, so
  * the workflow can test the risky parts (release selection and archive paths)
@@ -197,10 +199,22 @@ export function validateArchive(names, verbose) {
       }
     }
   }
-  if (!files.has("package.json") || !files.has("package.sig.json")) {
-    throw new UpdaterError("release archive must contain package.json and package.sig.json at its root");
+  if (!files.has("package.json")) {
+    throw new UpdaterError("release archive must contain package.json at its root");
   }
   return [...files];
+}
+
+/** Signs the exact manifest bytes with a curated CI key. */
+export function signManifest(manifestBytes, privateKeyPem, keyId) {
+  const key = createPrivateKey(privateKeyPem);
+  const signature = sign(null, manifestBytes, key);
+  return {
+    formatVersion: 1,
+    algorithm: "ed25519",
+    keyId,
+    signature: signature.toString("base64url"),
+  };
 }
 
 export function releaseNotes(value) {

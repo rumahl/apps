@@ -46,6 +46,9 @@ jobs:
 
       - name: Import signed release
         shell: bash
+        env:
+          CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
+          CURATED_KEY_ID: rumahl-curated-2026-1
         run: |
           set -euo pipefail
           if [ -z "$APP" ] || [ -z "$VERSION" ]; then

@@ -4,7 +4,7 @@
   "title": "Ollama",
   "summary": "Run language models on your own hardware.",
   "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
-  "publisher": "Ollama",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "0.40.19",
   "categories": [
@@ -19,5 +19,6 @@
   "permissions": [],
   "source": "https://ollama.com/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Ollama"
 }

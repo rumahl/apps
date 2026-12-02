@@ -3,23 +3,28 @@
   "keys": [
     {
       "keyId": "rumahl-examples-1",
-      "publisherId": "com.rumahl.examples",
-      "publicKey": "rpIDQ_YOm4dUVCXikFTxwLQrSvPiVteRh5xEhOiEJe4"
+      "publicKey": "rpIDQ_YOm4dUVCXikFTxwLQrSvPiVteRh5xEhOiEJe4",
+      "publisherId": "com.rumahl.examples"
     },
     {
       "keyId": "rumahl-examples-2",
-      "publisherId": "com.rumahl.examples",
-      "publicKey": "oxdrsLNzdbL_FtVRCjJNqs-9TSZ5SaIr-BNfVpSlAm4"
+      "publicKey": "oxdrsLNzdbL_FtVRCjJNqs-9TSZ5SaIr-BNfVpSlAm4",
+      "publisherId": "com.rumahl.examples"
     },
     {
       "keyId": "rumahl-apps-2026-1",
-      "publisherId": "com.rumahl",
-      "publicKey": "tnZFsXxJJf_8hKUOPIwloJoGVYgbCii1juk0qWUqLFU"
+      "publicKey": "tnZFsXxJJf_8hKUOPIwloJoGVYgbCii1juk0qWUqLFU",
+      "publisherId": "com.rumahl"
     },
     {
       "keyId": "rumahl-apps-2026-2",
-      "publisherId": "com.rumahl",
-      "publicKey": "0KW8UVB5Zy-2QULhoXHdNe_3em8yOpzlZfUQ24a12gk"
+      "publicKey": "0KW8UVB5Zy-2QULhoXHdNe_3em8yOpzlZfUQ24a12gk",
+      "publisherId": "com.rumahl"
+    },
+    {
+      "keyId": "rumahl-curated-2026-1",
+      "publicKey": "oN_5SijtjLagdgX4caOOvFrVZ6IScN6HHJj1PDdoejk",
+      "publisherId": "com.rumahl"
     }
   ]
 }

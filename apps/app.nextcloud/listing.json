@@ -4,7 +4,7 @@
   "title": "Nextcloud",
   "summary": "A self-hosted productivity platform for files, calendars and contacts.",
   "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
-  "publisher": "Nextcloud GmbH",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "35.0.3",
   "categories": [
@@ -21,5 +21,6 @@
   "permissions": [],
   "source": "https://nextcloud.com/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Nextcloud GmbH"
 }

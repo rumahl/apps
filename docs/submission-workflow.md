@@ -59,8 +59,9 @@ store.config.json               (add the source repository)
 ```
 
 Add these in one pull request, link the issue, and let `Validate submissions`
-pass. A maintainer signs the package after approval. After merge, later
-releases are imported automatically once they carry the store signature.
+pass. A maintainer signs the package after approval (or CI signs an unsigned
+release archive with the curated key). After merge, later releases are
+imported automatically once they carry the store signature.
 
 ## Updates
 
@@ -69,8 +70,9 @@ store** — not by editing the catalog:
 
 1. The app package is built and signed with the store key. For repositories
    controlled by rumahl this happens in the app repository; for a curated
-   third-party app a maintainer signs it after review. The signed
-   `release.tar.gz` (`package.json`, `package.sig.json`, payload) is published.
+   third-party app a maintainer signs it after review, or the importer signs
+   an unsigned archive with the curated CI key. The signed `release.tar.gz`
+   (`package.json`, `package.sig.json`, payload) is published.
 2. A workflow in the app repository dispatches `app-release` to this repository
    with the app id, version and source repository.
 3. `Repository updater` imports the fixed asset, verifies the signature and

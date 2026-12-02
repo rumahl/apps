@@ -17,9 +17,14 @@
       "keyId": "rumahl-apps-2026-2",
       "publicKey": "0KW8UVB5Zy-2QULhoXHdNe_3em8yOpzlZfUQ24a12gk",
       "publisherId": "com.rumahl"
+    },
+    {
+      "keyId": "rumahl-curated-2026-1",
+      "publicKey": "oN_5SijtjLagdgX4caOOvFrVZ6IScN6HHJj1PDdoejk",
+      "publisherId": "com.rumahl"
     }
   ],
   "revokedKeys": [],
   "revokedPublishers": [],
-  "version": 2
+  "version": 3
 }

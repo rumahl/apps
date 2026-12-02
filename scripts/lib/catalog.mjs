@@ -453,6 +453,7 @@ function commonListing(value, file, kind) {
     releaseNotes: text(value.releaseNotes, `${file}:releaseNotes`, 6000, {optional: true}),
     source: httpsUrl(value.source, `${file}:source`),
     publisher: kind === "app" ? text(value.publisher, `${file}:publisher`, 256) : "",
+    developer: kind === "app" ? text(value.developer, `${file}:developer`, 256) : "",
     publisherId: kind === "app" ? validatePublisherId(value.publisherId, `${file}:publisherId`) : "",
     submittedBy: text(value.submittedBy, `${file}:submittedBy`, 256, {optional: true}) || "rumahl",
     author: kind === "theme" ? text(value.author, `${file}:author`, 256) : "",
@@ -478,6 +479,7 @@ export async function loadApps(root, trust) {
     const listingPath = path.join(appRoot, "listing.json");
     const listing = commonListing(await readJson(listingPath), listingPath, "app");
     if (listing.id !== entry.name) throw new ValidationError(listingPath, `id must equal the directory name ${entry.name}`);
+    if (!listing.developer) throw new ValidationError(listingPath, "developer is required for curated apps");
     const icon = listing.icon ? await readMedia(appRoot, listing.icon, `${listingPath}:icon`) : null;
     const screenshots = [];
     if (Array.isArray(listing.screenshots)) {
@@ -826,7 +828,9 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     description: app.description,
     releaseNotes: app.releaseNotes,
     publisher: app.publisher,
+    developer: app.developer,
     publisherId: app.publisherId,
+    signed: true,
     submittedBy: app.submittedBy,
     packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(app.release)}.package.json`,
     sourceUrl: app.source || null,

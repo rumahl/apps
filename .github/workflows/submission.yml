@@ -66,6 +66,8 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
+          CURATED_KEY_ID: rumahl-curated-2026-1
         shell: bash
         run: |
           set -euo pipefail

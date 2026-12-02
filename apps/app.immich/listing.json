@@ -4,7 +4,7 @@
   "title": "Immich",
   "summary": "A private home for your photos and videos.",
   "description": "Immich backs up, organises and searches your photos and videos from your own hardware. Albums, faces, map views and a mobile upload flow keep a personal library independent of a cloud account.",
-  "publisher": "Immich",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "3.4.2",
   "categories": [
@@ -20,5 +20,6 @@
   "permissions": [],
   "source": "https://immich.app/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Immich"
 }

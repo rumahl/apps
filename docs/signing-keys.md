@@ -10,10 +10,19 @@ do **not** create or submit a signing key:
 - the person or team that packages the app is `submittedBy` (shown as the
   maintainer).
 
-After review, a maintainer builds the package and signs it with the store's
-offline publisher key (`rumahl-apps-*`). The store trust metadata authorises
-that key for devices, so users can verify the package without knowing who
-submitted it.
+After review, the package is signed as `com.rumahl` with the store signing key
+(`rumahl-apps-*` or the curated CI key below). The store trust metadata
+authorises that key for devices, so users can verify the package without
+knowing who submitted it.
+
+The curated CI key `rumahl-curated-2026-1` lives in the GitHub Actions secret
+`CURATED_SIGNING_KEY`. The importer signs an unsigned release archive with it
+before validation when the source repository is trusted. This is the same
+trade-off as the catalog signing key: a CI compromise can sign curated
+packages, but it cannot add publisher keys or change the root of trust. The
+root key stays offline. Rotate the key by replacing the secret and adding the
+new public key to `trust/trust-store.json`, then bumping and re-signing
+`store-trust.json`.
 
 The rest of this page is for **independent publishers** — the future verified
 publisher tier and community stores. The official curated store does not need

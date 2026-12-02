@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   appSource, compareVersions, isPrerelease, normalizeVersion, releaseNotes,
-  releasePolicy, releaseTagCandidates, selectReleaseAsset, validateArchive, UpdaterError
+  releasePolicy, releaseTagCandidates, selectReleaseAsset, signManifest, validateArchive, UpdaterError
 } from "./lib/release.mjs";
 
 test("the source repository and asset come from the store config", () => {
@@ -93,4 +93,15 @@ test("an update policy blocks downgrades, prereleases and publisher changes", ()
     nextManifest: {...currentManifest, app: {...currentManifest.app, runtime: {kind: "native"}}},
   });
   assert.equal(runtimeChange.review.length, 1);
+});
+
+
+test("the curated signing helper produces a verifiable envelope", async () => {
+  const {generateKeyPairSync, verify} = await import("node:crypto");
+  const {privateKey, publicKey} = generateKeyPairSync("ed25519");
+  const pem = privateKey.export({format: "pem", type: "pkcs8"});
+  const bytes = Buffer.from("{\"formatVersion\":1}\n");
+  const envelope = signManifest(bytes, pem, "curated-1");
+  assert.equal(envelope.keyId, "curated-1");
+  assert.equal(verify(null, bytes, publicKey, Buffer.from(envelope.signature, "base64url")), true);
 });

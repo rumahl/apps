@@ -16,12 +16,30 @@ import {promises as fs} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
-import {appSource, normalizeVersion, releaseNotes, releasePolicy, releaseTagCandidates, selectReleaseAsset, validateArchive, UpdaterError} from "./lib/release.mjs";
+import {appSource, normalizeVersion, releaseNotes, releasePolicy, releaseTagCandidates, selectReleaseAsset, signManifest, validateArchive, UpdaterError} from "./lib/release.mjs";
 import {readJson, writeJson, ValidationError} from "./lib/util.mjs";
 
 const MAX_BYTES = 64 * 1024 * 1024;
 const root = process.cwd();
 const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+/// CI key for curated packages. A package without a signature is signed here
+/// after review; the key is authorised by the root-signed trust metadata and
+/// never stored in the repository.
+const curatedKey = process.env.CURATED_SIGNING_KEY || "";
+const curatedKeyId = process.env.CURATED_KEY_ID || "rumahl-curated-2026-1";
+
+async function signCurated(releaseRoot) {
+  if (!curatedKey) {
+    throw new UpdaterError("release is unsigned and CURATED_SIGNING_KEY is not configured");
+  }
+  const manifest = await fs.readFile(path.join(releaseRoot, "package.json"));
+  const envelope = signManifest(manifest, curatedKey, curatedKeyId);
+  await fs.writeFile(
+    path.join(releaseRoot, "package.sig.json"),
+    `${JSON.stringify(envelope, null, 2)}\n`,
+  );
+  console.log(`Signed unsigned release with ${curatedKeyId}.`);
+}
 
 function argument(name) {
   const index = process.argv.indexOf(name);
@@ -149,6 +167,11 @@ async function main() {
       "--no-same-owner", "--no-same-permissions", "--no-overwrite-dir",
     ], {env: {...process.env, LC_ALL: "C"}});
 
+    try {
+      await fs.access(path.join(releaseRoot, "package.sig.json"));
+    } catch {
+      await signCurated(releaseRoot);
+    }
     const nextManifest = await readJson(path.join(releaseRoot, "package.json"));
     const policy = releasePolicy({listing, version, currentManifest, nextManifest});
     if (policy.reasons.length > 0) {

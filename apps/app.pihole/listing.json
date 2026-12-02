@@ -4,7 +4,7 @@
   "title": "Pi-hole",
   "summary": "Network-wide ad blocking and DNS control.",
   "description": "Pi-hole is a network-wide DNS sinkhole. Block ads and trackers for every device on your network, inspect queries and keep the filtering policy on your own hardware.",
-  "publisher": "Pi-hole",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "6.6.0",
   "categories": [
@@ -20,5 +20,6 @@
   "permissions": [],
   "source": "https://pi-hole.net/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Pi-hole"
 }

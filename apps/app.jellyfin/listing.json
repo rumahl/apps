@@ -4,7 +4,7 @@
   "title": "Jellyfin",
   "summary": "Stream your films, shows, music and books from your own hardware.",
   "description": "Jellyfin is a free software media system. Organise your films, shows, music and books, stream them to your devices and keep the library on hardware you control.",
-  "publisher": "Jellyfin",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "12.4.0",
   "categories": [
@@ -21,5 +21,6 @@
   "permissions": [],
   "source": "https://jellyfin.org/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Jellyfin"
 }

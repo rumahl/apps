@@ -4,7 +4,7 @@
   "title": "Nginx Proxy Manager",
   "summary": "Publish self-hosted services with managed TLS.",
   "description": "Nginx Proxy Manager puts a clean interface in front of Nginx. Publish self-hosted services, manage proxy hosts and request TLS certificates from one dashboard.",
-  "publisher": "Nginx Proxy Manager",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "2.17.1",
   "categories": [
@@ -20,5 +20,6 @@
   "permissions": [],
   "source": "https://nginxproxymanager.com/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Nginx Proxy Manager"
 }

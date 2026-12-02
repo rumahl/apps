@@ -4,7 +4,7 @@
   "title": "Open WebUI",
   "summary": "A local-first chat workspace for your models.",
   "description": "Open WebUI is a local-first chat interface for Ollama and OpenAI-compatible models. Conversations, prompts and documents stay on your server, with a familiar workspace for models and tools.",
-  "publisher": "Open WebUI",
+  "publisher": "rumahl",
   "publisherId": "com.rumahl",
   "release": "0.13.5",
   "categories": [
@@ -20,5 +20,6 @@
   "permissions": [],
   "source": "https://openwebui.com/",
   "releaseNotes": "",
-  "submittedBy": "rumahl"
+  "submittedBy": "rumahl",
+  "developer": "Open WebUI"
 }
