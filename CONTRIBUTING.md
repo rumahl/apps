@@ -11,11 +11,13 @@ request when the app is already configured; see
 - Open an **App submission** or **Theme submission** issue. The submission bot
   validates it, posts a report with a maintainer checklist, and for a listed app
   opens the import pull request.
-- Use a stable app or theme ID and publisher ID.
-- Sign the release with a key that is already in `trust/trust-store.json`, or add
-  the public key in the same pull request. See
-  [docs/signing-keys.md](docs/signing-keys.md) for key generation, the key ID
-  and rotation.
+- Use a stable app or theme ID. Curated apps use the store as the signing
+  publisher (`publisherId: com.rumahl`); the upstream project is the display
+  name and `submittedBy` is the maintainer.
+- Curated packages are signed by a maintainer with the store key after review.
+  You do not need a signing key for the official store. Independent publisher
+  keys (the future verified-publisher tier and community stores) are described
+  in [docs/signing-keys.md](docs/signing-keys.md).
 - Never commit a private key, keystore, signing seed, token or user data.
 - Keep a release immutable. Publish a new version instead of replacing files in
   an existing version directory.
@@ -41,7 +43,7 @@ themes/<theme-id>/releases/<version>/theme.json
 themes/<theme-id>/releases/<version>/...
 ```
 
-For a new publisher:
+For an independent publisher (not required for curated apps):
 
 ```
 trust/trust-store.json
@@ -54,7 +56,7 @@ Do not edit `store.json`, `packages/`, or `theme-packages/` by hand. The
 
 A maintainer checks:
 
-- the publisher identity and signing key;
+- the developer, submitter and (for curated apps) the store signing identity;
 - the signed manifest and every digest;
 - the listing copy, icon, screenshots and categories;
 - the runtime and permission surface;

@@ -1,5 +1,24 @@
 # Signing keys and key IDs
 
+## Curated apps (default)
+
+The official store is **curated and signed by rumahl**. For a curated app you
+do **not** create or submit a signing key:
+
+- the store is the signing publisher (`publisherId: com.rumahl`),
+- the upstream project is the `publisher` display name,
+- the person or team that packages the app is `submittedBy` (shown as the
+  maintainer).
+
+After review, a maintainer builds the package and signs it with the store's
+offline publisher key (`rumahl-apps-*`). The store trust metadata authorises
+that key for devices, so users can verify the package without knowing who
+submitted it.
+
+The rest of this page is for **independent publishers** — the future verified
+publisher tier and community stores. The official curated store does not need
+it.
+
 ## What a key ID is
 
 A key ID is a **short, stable label you choose** for one Ed25519 key pair, for
@@ -41,7 +60,7 @@ Back up the private key and keep it outside the repository and CI. `.pem` files
 are ignored, and the validator rejects private key material anywhere in the
 repository.
 
-## Register the public key
+## Register the public key (independent publishers)
 
 Add the printed entry to `trust/trust-store.json` in the pull request that adds
 your listing:
@@ -57,7 +76,8 @@ your listing:
 
 A maintainer reviews the publisher identity before merge. Once merged, the
 submission bot accepts the key ID, and `Validate submissions` verifies the
-signature of every release.
+signature of every release. This path is for the future verified-publisher
+tier and for community stores; curated apps use the store key.
 
 An unregistered key is not an error in the first submission of a new app: the
 bot shows it as **pending** and the listing pull request is where it gets added.

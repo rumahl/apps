@@ -6,21 +6,22 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this issue for a new app, an update, or a removal request. A maintainer will review it and ask for a pull request with the signed package.
-        Do not paste private keys or credentials.
+        Use this issue for a new app, an update, or a removal request. A maintainer reviews it and asks for a pull request with the package source and listing.
+        rumahl signs curated packages as the publisher after review, so you do not need a signing key. Do not paste private keys or credentials.
   - type: input
     id: app-id
     attributes:
       label: App ID
-      description: The stable reverse-domain ID from the signed manifest.
+      description: The stable reverse-domain ID from the package manifest.
       placeholder: com.example.notes
     validations:
       required: true
   - type: input
-    id: publisher-id
+    id: developer
     attributes:
-      label: Publisher ID
-      placeholder: com.example
+      label: Developer
+      description: The upstream project or author shown on the listing. rumahl is the signing publisher for curated apps.
+      placeholder: Example Project
     validations:
       required: true
   - type: input
@@ -46,14 +47,6 @@ body:
       label: Source or package URL
       description: A public repository or a pull request that contains the package.
       placeholder: https://github.com/example/notes
-    validations:
-      required: true
-  - type: input
-    id: key
-    attributes:
-      label: Signing key ID
-      description: The label you chose for the Ed25519 key, for example example-1. Create one with scripts/new-signing-key.mjs; see docs/signing-keys.md in the repository.
-      placeholder: example-1
     validations:
       required: true
   - type: textarea
@@ -83,7 +76,7 @@ body:
       options:
         - label: I own or maintain this package and can respond to security reports.
           required: true
-        - label: The package is signed and the private key is not included.
+        - label: I have the right to distribute this package and it contains no private keys, credentials or user data.
           required: true
         - label: The listing does not claim certification, review or support that does not exist.
           required: true

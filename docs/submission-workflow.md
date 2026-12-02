@@ -16,42 +16,61 @@ A second repository would only make sense if submissions were accepted by a
 different team with a different release cadence. Until then it is a hop, not a
 control.
 
+## Curated apps are signed by rumahl
+
+The official store is curated. The **store is the signing publisher**
+(`publisherId: com.rumahl`); the upstream project is the `developer`/publisher
+display name and `submittedBy` names the maintainer. Submitters do **not**
+create a key and do not sign packages.
+
+After review, a maintainer builds the package and signs it with the store's
+offline publisher key. Devices verify the store signature through the root-signed
+trust metadata. This is the same model as a curated app store, but with a
+verifiable package instead of an unverified Git tree.
+
+Independent publisher keys (the future verified-publisher tier and community
+stores) are still supported; see `docs/signing-keys.md`. They are not part of
+the curated submission path.
+
 ## New app
 
 ```
-Issue (App submission form)
+Issue (App submission form: id, developer, version, runtime, source, listing)
   └─ Submission import workflow
-       ├─ validates app id, publisher, key, version and source repository
+       ├─ validates the form and the source repository
        ├─ new app? → asks for a reviewed listing pull request
        └─ known app? → imports the signed release into a pull request
             └─ maintainer review
+                 ├─ build and sign the curated package as com.rumahl
                  └─ merge
                       └─ Regenerate catalog workflow
                            └─ store.json + packages/
                                 └─ store.rumahl.com (reads it at runtime)
 ```
 
-A new app needs a listing before any release can be imported:
+A new app needs a listing and the package source before anything can be
+imported:
 
 ```
 apps/<app-id>/listing.json
 apps/<app-id>/assets/icon.png
 apps/<app-id>/assets/screenshot-*.png
-trust/trust-store.json          (new publisher key, separate review)
 store.config.json               (add the source repository)
 ```
 
 Add these in one pull request, link the issue, and let `Validate submissions`
-pass. After merge, the version from the issue can be imported and later
-releases are automatic.
+pass. A maintainer signs the package after approval. After merge, later
+releases are imported automatically once they carry the store signature.
 
 ## Updates
 
-**Yes, listed apps update automatically** — through signed releases, not by
-editing the catalog:
+**Yes, listed apps update automatically once the release is signed by the
+store** — not by editing the catalog:
 
-1. The app repository publishes a GitHub release with the signed
-   `release.tar.gz` asset (`package.json`, `package.sig.json`, payload).
+1. The app package is built and signed with the store key. For repositories
+   controlled by rumahl this happens in the app repository; for a curated
+   third-party app a maintainer signs it after review. The signed
+   `release.tar.gz` (`package.json`, `package.sig.json`, payload) is published.
 2. A workflow in the app repository dispatches `app-release` to this repository
    with the app id, version and source repository.
 3. `Repository updater` imports the fixed asset, verifies the signature and

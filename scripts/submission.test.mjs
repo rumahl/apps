@@ -22,11 +22,10 @@ const trust = {
 function body(overrides = {}) {
   const values = {
     "App ID": "app.pihole",
-    "Publisher ID": "com.example",
+    Developer: "Pi-hole",
     Version: "1.2.3",
     Runtime: "Container",
     "Source or package URL": "https://github.com/rumahl/app-pihole",
-    "Signing key ID": "example-1",
     Summary: "A useful app.",
     Categories: "Networking, Security",
     "What should a reviewer test?": "Install, launch, uninstall.",
@@ -54,12 +53,15 @@ test("repository URLs normalise to owner/repo", () => {
   assert.equal(normalizeRepository("https://gitlab.com/x/y"), "");
 });
 
-test("a known app with a trusted key is imported", () => {
+test("a known app is imported and signed by the curated publisher", () => {
   const plan = submissionPlan({body: body(), config, trust});
   assert.equal(plan.action, "import");
   assert.equal(plan.branch, "submission/app.pihole-1.2.3");
+  assert.equal(plan.publisherId, "com.rumahl");
   assert.equal(plan.errors.length, 0);
-  assert.match(submissionComment(plan), /Imported `app\.pihole`/);
+  const comment = submissionComment(plan);
+  assert.match(comment, /Imported `app\.pihole`/);
+  assert.match(comment, /com\.rumahl/);
 });
 
 test("a new app needs a reviewed listing instead of an import", () => {
@@ -68,14 +70,10 @@ test("a new app needs a reviewed listing instead of an import", () => {
   assert.match(submissionComment(plan), /needs a reviewed listing/);
 });
 
-test("mismatched repositories, unknown keys and duplicate versions block", () => {
+test("mismatched repositories and duplicate versions block", () => {
   const mismatch = submissionPlan({body: body({"Source or package URL": "https://github.com/example/other"}), config, trust});
   assert.equal(mismatch.action, "blocked");
   assert.ok(mismatch.errors.some((error) => error.includes("configured for rumahl/app-pihole")));
-
-  const unknownKey = submissionPlan({body: body({"Signing key ID": "unknown-1"}), config, trust});
-  assert.equal(unknownKey.action, "blocked");
-  assert.ok(unknownKey.errors.some((error) => error.includes("not trusted")));
 
   const duplicate = submissionPlan({body: body(), config, trust, existingVersions: ["1.2.3"]});
   assert.equal(duplicate.action, "blocked");
@@ -151,19 +149,20 @@ test("app reports include the checks and the approval checklist", () => {
   const comment = submissionComment(plan, {pullRequest: "PR #12"});
   assert.match(comment, /App submission report/);
   assert.match(comment, /PR #12/);
-  assert.match(comment, /Trusted publisher key/);
+  assert.match(comment, /Developer/);
+  assert.match(comment, /Signing publisher/);
   assert.match(comment, /Install, launch and uninstall the package/);
 });
 
-test("a new publisher key is pending, not blocking, for a new app", () => {
+test("a new app needs a listing and is signed by the store after review", () => {
   const plan = submissionPlan({
-    body: body({"App ID": "com.example.notes", "Source or package URL": "https://github.com/example/notes", "Signing key ID": "new-key-1"}),
+    body: body({"App ID": "com.example.notes", "Developer": "Example", "Source or package URL": "https://github.com/example/notes"}),
     config,
     trust,
   });
   assert.equal(plan.action, "needs-listing");
-  const check = plan.checks.find((item) => item.label === "Trusted publisher key");
-  assert.equal(check.state, "pending");
-  assert.match(submissionComment(plan), /⏳/);
-  assert.match(submissionComment(plan), /Add the public signing key to `trust\/trust-store\.json`/);
+  const comment = submissionComment(plan);
+  assert.match(comment, /signs the curated package as `com\.rumahl`/);
+  assert.match(comment, /no submitter key is needed/);
+  assert.doesNotMatch(comment, /Add the public signing key/);
 });
