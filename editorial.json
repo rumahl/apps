@@ -9,23 +9,23 @@
     "image": "showcase/jellyfin/screenshots/1.webp"
   },
   "featured": [
-    "app.homeassistant",
-    "app.jellyfin",
-    "app.immich",
-    "app.nextcloud",
-    "app.ollama"
+    "io.home-assistant.app",
+    "org.jellyfin.server",
+    "app.immich.server",
+    "com.nextcloud.server",
+    "com.ollama.server"
   ],
   "popular": [
-    "app.homeassistant",
-    "app.jellyfin",
-    "app.immich",
-    "app.nextcloud"
+    "io.home-assistant.app",
+    "org.jellyfin.server",
+    "app.immich.server",
+    "com.nextcloud.server"
   ],
   "recent": [
-    "app.openwebui",
-    "app.hermesagent",
-    "app.pihole",
-    "app.nginxproxymanager"
+    "com.openwebui.app",
+    "com.nousresearch.hermes.server",
+    "net.pi-hole.server",
+    "com.nginxproxymanager.server"
   ],
   "feature": {
     "eyebrow": "Your private cloud",
@@ -34,12 +34,12 @@
     "cta": "Browse apps",
     "target": "All Apps",
     "appIds": [
-      "app.immich",
-      "app.nextcloud",
-      "app.paperlessngx",
-      "app.jellyfin",
-      "app.homeassistant",
-      "app.ollama"
+      "app.immich.server",
+      "com.nextcloud.server",
+      "com.paperless-ngx.server",
+      "org.jellyfin.server",
+      "io.home-assistant.app",
+      "com.ollama.server"
     ]
   },
   "collections": [

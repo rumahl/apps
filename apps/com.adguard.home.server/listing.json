@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "com.adguard.home.server",
+  "title": "AdGuard Home",
+  "summary": "Network-wide privacy protection for your home.",
+  "description": "AdGuard Home is a network-wide DNS filter. Block ads and trackers, inspect query logs and keep the filtering policy on your own hardware.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "1.0.0",
+  "categories": [
+    "Networking",
+    "Security"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp"
+  ],
+  "featured": false,
+  "permissions": [],
+  "source": "https://adguard.com/adguard-home/overview.html",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "AdGuard"
+}

@@ -3,40 +3,40 @@
   "description": "Signed apps and themes for rumahl OS. Public catalog, package storage and review workflow.",
   "rawBaseUrl": "https://raw.githubusercontent.com/rumahl/apps/main",
   "apps": {
-    "app.adguardhome": {
+    "com.adguard.home.server": {
       "repository": "rumahl/app-adguardhome"
     },
-    "app.hermesagent": {
+    "com.nousresearch.hermes.server": {
       "repository": "rumahl/app-hermesagent"
     },
-    "app.homeassistant": {
+    "io.home-assistant.app": {
       "repository": "rumahl/app-homeassistant"
     },
-    "app.immich": {
+    "app.immich.server": {
       "repository": "rumahl/app-immich"
     },
-    "app.jellyfin": {
+    "org.jellyfin.server": {
       "repository": "rumahl/app-jellyfin"
     },
-    "app.nextcloud": {
+    "com.nextcloud.server": {
       "repository": "rumahl/app-nextcloud"
     },
-    "app.nginxproxymanager": {
+    "com.nginxproxymanager.server": {
       "repository": "rumahl/app-nginxproxymanager"
     },
-    "app.ollama": {
+    "com.ollama.server": {
       "repository": "rumahl/app-ollama"
     },
-    "app.openwebui": {
+    "com.openwebui.app": {
       "repository": "rumahl/app-openwebui"
     },
-    "app.paperlessngx": {
+    "com.paperless-ngx.server": {
       "repository": "rumahl/app-paperlessngx"
     },
-    "app.pihole": {
+    "net.pi-hole.server": {
       "repository": "rumahl/app-pihole"
     },
-    "app.tailscale": {
+    "com.tailscale.server": {
       "repository": "rumahl/app-tailscale"
     }
   }

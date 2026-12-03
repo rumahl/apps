@@ -6,8 +6,8 @@ import {
 } from "./lib/release.mjs";
 
 test("the source repository and asset come from the store config", () => {
-  const config = {apps: {"app.pihole": {repository: "rumahl/app-pihole"}}};
-  assert.deepEqual(appSource(config, "app.pihole"), {
+  const config = {apps: {"net.pi-hole.server": {repository: "rumahl/app-pihole"}}};
+  assert.deepEqual(appSource(config, "net.pi-hole.server"), {
     repository: "rumahl/app-pihole",
     asset: "release.tar.gz"
   });

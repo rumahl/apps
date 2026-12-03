@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "com.paperless-ngx.server",
+  "title": "Paperless-ngx",
+  "summary": "Turn scans and PDFs into a searchable document archive.",
+  "description": "Bring invoices, receipts and letters into one archive by uploading files, using a watched folder or setting up email import. OCR makes the text in scans searchable, so you can find a document even when you do not remember its filename. Use tags, correspondents and document types to organise the archive, and save views for searches you run often.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "3.5.1",
+  "categories": [
+    "Productivity",
+    "Files"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp",
+    "assets/screenshot-3.webp"
+  ],
+  "featured": false,
+  "permissions": [],
+  "source": "https://docs.paperless-ngx.com/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "Paperless-ngx"
+}

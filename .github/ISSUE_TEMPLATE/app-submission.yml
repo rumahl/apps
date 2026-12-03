@@ -12,8 +12,8 @@ body:
     id: app-id
     attributes:
       label: App ID
-      description: The stable reverse-domain ID from the package manifest.
-      placeholder: com.example.notes
+      description: The stable reverse-domain ID from the package manifest, derived from the project's own domain (for example io.home-assistant.app or org.jellyfin.server).
+      placeholder: org.example.app
     validations:
       required: true
   - type: input

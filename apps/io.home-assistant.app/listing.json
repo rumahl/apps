@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "io.home-assistant.app",
+  "title": "Home Assistant",
+  "summary": "Local home automation for lights, sensors and services.",
+  "description": "Home Assistant is an open-source home automation platform that puts local control and privacy first. Connect lights, sensors, media players and services from one local dashboard, and keep the automations in your home.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "2026.11.3",
+  "categories": [
+    "Automation",
+    "Home"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp"
+  ],
+  "featured": true,
+  "permissions": [],
+  "source": "https://www.home-assistant.io/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "screenshotAspect": "portrait",
+  "developer": "Home Assistant"
+}

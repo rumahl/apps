@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "publisherId": "com.rumahl",
+  "app": {
+    "appId": "io.home-assistant.app",
+    "version": "2026.11.3",
+    "displayName": "Home Assistant",
+    "runtime": {
+      "kind": "container",
+      "services": [
+        {
+          "id": "main",
+          "image": "ghcr.io/home-assistant/home-assistant@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847",
+          "environment": [
+            {
+              "name": "TZ",
+              "value": "UTC"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "config",
+              "path": "/config"
+            }
+          ],
+          "user": "image",
+          "readOnlyRootfs": false
+        }
+      ],
+      "entrypoints": [
+        {
+          "id": "main",
+          "kind": "endpoint",
+          "service": "main",
+          "endpoint": "web",
+          "protocol": "http",
+          "port": 8123,
+          "path": "/",
+          "health": "/"
+        }
+      ]
+    },
+    "lifecycle": "always-on",
+    "permissions": [
+      {
+        "id": "com.rumahl.os.network",
+        "scope": "user-selected",
+        "required": true,
+        "reason": "Connect to the services and devices this app manages."
+      }
+    ]
+  }
+}

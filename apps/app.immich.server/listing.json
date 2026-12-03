@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "app.immich.server",
+  "title": "Immich",
+  "summary": "Back up and browse your phone photos and videos on your own server.",
+  "description": "Choose which albums to upload from the Immich mobile app, and optionally mirror those albums on your server. Find photos by people or by describing what you remember, and browse geotagged photos on a map. Keep a separate backup of your library and database; phone upload alone is not a full disaster-recovery backup.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "3.4.2",
+  "categories": [
+    "Files",
+    "Media"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp"
+  ],
+  "featured": true,
+  "permissions": [],
+  "source": "https://immich.app/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "Immich"
+}

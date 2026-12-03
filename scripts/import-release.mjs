@@ -8,7 +8,7 @@
  * the result with the normal validator before the workflow commits it.
  *
  * Usage:
- *   node scripts/import-release.mjs --app app.pihole --version 6.6.0 \
+ *   node scripts/import-release.mjs --app net.pi-hole.server --version 6.6.0 \
  *     --repository rumahl/app-pihole
  */
 import {execFileSync} from "node:child_process";

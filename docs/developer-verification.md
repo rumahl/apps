@@ -37,7 +37,7 @@ runs the command on a machine with `gh` authenticated:
 
 ```sh
 node scripts/verify-developer.mjs \
-  --listing apps/app.example/listing.json \
+  --listing apps/com.example.app/listing.json \
   --user alice --org example-org
 ```
 

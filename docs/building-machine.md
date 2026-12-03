@@ -205,16 +205,16 @@ not a floating tag, in anything that ships.
 For a local OCI archive (only for the small embedded path):
 
 ```sh
-mkdir -p apps/app.example/releases/1.0.0/runtime
+mkdir -p apps/com.example.app/releases/1.0.0/runtime
 skopeo copy --override-arch amd64 \
   "docker://$IMAGE" \
-  "oci-archive:apps/app.example/releases/1.0.0/runtime/app.oci"
+  "oci-archive:apps/com.example.app/releases/1.0.0/runtime/app.oci"
 ```
 
 Check the result before signing:
 
 ```sh
-ls -lh apps/app.example/releases/1.0.0/runtime/app.oci
+ls -lh apps/com.example.app/releases/1.0.0/runtime/app.oci
 # Must be under the embedded package limit (~24 MiB practical payload).
 ```
 
@@ -279,8 +279,8 @@ apps/<id>/releases/README.md
 ```sh
 cd /workspace/apps
 node scripts/sign-release.mjs \
-  --release apps/app.homeassistant/releases/2026.11.3 \
-  --manifest apps/app.homeassistant/manifest.template.json \
+  --release apps/io.home-assistant.app/releases/2026.11.3 \
+  --manifest apps/io.home-assistant.app/manifest.template.json \
   --key /run/secrets/rumahl-apps-2026-2.pem \
   --key-id rumahl-apps-2026-2
 ```
@@ -308,7 +308,7 @@ With all twelve apps signed, validation reports `Validated 12 app(s)`. A new
 draft without a release is skipped with:
 
 ```
-Draft app skipped: app.example (no release 1.0.0 yet)
+Draft app skipped: com.example.app (no release 1.0.0 yet)
 ```
 
 That is not an error. Once a release exists and validates, the app appears in
@@ -371,8 +371,8 @@ Example secret handling:
 - name: Sign
   run: |
     node scripts/sign-release.mjs \
-      --release apps/app.example/releases/1.0.0 \
-      --manifest apps/app.example/manifest.template.json \
+      --release apps/com.example.app/releases/1.0.0 \
+      --manifest apps/com.example.app/manifest.template.json \
       --key "$RUNNER_TEMP/key.pem" \
       --key-id rumahl-apps-2026-2
 

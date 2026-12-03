@@ -11,7 +11,7 @@ import {
 
 const config = {
   apps: {
-    "app.pihole": {repository: "rumahl/app-pihole"},
+    "net.pi-hole.server": {repository: "rumahl/app-pihole"},
   },
 };
 
@@ -21,7 +21,7 @@ const trust = {
 
 function body(overrides = {}) {
   const values = {
-    "App ID": "app.pihole",
+    "App ID": "net.pi-hole.server",
     Developer: "Pi-hole",
     Version: "1.2.3",
     Runtime: "Container",
@@ -39,7 +39,7 @@ function body(overrides = {}) {
 
 test("the rendered issue form becomes named fields", () => {
   const fields = parseIssueForm(body({"Categories": ""}));
-  assert.equal(fields.appId, "app.pihole");
+  assert.equal(fields.appId, "net.pi-hole.server");
   assert.equal(fields.categories, "");
   assert.equal(fields.runtime, "Container");
   assert.equal(checkedConfirmations(fields.confirmations).length, 3);
@@ -56,11 +56,11 @@ test("repository URLs normalise to owner/repo", () => {
 test("a known app is imported and signed by the curated publisher", () => {
   const plan = submissionPlan({body: body(), config, trust});
   assert.equal(plan.action, "import");
-  assert.equal(plan.branch, "submission/app.pihole-1.2.3");
+  assert.equal(plan.branch, "submission/net.pi-hole.server-1.2.3");
   assert.equal(plan.publisherId, "com.rumahl");
   assert.equal(plan.errors.length, 0);
   const comment = submissionComment(plan);
-  assert.match(comment, /Imported `app\.pihole`/);
+  assert.match(comment, /Imported `net\.pi-hole\.server`/);
   assert.match(comment, /com\.rumahl/);
 });
 

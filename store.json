@@ -4,7 +4,43 @@
   "description": "Signed apps and themes for rumahl OS. Public catalog, package storage and review workflow.",
   "apps": [
     {
-      "id": "app.adguardhome",
+      "id": "app.immich.server",
+      "title": "Immich",
+      "version": "3.4.2",
+      "summary": "Back up and browse your phone photos and videos on your own server.",
+      "description": "Choose which albums to upload from the Immich mobile app, and optionally mirror those albums on your server. Find photos by people or by describing what you remember, and browse geotagged photos on a map. Keep a separate backup of your library and database; phone upload alone is not a full disaster-recovery backup.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Immich",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json",
+      "sourceUrl": "https://immich.app/",
+      "categories": [
+        "Files",
+        "Media"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "com.adguard.home.server",
       "title": "AdGuard Home",
       "version": "1.0.0",
       "summary": "Network-wide privacy protection for your home.",
@@ -18,7 +54,7 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.adguardhome/1.0.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.0.package.json",
       "sourceUrl": "https://adguard.com/adguard-home/overview.html",
       "categories": [
         "Networking",
@@ -33,14 +69,87 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.adguardhome/assets/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/icon.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.adguardhome/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.adguardhome/assets/screenshot-2.webp"
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/screenshot-2.webp"
       ]
     },
     {
-      "id": "app.hermesagent",
+      "id": "com.nextcloud.server",
+      "title": "Nextcloud",
+      "version": "35.0.3",
+      "summary": "A self-hosted productivity platform for files, calendars and contacts.",
+      "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Nextcloud GmbH",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.3.package.json",
+      "sourceUrl": "https://nextcloud.com/",
+      "categories": [
+        "Files",
+        "Productivity"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/screenshot-2.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/screenshot-3.webp"
+      ]
+    },
+    {
+      "id": "com.nginxproxymanager.server",
+      "title": "Nginx Proxy Manager",
+      "version": "2.17.1",
+      "summary": "Publish self-hosted services with managed TLS.",
+      "description": "Nginx Proxy Manager puts a clean interface in front of Nginx. Publish self-hosted services, manage proxy hosts and request TLS certificates from one dashboard.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Nginx Proxy Manager",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.17.1.package.json",
+      "sourceUrl": "https://nginxproxymanager.com/",
+      "categories": [
+        "Networking",
+        "Tools"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nginxproxymanager.server/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nginxproxymanager.server/assets/screenshot-1.png",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nginxproxymanager.server/assets/screenshot-2.png"
+      ]
+    },
+    {
+      "id": "com.nousresearch.hermes.server",
       "title": "Hermes Agent",
       "version": "0.23.5",
       "summary": "A self-hosted AI agent with memory and skills.",
@@ -54,7 +163,7 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.hermesagent/0.23.5.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.5.package.json",
       "sourceUrl": "https://hermes-agent.nousresearch.com/",
       "categories": [
         "AI",
@@ -69,14 +178,158 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.hermesagent/assets/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/icon.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.hermesagent/assets/screenshot-1.png",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.hermesagent/assets/screenshot-2.png"
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-2.png"
       ]
     },
     {
-      "id": "app.homeassistant",
+      "id": "com.ollama.server",
+      "title": "Ollama",
+      "version": "0.40.19",
+      "summary": "Run language models on your own hardware.",
+      "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Ollama",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.19.package.json",
+      "sourceUrl": "https://ollama.com/",
+      "categories": [
+        "AI"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": true,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "com.openwebui.app",
+      "title": "Open WebUI",
+      "version": "0.13.5",
+      "summary": "A local-first chat workspace for your models.",
+      "description": "Open WebUI is a local-first chat interface for Ollama and OpenAI-compatible models. Conversations, prompts and documents stay on your server, with a familiar workspace for models and tools.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Open WebUI",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json",
+      "sourceUrl": "https://openwebui.com/",
+      "categories": [
+        "AI",
+        "Productivity"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.openwebui.app/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.openwebui.app/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.openwebui.app/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "com.paperless-ngx.server",
+      "title": "Paperless-ngx",
+      "version": "3.5.1",
+      "summary": "Turn scans and PDFs into a searchable document archive.",
+      "description": "Bring invoices, receipts and letters into one archive by uploading files, using a watched folder or setting up email import. OCR makes the text in scans searchable, so you can find a document even when you do not remember its filename. Use tags, correspondents and document types to organise the archive, and save views for searches you run often.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Paperless-ngx",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.1.package.json",
+      "sourceUrl": "https://docs.paperless-ngx.com/",
+      "categories": [
+        "Productivity",
+        "Files"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/screenshot-2.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/screenshot-3.webp"
+      ]
+    },
+    {
+      "id": "com.tailscale.server",
+      "title": "Tailscale",
+      "version": "1.104.7",
+      "summary": "Connect your devices securely with a zero-config mesh network.",
+      "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
+      "releaseNotes": "",
+      "publisher": "rumahl",
+      "developer": "Tailscale",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.7.package.json",
+      "sourceUrl": "https://tailscale.com/",
+      "categories": [
+        "Networking",
+        "Security"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [
+        "com.rumahl.os.network"
+      ],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.tailscale.server/assets/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.tailscale.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.tailscale.server/assets/screenshot-2.webp"
+      ]
+    },
+    {
+      "id": "io.home-assistant.app",
       "title": "Home Assistant",
       "version": "2026.11.3",
       "summary": "Local home automation for lights, sensors and services.",
@@ -90,7 +343,7 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.homeassistant/2026.11.3.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.3.package.json",
       "sourceUrl": "https://www.home-assistant.io/",
       "categories": [
         "Automation",
@@ -106,272 +359,18 @@
       "runtime": "container",
       "lifecycle": "always-on",
       "screenshotAspect": "portrait",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.homeassistant/assets/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/icon.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.homeassistant/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.homeassistant/assets/screenshot-2.webp"
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/screenshot-2.webp"
       ]
     },
     {
-      "id": "app.immich",
-      "title": "Immich",
-      "version": "3.4.2",
-      "summary": "A private home for your photos and videos.",
-      "description": "Immich backs up, organises and searches your photos and videos from your own hardware. Albums, faces, map views and a mobile upload flow keep a personal library independent of a cloud account.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Immich",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich/3.4.2.package.json",
-      "sourceUrl": "https://immich.app/",
-      "categories": [
-        "Files",
-        "Media"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": true,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich/assets/screenshot-2.webp"
-      ]
-    },
-    {
-      "id": "app.jellyfin",
-      "title": "Jellyfin",
-      "version": "12.4.0",
-      "summary": "Stream your films, shows, music and books from your own hardware.",
-      "description": "Jellyfin is a free software media system. Organise your films, shows, music and books, stream them to your devices and keep the library on hardware you control.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Jellyfin",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.jellyfin/12.4.0.package.json",
-      "sourceUrl": "https://jellyfin.org/",
-      "categories": [
-        "Media"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": true,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-2.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-3.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.jellyfin/assets/screenshot-4.webp"
-      ]
-    },
-    {
-      "id": "app.nextcloud",
-      "title": "Nextcloud",
-      "version": "35.0.3",
-      "summary": "A self-hosted productivity platform for files, calendars and contacts.",
-      "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Nextcloud GmbH",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.nextcloud/35.0.3.package.json",
-      "sourceUrl": "https://nextcloud.com/",
-      "categories": [
-        "Files",
-        "Productivity"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": true,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/screenshot-2.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nextcloud/assets/screenshot-3.webp"
-      ]
-    },
-    {
-      "id": "app.nginxproxymanager",
-      "title": "Nginx Proxy Manager",
-      "version": "2.17.1",
-      "summary": "Publish self-hosted services with managed TLS.",
-      "description": "Nginx Proxy Manager puts a clean interface in front of Nginx. Publish self-hosted services, manage proxy hosts and request TLS certificates from one dashboard.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Nginx Proxy Manager",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.nginxproxymanager/2.17.1.package.json",
-      "sourceUrl": "https://nginxproxymanager.com/",
-      "categories": [
-        "Networking",
-        "Tools"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": false,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nginxproxymanager/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nginxproxymanager/assets/screenshot-1.png",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.nginxproxymanager/assets/screenshot-2.png"
-      ]
-    },
-    {
-      "id": "app.ollama",
-      "title": "Ollama",
-      "version": "0.40.19",
-      "summary": "Run language models on your own hardware.",
-      "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Ollama",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.ollama/0.40.19.package.json",
-      "sourceUrl": "https://ollama.com/",
-      "categories": [
-        "AI"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": true,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.ollama/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.ollama/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.ollama/assets/screenshot-2.webp"
-      ]
-    },
-    {
-      "id": "app.openwebui",
-      "title": "Open WebUI",
-      "version": "0.13.5",
-      "summary": "A local-first chat workspace for your models.",
-      "description": "Open WebUI is a local-first chat interface for Ollama and OpenAI-compatible models. Conversations, prompts and documents stay on your server, with a familiar workspace for models and tools.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Open WebUI",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.openwebui/0.13.5.package.json",
-      "sourceUrl": "https://openwebui.com/",
-      "categories": [
-        "AI",
-        "Productivity"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": false,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.openwebui/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.openwebui/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.openwebui/assets/screenshot-2.webp"
-      ]
-    },
-    {
-      "id": "app.paperlessngx",
-      "title": "Paperless-ngx",
-      "version": "3.5.1",
-      "summary": "Organise and search your documents locally.",
-      "description": "Paperless-ngx scans, indexes and archives documents on your own server. Tags, correspondents, document types and full-text search make a paper archive searchable without a cloud service.",
-      "releaseNotes": "",
-      "publisher": "rumahl",
-      "developer": "Paperless-ngx",
-      "developerGithub": "",
-      "developerOrg": "",
-      "developerVerified": null,
-      "publisherId": "com.rumahl",
-      "signed": true,
-      "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.paperlessngx/3.5.1.package.json",
-      "sourceUrl": "https://docs.paperless-ngx.com/",
-      "categories": [
-        "Productivity",
-        "Files"
-      ],
-      "rating": null,
-      "downloads": null,
-      "featured": false,
-      "permissions": [
-        "com.rumahl.os.network"
-      ],
-      "fullAccess": false,
-      "runtime": "container",
-      "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/icon.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/screenshot-2.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.paperlessngx/assets/screenshot-3.webp"
-      ]
-    },
-    {
-      "id": "app.pihole",
+      "id": "net.pi-hole.server",
       "title": "Pi-hole",
       "version": "6.6.0",
-      "summary": "Network-wide ad blocking and DNS control.",
-      "description": "Pi-hole is a network-wide DNS sinkhole. Block ads and trackers for every device on your network, inspect queries and keep the filtering policy on your own hardware.",
+      "summary": "Filter unwanted DNS requests for devices on your network.",
+      "description": "Point your router or individual devices at Pi-hole to use it as their DNS resolver. The web dashboard shows which domains devices request and which were blocked, and client groups let you apply different rules to different devices. DNS filtering can block requests to unwanted domains, but it does not remove ads served from the same domain as the content you want.",
       "releaseNotes": "",
       "publisher": "rumahl",
       "developer": "Pi-hole",
@@ -381,7 +380,7 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.pihole/6.6.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/6.6.0.package.json",
       "sourceUrl": "https://pi-hole.net/",
       "categories": [
         "Networking",
@@ -396,46 +395,47 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.pihole/assets/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/icon.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.pihole/assets/screenshot-1.png",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.pihole/assets/screenshot-2.png"
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/screenshot-1.png",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/screenshot-2.png"
       ]
     },
     {
-      "id": "app.tailscale",
-      "title": "Tailscale",
-      "version": "1.104.7",
-      "summary": "Connect your devices securely with a zero-config mesh network.",
-      "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
+      "id": "org.jellyfin.server",
+      "title": "Jellyfin",
+      "version": "12.4.0",
+      "summary": "Stream your own films, shows and music from a home server.",
+      "description": "Build separate libraries for films, TV series and music, then browse them from a web browser, phone or compatible TV app. Jellyfin groups series by season and gives each user their own viewing progress. Your media stays on the server you manage; you choose what to add and who can use it.",
       "releaseNotes": "",
       "publisher": "rumahl",
-      "developer": "Tailscale",
+      "developer": "Jellyfin",
       "developerGithub": "",
       "developerOrg": "",
       "developerVerified": null,
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.tailscale/1.104.7.package.json",
-      "sourceUrl": "https://tailscale.com/",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.4.0.package.json",
+      "sourceUrl": "https://jellyfin.org/",
       "categories": [
-        "Networking",
-        "Security"
+        "Media"
       ],
       "rating": null,
       "downloads": null,
-      "featured": false,
+      "featured": true,
       "permissions": [
         "com.rumahl.os.network"
       ],
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
-      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.tailscale/assets/icon.png",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/icon.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.tailscale/assets/screenshot-1.webp",
-        "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.tailscale/assets/screenshot-2.webp"
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-2.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-3.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-4.webp"
       ]
     }
   ],
@@ -561,6 +561,147 @@
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-inspect/icon.png",
       "screenshots": [],
       "showcase": true
+    },
+    {
+      "id": "org.freshrss.server",
+      "title": "FreshRSS",
+      "version": "1.31.0",
+      "summary": "Read your favourite websites in one self-hosted feed reader.",
+      "description": "Follow RSS and Atom feeds without visiting each site separately. Group subscriptions by topic, save articles as favourites and search your collected articles from the web interface. Import an OPML file to bring over subscriptions from another reader, or use a compatible client to read on another device.",
+      "releaseNotes": "",
+      "publisher": "FreshRSS contributors",
+      "developer": "FreshRSS contributors",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "signed": false,
+      "publisherId": "",
+      "submittedBy": "rumahl",
+      "sourceUrl": "https://freshrss.org/",
+      "packageUrl": "https://freshrss.org/",
+      "categories": [
+        "Productivity",
+        "Utilities"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "status": "public",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/freshrss/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/freshrss/screenshots/1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/freshrss/screenshots/2.webp"
+      ],
+      "showcase": true
+    },
+    {
+      "id": "link.linkding.server",
+      "title": "linkding",
+      "version": "1.47.0",
+      "summary": "Save, tag and find your bookmarks on your own server.",
+      "description": "Keep bookmarks in one searchable library across browsers. Add notes or tags, mark links to read later and import an existing HTML bookmark export. A browser extension or bookmarklet lets you save a page without switching to the web app first.",
+      "releaseNotes": "",
+      "publisher": "Sascha Ißbrücker",
+      "developer": "Sascha Ißbrücker",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "signed": false,
+      "publisherId": "",
+      "submittedBy": "rumahl",
+      "sourceUrl": "https://linkding.link/",
+      "packageUrl": "https://linkding.link/",
+      "categories": [
+        "Productivity",
+        "Utilities"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "status": "public",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/linkding/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/linkding/screenshots/1.webp",
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/linkding/screenshots/2.webp"
+      ],
+      "showcase": true
+    },
+    {
+      "id": "io.mealie.server",
+      "title": "Mealie",
+      "version": "3.32.0",
+      "summary": "Keep recipes, meal plans and shopping lists together.",
+      "description": "Import a recipe from a supported website or write one in the editor. Organise recipes with tags and categories, plan meals for the week and add ingredients to a shopping list. The web interface lets a household use the same recipe collection from multiple devices.",
+      "releaseNotes": "",
+      "publisher": "Mealie contributors",
+      "developer": "Mealie contributors",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "signed": false,
+      "publisherId": "",
+      "submittedBy": "rumahl",
+      "sourceUrl": "https://docs.mealie.io/",
+      "packageUrl": "https://docs.mealie.io/",
+      "categories": [
+        "Home",
+        "Productivity"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "status": "public",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/mealie/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/mealie/screenshots/1.webp"
+      ],
+      "showcase": true
+    },
+    {
+      "id": "org.actualbudget.server",
+      "title": "Actual Budget",
+      "version": "26.12.0",
+      "summary": "Plan your spending with a local-first envelope budget.",
+      "description": "Assign the money you have to spending and savings categories, then follow the balances through the month. Record transactions manually or import a supported bank export. An Actual sync server can keep your budget available across devices; bank connections are optional and depend on where you live.",
+      "releaseNotes": "",
+      "publisher": "Actual Budget contributors",
+      "developer": "Actual Budget contributors",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "signed": false,
+      "publisherId": "",
+      "submittedBy": "rumahl",
+      "sourceUrl": "https://actualbudget.org/",
+      "packageUrl": "https://actualbudget.org/",
+      "categories": [
+        "Productivity"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "status": "public",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/actual-budget/icon.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/rumahl/apps/main/showcase/actual-budget/screenshots/1.webp"
+      ],
+      "showcase": true
     }
   ],
   "editorial": {
@@ -573,23 +714,23 @@
       "image": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/jellyfin/screenshots/1.webp"
     },
     "featured": [
-      "app.homeassistant",
-      "app.jellyfin",
-      "app.immich",
-      "app.nextcloud",
-      "app.ollama"
+      "io.home-assistant.app",
+      "org.jellyfin.server",
+      "app.immich.server",
+      "com.nextcloud.server",
+      "com.ollama.server"
     ],
     "popular": [
-      "app.homeassistant",
-      "app.jellyfin",
-      "app.immich",
-      "app.nextcloud"
+      "io.home-assistant.app",
+      "org.jellyfin.server",
+      "app.immich.server",
+      "com.nextcloud.server"
     ],
     "recent": [
-      "app.openwebui",
-      "app.hermesagent",
-      "app.pihole",
-      "app.nginxproxymanager"
+      "com.openwebui.app",
+      "com.nousresearch.hermes.server",
+      "net.pi-hole.server",
+      "com.nginxproxymanager.server"
     ],
     "feature": {
       "eyebrow": "Your private cloud",
@@ -598,12 +739,12 @@
       "cta": "Browse apps",
       "target": "All Apps",
       "appIds": [
-        "app.immich",
-        "app.nextcloud",
-        "app.paperlessngx",
-        "app.jellyfin",
-        "app.homeassistant",
-        "app.ollama"
+        "app.immich.server",
+        "com.nextcloud.server",
+        "com.paperless-ngx.server",
+        "org.jellyfin.server",
+        "io.home-assistant.app",
+        "com.ollama.server"
       ]
     },
     "collections": [
@@ -683,7 +824,7 @@
       }
     ]
   },
-  "catalogVersion": 18,
-  "expires": "2027-01-02T06:45:56Z",
+  "catalogVersion": 19,
+  "expires": "2027-01-02T09:45:11Z",
   "trustVersion": 3
 }

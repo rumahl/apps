@@ -105,7 +105,7 @@
       }
     },
     {
-      "id": "app.homeassistant",
+      "id": "io.home-assistant.app",
       "title": "Home Assistant",
       "version": "2026.11.3",
       "summary": "Local home automation for lights, sensors and services.",
@@ -132,7 +132,7 @@
       "status": "public"
     },
     {
-      "id": "app.jellyfin",
+      "id": "org.jellyfin.server",
       "title": "Jellyfin",
       "version": "12.4.0",
       "summary": "Stream your films, shows, music and books from your own hardware.",
@@ -159,7 +159,7 @@
       "status": "public"
     },
     {
-      "id": "app.immich",
+      "id": "app.immich.server",
       "title": "Immich",
       "version": "3.4.2",
       "summary": "A private home for your photos and videos.",
@@ -185,7 +185,7 @@
       "status": "public"
     },
     {
-      "id": "app.tailscale",
+      "id": "com.tailscale.server",
       "title": "Tailscale",
       "version": "1.104.7",
       "summary": "Connect your devices securely with a zero-config mesh network.",
@@ -211,7 +211,7 @@
       "status": "public"
     },
     {
-      "id": "app.adguardhome",
+      "id": "com.adguard.home.server",
       "title": "AdGuard Home",
       "version": "1.0.0",
       "summary": "Network-wide privacy protection for your home.",
@@ -237,7 +237,7 @@
       "status": "public"
     },
     {
-      "id": "app.pihole",
+      "id": "net.pi-hole.server",
       "title": "Pi-hole",
       "version": "6.6.0",
       "summary": "Network-wide ad blocking and DNS control.",
@@ -263,7 +263,7 @@
       "status": "public"
     },
     {
-      "id": "app.nginxproxymanager",
+      "id": "com.nginxproxymanager.server",
       "title": "Nginx Proxy Manager",
       "version": "2.17.1",
       "summary": "Publish self-hosted services with managed TLS.",
@@ -289,7 +289,7 @@
       "status": "public"
     },
     {
-      "id": "app.hermesagent",
+      "id": "com.nousresearch.hermes.server",
       "title": "Hermes Agent",
       "version": "0.23.5",
       "summary": "A self-hosted AI agent with memory and skills.",
@@ -315,7 +315,7 @@
       "status": "public"
     },
     {
-      "id": "app.ollama",
+      "id": "com.ollama.server",
       "title": "Ollama",
       "version": "0.40.19",
       "summary": "Run language models on your own hardware.",
@@ -340,7 +340,7 @@
       "status": "public"
     },
     {
-      "id": "app.openwebui",
+      "id": "com.openwebui.app",
       "title": "Open WebUI",
       "version": "0.13.5",
       "summary": "A local-first chat workspace for your models.",
@@ -366,7 +366,7 @@
       "status": "public"
     },
     {
-      "id": "app.paperlessngx",
+      "id": "com.paperless-ngx.server",
       "title": "Paperless-ngx",
       "version": "3.5.1",
       "summary": "Organise and search your documents locally.",
@@ -393,7 +393,7 @@
       "status": "public"
     },
     {
-      "id": "app.nextcloud",
+      "id": "com.nextcloud.server",
       "title": "Nextcloud",
       "version": "35.0.3",
       "summary": "A self-hosted productivity platform for files, calendars and contacts.",
@@ -418,6 +418,115 @@
       ],
       "submittedBy": "rumahl",
       "status": "public"
+    },
+    {
+      "id": "org.freshrss.server",
+      "title": "FreshRSS",
+      "version": "1.31.0",
+      "summary": "Read your favourite websites in one self-hosted feed reader.",
+      "description": "Follow RSS and Atom feeds without visiting each site separately. Group subscriptions by topic, save articles as favourites and search your collected articles from the web interface. Import an OPML file to bring over subscriptions from another reader, or use a compatible client to read on another device.",
+      "publisher": "FreshRSS contributors",
+      "sourceUrl": "https://freshrss.org/",
+      "categories": [
+        "Productivity",
+        "Utilities"
+      ],
+      "icon": "showcase/freshrss/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/freshrss/screenshots/1.webp",
+        "showcase/freshrss/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public",
+      "developer": "FreshRSS contributors",
+      "signed": false
+    },
+    {
+      "id": "link.linkding.server",
+      "title": "linkding",
+      "version": "1.47.0",
+      "summary": "Save, tag and find your bookmarks on your own server.",
+      "description": "Keep bookmarks in one searchable library across browsers. Add notes or tags, mark links to read later and import an existing HTML bookmark export. A browser extension or bookmarklet lets you save a page without switching to the web app first.",
+      "publisher": "Sascha Ißbrücker",
+      "sourceUrl": "https://linkding.link/",
+      "categories": [
+        "Productivity",
+        "Utilities"
+      ],
+      "icon": "showcase/linkding/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/linkding/screenshots/1.webp",
+        "showcase/linkding/screenshots/2.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public",
+      "developer": "Sascha Ißbrücker",
+      "signed": false
+    },
+    {
+      "id": "io.mealie.server",
+      "title": "Mealie",
+      "version": "3.32.0",
+      "summary": "Keep recipes, meal plans and shopping lists together.",
+      "description": "Import a recipe from a supported website or write one in the editor. Organise recipes with tags and categories, plan meals for the week and add ingredients to a shopping list. The web interface lets a household use the same recipe collection from multiple devices.",
+      "publisher": "Mealie contributors",
+      "sourceUrl": "https://docs.mealie.io/",
+      "categories": [
+        "Home",
+        "Productivity"
+      ],
+      "icon": "showcase/mealie/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/mealie/screenshots/1.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public",
+      "developer": "Mealie contributors",
+      "signed": false
+    },
+    {
+      "id": "org.actualbudget.server",
+      "title": "Actual Budget",
+      "version": "26.12.0",
+      "summary": "Plan your spending with a local-first envelope budget.",
+      "description": "Assign the money you have to spending and savings categories, then follow the balances through the month. Record transactions manually or import a supported bank export. An Actual sync server can keep your budget available across devices; bank connections are optional and depend on where you live.",
+      "publisher": "Actual Budget contributors",
+      "sourceUrl": "https://actualbudget.org/",
+      "categories": [
+        "Productivity"
+      ],
+      "icon": "showcase/actual-budget/icon.png",
+      "featured": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "releaseNotes": "",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [
+        "showcase/actual-budget/screenshots/1.webp"
+      ],
+      "submittedBy": "rumahl",
+      "status": "public",
+      "developer": "Actual Budget contributors",
+      "signed": false
     }
   ]
 }

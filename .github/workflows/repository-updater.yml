@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: App id (for example app.pihole)
+        description: App id (for example net.pi-hole.server)
         required: true
       version:
         description: Signed release version (for example 6.6.0)

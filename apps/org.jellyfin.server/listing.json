@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "org.jellyfin.server",
+  "title": "Jellyfin",
+  "summary": "Stream your own films, shows and music from a home server.",
+  "description": "Build separate libraries for films, TV series and music, then browse them from a web browser, phone or compatible TV app. Jellyfin groups series by season and gives each user their own viewing progress. Your media stays on the server you manage; you choose what to add and who can use it.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "12.4.0",
+  "categories": [
+    "Media"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp",
+    "assets/screenshot-3.webp",
+    "assets/screenshot-4.webp"
+  ],
+  "featured": true,
+  "permissions": [],
+  "source": "https://jellyfin.org/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "Jellyfin"
+}

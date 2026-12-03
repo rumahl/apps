@@ -105,7 +105,7 @@ mapping is explicit in `store.config.json`:
 
 ```json
 "apps": {
-  "app.pihole": {
+  "net.pi-hole.server": {
     "repository": "rumahl/app-pihole",
     "asset": "release.tar.gz"
   }
@@ -153,7 +153,7 @@ jobs:
       - name: Send signed release
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
-          APP: app.pihole
+          APP: net.pi-hole.server
           VERSION: ${{ github.event.release.tag_name }}
           REPOSITORY: ${{ github.repository }}
         run: |
@@ -324,8 +324,8 @@ Sign a registry release with:
 
 ```sh
 node scripts/sign-release.mjs \
-  --release apps/app.homeassistant/releases/2026.11.3 \
-  --manifest apps/app.homeassistant/manifest.template.json \
+  --release apps/io.home-assistant.app/releases/2026.11.3 \
+  --manifest apps/io.home-assistant.app/manifest.template.json \
   --key /path/to/rumahl-apps-2026-2.pem \
   --key-id rumahl-apps-2026-2
 ```
