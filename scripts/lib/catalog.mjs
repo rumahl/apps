@@ -811,6 +811,21 @@ async function loadShowcase(root, rawBaseUrl) {
     const screenshotAspect = value.screenshotAspect === "portrait" ? "portrait" : undefined;
     const categories = array(value.categories, `${file}:apps[${index}].categories`, {maximum: 6});
     const permissions = array(value.permissions, `${file}:apps[${index}].permissions`, {maximum: 16});
+    // Upcoming releases are maintainer-curated, never a public submission.
+    const curatedBy = text(value.curatedBy, `${file}:apps[${index}].curatedBy`, 64);
+    if (curatedBy !== "rumahl") {
+      throw new ValidationError(`${file}:apps[${index}].curatedBy`, "must be rumahl for a curated upcoming release");
+    }
+    const availableAt = value.availableAt === undefined || value.availableAt === null
+      ? null
+      : text(value.availableAt, `${file}:apps[${index}].availableAt`, 40);
+    if (availableAt !== null && Number.isNaN(Date.parse(availableAt))) {
+      throw new ValidationError(`${file}:apps[${index}].availableAt`, "must be an ISO 8601 date");
+    }
+    const availabilityNote = text(value.availabilityNote, `${file}:apps[${index}].availabilityNote`, 160, {optional: true});
+    if (availableAt === null && !availabilityNote) {
+      throw new ValidationError(`${file}:apps[${index}]`, "needs availableAt or availabilityNote");
+    }
     entries.push({
       id,
       title: text(value.title, `${file}:apps[${index}].title`, 120),
@@ -838,6 +853,9 @@ async function loadShowcase(root, rawBaseUrl) {
       downloads: null,
       runtime: text(value.runtime, `${file}:apps[${index}].runtime`, 32, {optional: true}) || "container",
       lifecycle: text(value.lifecycle, `${file}:apps[${index}].lifecycle`, 32, {optional: true}) || "always-on",
+      curatedBy,
+      availableAt,
+      availabilityNote: availabilityNote || "",
       status: value.status === "in-development" || value.status === "private" ? value.status : "public",
       iconUrl: mediaUrl(rawBaseUrl, icon),
       screenshots: screenshots.map((shot) => mediaUrl(rawBaseUrl, shot)),

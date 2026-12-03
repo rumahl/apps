@@ -44,6 +44,10 @@ workflows fall back to `github-actions[bot]` and warn.
   `[skip catalog]`. It rebases and retries if another merge landed during the
   build. The commit author is the App's bot account, so GitHub shows its avatar
   and keeps the action in the audit log.
+- **Upcoming releases** are maintainer-curated showcase entries for established
+  projects or known developers. They carry `curatedBy: "rumahl"` and an
+  availability date or note, are not installable, and use a disabled install
+  action in the storefront.
 - **Store health** checks `https://store.rumahl.com/api/catalog`,
   `https://store.rumahl.com/api/health` and the raw catalog every 30 minutes.
   It opens one `store-health` issue while a target is down and closes it after

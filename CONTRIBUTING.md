@@ -24,6 +24,12 @@ request when the app is already configured; see
   the device requires explicit consent to install. Independent publisher
   keys (the future verified-publisher tier and community stores) are described
   in [docs/signing-keys.md](docs/signing-keys.md).
+- **Upcoming releases are curated, not submitted.** Only a maintainer adds a
+  showcase entry, and only for a larger established project or a known,
+  verified developer. Each entry needs `curatedBy: "rumahl"` and either an
+  `availableAt` ISO timestamp or an `availabilityNote`; it is shown with a
+  disabled install action until a package exists. There is no public
+  upcoming-release submission path.
 - Never commit a private key, keystore, signing seed, token or user data.
 - Keep a release immutable. Publish a new version instead of replacing files in
   an existing version directory.

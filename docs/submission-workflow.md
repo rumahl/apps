@@ -189,6 +189,11 @@ the exact fixes.
 
 ### Approval
 
+Upcoming releases are not part of this submission flow. They are maintainer-curated
+entries for established projects or known, verified developers, with a `curatedBy`
+identity and an availability date or note. They remain non-installable examples
+until a package exists.
+
 The bot only imports, validates and reports. **A maintainer approves**: review
 the pull request, the listing and the install behaviour, then merge. The
 maintainer checklist is in every bot report and in the pull request. The bot

@@ -477,6 +477,9 @@
       "downloads": null,
       "runtime": "web",
       "lifecycle": "always-on",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "Release date to be announced",
       "status": "public",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-home/icon.png",
       "screenshots": [
@@ -519,6 +522,9 @@
       "downloads": null,
       "runtime": "web",
       "lifecycle": "on-demand",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "In development",
       "status": "in-development",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-admin/icon.png",
       "screenshots": [],
@@ -557,6 +563,9 @@
       "downloads": null,
       "runtime": "web",
       "lifecycle": "on-demand",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "In development",
       "status": "in-development",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-inspect/icon.png",
       "screenshots": [],
@@ -590,6 +599,9 @@
       "downloads": null,
       "runtime": "container",
       "lifecycle": "always-on",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "Release date to be announced",
       "status": "public",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/freshrss/icon.png",
       "screenshots": [
@@ -626,6 +638,9 @@
       "downloads": null,
       "runtime": "container",
       "lifecycle": "always-on",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "Release date to be announced",
       "status": "public",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/linkding/icon.png",
       "screenshots": [
@@ -662,6 +677,9 @@
       "downloads": null,
       "runtime": "container",
       "lifecycle": "always-on",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "Release date to be announced",
       "status": "public",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/mealie/icon.png",
       "screenshots": [
@@ -696,6 +714,9 @@
       "downloads": null,
       "runtime": "container",
       "lifecycle": "always-on",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "Release date to be announced",
       "status": "public",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/actual-budget/icon.png",
       "screenshots": [
@@ -824,7 +845,7 @@
       }
     ]
   },
-  "catalogVersion": 20,
-  "expires": "2027-01-02T09:55:07Z",
+  "catalogVersion": 22,
+  "expires": "2027-01-02T10:09:48Z",
   "trustVersion": 3
 }
