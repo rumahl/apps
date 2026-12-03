@@ -37,3 +37,18 @@ cannot do. The raw IDs stay in the catalog and the manifest.
 `com.rumahl.os.capabilities` are granted per installation and re-checked at
 call time. Filesystem access uses the separate `rumahl.files.read` and
 `rumahl.files.write` family and is only ever granted for files the user picked.
+
+Additional narrow resources:
+
+- `com.rumahl.os.apps` — list the apps the user may launch (id, title,
+  version, installation id, runtime). It never returns app data or secrets.
+- `com.rumahl.os.storage` — read the calling installation's own data usage and
+  quota. It does not list files.
+- `com.rumahl.os.clipboard` — read and write plain text while the app is in
+  front. The browser keeps its own clipboard permission prompt.
+- `com.rumahl.pets.interact` — read the active pet, trigger built-in
+  interactions and register pet menu actions. It is never part of a legacy
+  capability list.
+
+All of these are opt-in: an app that does not declare the permission is
+refused by the bridge on every call.
