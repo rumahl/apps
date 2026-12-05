@@ -18,6 +18,7 @@ import {
   writeJson,
 } from "./util.mjs";
 import {loadTrustStore, validAppId, validPublisherId, verifyWithTrust} from "./trust.mjs";
+import {compareVersions} from "./release.mjs";
 
 const MAX_FILES = 2048;
 const MAX_FILE_BYTES = 64 * 1024 * 1024;
@@ -489,6 +490,59 @@ function commonListing(value, file, kind) {
   };
 }
 
+async function loadAppRelease({appRoot, appId, listing, version, trust}) {
+  const releaseRoot = path.join(appRoot, "releases", version);
+  const manifestPath = path.join(releaseRoot, "package.json");
+  const manifestBytes = await fs.readFile(manifestPath);
+  const manifest = JSON.parse(manifestBytes.toString("utf8"));
+  const validated = validateManifest(manifest, manifestPath);
+  if (validated.appId !== appId) throw new ValidationError(manifestPath, `id does not match manifest app id ${validated.appId}`);
+  if (validated.version !== version) throw new ValidationError(manifestPath, `release does not match manifest version ${validated.version}`);
+  if (validated.publisherId !== listing.publisherId) {
+    throw new ValidationError(manifestPath, "publisherId does not match the signed manifest");
+  }
+  const envelopePath = path.join(releaseRoot, "package.sig.json");
+  let signed = true;
+  try {
+    await fs.access(envelopePath);
+  } catch {
+    // Unsigned packages are allowed. The OS asks for explicit consent and
+    // the catalog marks the entry as unsigned.
+    signed = false;
+  }
+  if (signed) {
+    const envelope = await readJson(envelopePath);
+    verifyWithTrust(trust, {
+      manifestBytes,
+      manifest: validated.manifest,
+      envelope,
+      file: envelopePath,
+    });
+  }
+  const actualFiles = await listFiles(releaseRoot);
+  const actual = new Map(actualFiles.map((file) => [file.relative, file.absolute]));
+  for (const [relative, expected] of validated.files) {
+    const absolute = actual.get(relative);
+    if (!absolute) throw new ValidationError(manifestPath, `listed file is missing: ${relative}`);
+    const bytes = await fs.readFile(absolute);
+    if (bytes.length !== expected.size) throw new ValidationError(absolute, `size mismatch: expected ${expected.size}, found ${bytes.length}`);
+    if (sha256(bytes) !== expected.sha256) throw new ValidationError(absolute, "digest mismatch");
+    actual.delete(relative);
+  }
+  for (const relative of actual.keys()) {
+    if (relative !== "package.json" && relative !== "package.sig.json") {
+      throw new ValidationError(manifestPath, `unlisted file in release: ${relative}`);
+    }
+  }
+  return {
+    version,
+    manifest: validated.manifest,
+    signed,
+    releaseRoot,
+    files: validated.files,
+  };
+}
+
 export async function loadApps(root, trust) {
   const appsRoot = path.join(root, "apps");
   const entries = [];
@@ -515,67 +569,50 @@ export async function loadApps(root, trust) {
     } else if (listing.screenshots !== undefined) {
       throw new ValidationError(listingPath, "screenshots must be an array");
     }
-    const releaseRoot = path.join(appRoot, "releases", listing.release);
+
+    const releasesRoot = path.join(appRoot, "releases");
+    let releaseDirectories = [];
     try {
-      await fs.access(releaseRoot);
+      releaseDirectories = (await fs.readdir(releasesRoot, {withFileTypes: true}))
+        .filter((release) => release.isDirectory() && !release.isSymbolicLink())
+        .map((release) => release.name)
+        .sort((left, right) => compareVersions(right, left));
     } catch {
+      // A draft listing may not have a release directory yet.
+    }
+    const releases = [];
+    for (const version of releaseDirectories) {
+      // A malformed historical release must not silently disappear from the
+      // catalog; it would make a download link in version history lie.
+      releases.push(await loadAppRelease({appRoot, appId: listing.id, listing, version, trust}));
+    }
+    const current = releases.find((release) => release.version === listing.release);
+    if (!current) {
       console.warn(`Draft app skipped: ${listing.id} (no release ${listing.release} yet)`);
       continue;
     }
-    const manifestPath = path.join(releaseRoot, "package.json");
-    const manifestBytes = await fs.readFile(manifestPath);
-    const manifest = JSON.parse(manifestBytes.toString("utf8"));
-    const validated = validateManifest(manifest, manifestPath);
-    if (validated.appId !== listing.id) throw new ValidationError(listingPath, `id does not match manifest app id ${validated.appId}`);
-    if (validated.version !== listing.release) throw new ValidationError(listingPath, `release does not match manifest version ${validated.version}`);
-    if (validated.publisherId !== listing.publisherId) {
-      throw new ValidationError(listingPath, "publisherId does not match the signed manifest");
-    }
-    const envelopePath = path.join(releaseRoot, "package.sig.json");
-    let signed = true;
-    try {
-      await fs.access(envelopePath);
-    } catch {
-      // Unsigned packages are allowed. The OS asks for explicit consent and
-      // the catalog marks the entry as unsigned.
-      signed = false;
-    }
-    if (signed) {
-      const envelope = await readJson(envelopePath);
-      verifyWithTrust(trust, {
-        manifestBytes,
-        manifest: validated.manifest,
-        envelope,
-        file: envelopePath,
-      });
-    }
-    const actualFiles = await listFiles(releaseRoot);
-    const actual = new Map(actualFiles.map((file) => [file.relative, file.absolute]));
-    for (const [relative, expected] of validated.files) {
-      const absolute = actual.get(relative);
-      if (!absolute) throw new ValidationError(manifestPath, `listed file is missing: ${relative}`);
-      const bytes = await fs.readFile(absolute);
-      if (bytes.length !== expected.size) throw new ValidationError(absolute, `size mismatch: expected ${expected.size}, found ${bytes.length}`);
-      if (sha256(bytes) !== expected.sha256) throw new ValidationError(absolute, "digest mismatch");
-      actual.delete(relative);
-    }
-    for (const relative of actual.keys()) {
-      if (relative !== "package.json" && relative !== "package.sig.json") {
-        throw new ValidationError(manifestPath, `unlisted file in release: ${relative}`);
-      }
-    }
-    const derivedPermissions = Array.isArray(validated.manifest.app.permissions)
-      ? validated.manifest.app.permissions.map((request) => request?.id).filter((value) => typeof value === "string")
+    const releaseNotesFor = (release) => release.version === listing.release
+      ? listing.releaseNotes || ""
+      : "";
+    const releaseSummary = releases.map((release) => ({
+      version: release.version,
+      releaseNotes: releaseNotesFor(release),
+      signed: release.signed,
+    }));
+    const derivedPermissions = Array.isArray(current.manifest.app.permissions)
+      ? current.manifest.app.permissions.map((request) => request?.id).filter((value) => typeof value === "string")
       : [];
     entries.push({
       ...listing,
       icon,
       screenshots,
       permissions: listing.permissions.length ? listing.permissions : derivedPermissions,
-      manifest: validated.manifest,
-      signed,
-      releaseRoot,
+      manifest: current.manifest,
+      signed: current.signed,
+      releaseRoot: current.releaseRoot,
       appRoot,
+      releases,
+      versionHistory: releaseSummary,
     });
   }
   return entries;
@@ -895,6 +932,10 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     signed: app.signed,
     submittedBy: app.submittedBy,
     packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(app.release)}.package.json`,
+    versionHistory: app.versionHistory.map((release) => ({
+      ...release,
+      packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(release.version)}.package.json`,
+    })),
     sourceUrl: app.source || null,
     categories: app.categories,
     rating: app.rating,
@@ -954,15 +995,17 @@ export async function buildCatalog(root, {rawBaseUrl}) {
 export async function validatePackageDocuments(root, {rawBaseUrl}) {
   const {apps, themes} = await buildCatalog(root, {rawBaseUrl});
   for (const app of apps) {
-    const files = await listFiles(app.releaseRoot);
-    const encoded = [];
-    for (const file of files) {
-      const bytes = await fs.readFile(file.absolute);
-      encoded.push({path: file.relative, content: bytes.toString("base64")});
-    }
-    const document = {packageVersion: 1, files: encoded};
-    if (Buffer.byteLength(JSON.stringify(document)) > MAX_PACKAGE_DOCUMENT_BYTES) {
-      throw new ValidationError(app.releaseRoot, "package document exceeds the 32 MiB store transport limit");
+    for (const release of app.releases) {
+      const files = await listFiles(release.releaseRoot);
+      const encoded = [];
+      for (const file of files) {
+        const bytes = await fs.readFile(file.absolute);
+        encoded.push({path: file.relative, content: bytes.toString("base64")});
+      }
+      const document = {packageVersion: 1, files: encoded};
+      if (Buffer.byteLength(JSON.stringify(document)) > MAX_PACKAGE_DOCUMENT_BYTES) {
+        throw new ValidationError(release.releaseRoot, "package document exceeds the 32 MiB store transport limit");
+      }
     }
   }
   for (const theme of themes) {
@@ -980,21 +1023,23 @@ export async function writePackages(root, {rawBaseUrl, catalogVersion, expires, 
   await resetDirectory(themesRoot);
 
   for (const app of apps) {
-    const files = await listFiles(app.releaseRoot);
-    const encoded = [];
-    let total = 0;
-    for (const file of files) {
-      const bytes = await fs.readFile(file.absolute);
-      total += bytes.length;
-      if (total > MAX_PACKAGE_BYTES) throw new ValidationError(app.releaseRoot, "package exceeds the total payload limit");
-      encoded.push({path: file.relative, content: bytes.toString("base64")});
+    for (const release of app.releases) {
+      const files = await listFiles(release.releaseRoot);
+      const encoded = [];
+      let total = 0;
+      for (const file of files) {
+        const bytes = await fs.readFile(file.absolute);
+        total += bytes.length;
+        if (total > MAX_PACKAGE_BYTES) throw new ValidationError(release.releaseRoot, "package exceeds the total payload limit");
+        encoded.push({path: file.relative, content: bytes.toString("base64")});
+      }
+      const document = {packageVersion: 1, files: encoded};
+      const documentBytes = Buffer.from(JSON.stringify(document), "utf8");
+      if (documentBytes.length > MAX_PACKAGE_DOCUMENT_BYTES) {
+        throw new ValidationError(release.releaseRoot, "package document exceeds the 32 MiB store transport limit");
+      }
+      await writeBytes(path.join(packagesRoot, app.id, `${release.version}.package.json`), documentBytes);
     }
-    const document = {packageVersion: 1, files: encoded};
-    const documentBytes = Buffer.from(JSON.stringify(document), "utf8");
-    if (documentBytes.length > MAX_PACKAGE_DOCUMENT_BYTES) {
-      throw new ValidationError(app.releaseRoot, "package document exceeds the 32 MiB store transport limit");
-    }
-    await writeBytes(path.join(packagesRoot, app.id, `${app.release}.package.json`), documentBytes);
   }
 
   for (const theme of themes) {

@@ -19,6 +19,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json",
+      "versionHistory": [
+        {
+          "version": "3.4.2",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json"
+        }
+      ],
       "sourceUrl": "https://immich.app/",
       "categories": [
         "Files",
@@ -55,6 +63,20 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.1.package.json",
+      "versionHistory": [
+        {
+          "version": "1.0.1",
+          "releaseNotes": "It’s not always the big issues: sometimes what you need is a few fixes and tweaks to pump up the overall stability 🔩\r\n\r\n## Full changelog\r\n\r\nSee also the [v1.0.1 GitHub milestone][ms-v1.0.1].\r\n\r\n### Changed\r\n\r\n- Dark theme colors in the new web interface have been aligned with the design system, including dashboard charts, notifications, dropdowns, and tooltips.\r\n\r\n### Fixed\r\n\r\n- Interactive cards in the new web interface becoming unreachable when the pointer crossed the gap between a row and its card (#8779).\r\n\r\n- The query log search in the new web interface being reset to a lone quote by a stale response (#8776).\r\n\r\n- DNS rewrites to the same domain being rejected by the new web interface (#8775).\r\n\r\n- Rapid changes to global blocked services in the new web interface silently overwriting each other (#8769).\r\n\r\n- Query log error on shutdown (#8770).\r\n\r\n- The selected filter chips in the new web interface being hard to tell apart from the unselected ones (#8745).\r\n\r\n- The custom filtering rules editor in the new web interface no longer being resizable (#8730).\r\n\r\n- The dashboard percentages in the new web interface being formatted with a different number of decimals in each card (#8763).\r\n\r\n- The *Log out* button in the new web interface being shown when authentication is disabled (#8746).\r\n\r\n- The access settings in the new web interface resetting each other when one of them was saved (#8748).\r\n\r\n- The query log in the new web interface crashing on queries received over DNSCrypt (#8754).\r\n\r\n- The *Top upstreams* percentages in the new web interface not adding up to 100% (#8738).\r\n\r\n- The certificate details in the new web interface being hidden by a validation warning or a key/certificate mismatch (#8727).\r\n\r\n- The stats period labels in the new web interface showing the `last_days` key instead of the text in German and Slovak (#8736).\r\n\r\n- The custom rules examples and the rules editor placeholder in the new web interface missing the `^` at the end of block and allow rules (#8726).\r\n\r\n- Renaming a blocklist in the new web interface disabling it (#8728).\r\n\r\n- Caching behavior under reverse proxies (#8599).\r\n\r\n- Query log HTTP API panicking on invalid `limit` and `offset` query parameter values.\r\n\r\n- The new web interface blanking out or silently reloading itself when the DNS server was not running or its status check failed; it now explains the state, lists the likely causes of a stopped DNS server, and offers a retry when the check itself failed.\r\n\r\n[ms-v1.0.1]: https://github.com/AdguardTeam/AdGuardHome/milestone/117?closed=1",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.1.package.json"
+        },
+        {
+          "version": "1.0.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.0.package.json"
+        }
+      ],
       "sourceUrl": "https://adguard.com/adguard-home/overview.html",
       "categories": [
         "Networking",
@@ -91,6 +113,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.3.package.json",
+      "versionHistory": [
+        {
+          "version": "35.0.3",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.3.package.json"
+        }
+      ],
       "sourceUrl": "https://nextcloud.com/",
       "categories": [
         "Files",
@@ -128,6 +158,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.17.1.package.json",
+      "versionHistory": [
+        {
+          "version": "2.17.1",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.17.1.package.json"
+        }
+      ],
       "sourceUrl": "https://nginxproxymanager.com/",
       "categories": [
         "Networking",
@@ -164,6 +202,20 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.6.package.json",
+      "versionHistory": [
+        {
+          "version": "0.23.6",
+          "releaseNotes": "# Hermes Agent v0.23.6\n\n**Release Date:** December 1, 2026\n\n> Patch release. This tag rolls up the ~586 PRs merged since v0.23.5 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud. Full curated notes for this window ship with v0.24.0.\n\n<!-- HERMES_BUILDS_TABLE -->\n\n**What this patch changes for some setups:**\n\n- Feishu / Lark, QQ Bot, DingTalk and Weixin now run as plugins instead of in core. Existing homes that use them get the plugin installed automatically; Feishu is installed by default and stays idle until configured.\n- The ByteRover and RetainDB memory providers are removed.\n\n## About this release\n\nMeasured at commit `a6d60eda2aa6`, the window since v0.23.5 contains **2,533 non-merge commits** across **4,998 changed files** (+165,466 / −103,936), **586 merged PRs** and **974 closed issues**.\n\nAlso in the window, undocumented here on purpose: a cron Inbox for scheduled-job results in Desktop and Web that you can continue in place, `/loop --forever` and `--later`, `/mute` as a per-chat toggle, status bars and `/usage` showing whether the prompt cache is live or cold (with time left), home-channel warnings before a Nous Portal sign-in expires, opt-in Matrix catch-up of messages sent while the gateway was down, agent-CLI providers pooling several logins per profile, cost multipliers in window-plan model pickers, the WhatsApp Web build pinned in config.yaml, a slash-command consolidation (`/verbose` as the one detail command; several commands folded into their parents), an opt-in typed-graph mode for the llm-wiki skill, faster plugin and package-manager passes, and a large batch of new plugin-catalog entries.\n\n**Full curated release notes for this window ship with v0.24.0**, which will document everything from v0.23.0 onward — highlights, feature areas, and complete contributor credits. Nothing in this window is skipped.\n\n## Updating\n\n- Microsoft Store app: updates through the Store.\n- Desktop app installed from the installer (.exe / .dmg): no change in this release; it updates with the next bundled release.\n- CLI: `hermes update`, or re-run the installer one-liner.\n- Docker / Hermes Cloud: `nousresearch/hermes-agent:stable` (or `:latest`).\n\n**Full Changelog**: [v0.23.5...v0.23.6](https://github.com/NousResearch/hermes-agent/compare/v0.23.5...v0.23.6)",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.6.package.json"
+        },
+        {
+          "version": "0.23.5",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.5.package.json"
+        }
+      ],
       "sourceUrl": "https://hermes-agent.nousresearch.com/",
       "categories": [
         "AI",
@@ -200,6 +252,20 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.21.package.json",
+      "versionHistory": [
+        {
+          "version": "0.40.21",
+          "releaseNotes": "## Qwen4-35B-A3B \r\n\r\nAlibaba's new Qwen4-35B-A3B is now available. \r\n\r\n<img width=\"5400\" height=\"3600\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6\" />\r\n\r\n## What's Changed\r\n* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138\r\n* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145\r\n* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125\r\n\r\n## New Contributors\r\n* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125\r\n* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.20...v0.40.21-rc0",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.21.package.json"
+        },
+        {
+          "version": "0.40.19",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.19.package.json"
+        }
+      ],
       "sourceUrl": "https://ollama.com/",
       "categories": [
         "AI"
@@ -235,6 +301,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json",
+      "versionHistory": [
+        {
+          "version": "0.13.5",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json"
+        }
+      ],
       "sourceUrl": "https://openwebui.com/",
       "categories": [
         "AI",
@@ -271,6 +345,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.1.package.json",
+      "versionHistory": [
+        {
+          "version": "3.5.1",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.1.package.json"
+        }
+      ],
       "sourceUrl": "https://docs.paperless-ngx.com/",
       "categories": [
         "Productivity",
@@ -308,6 +390,20 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.4.package.json",
+      "versionHistory": [
+        {
+          "version": "1.106.4",
+          "releaseNotes": "Please refer to the changelog available at https://tailscale.com/changelog",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.4.package.json"
+        },
+        {
+          "version": "1.104.7",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.7.package.json"
+        }
+      ],
       "sourceUrl": "https://tailscale.com/",
       "categories": [
         "Networking",
@@ -344,6 +440,20 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.12.0.package.json",
+      "versionHistory": [
+        {
+          "version": "2026.12.0",
+          "releaseNotes": "Home Assistant 2026.12 is here! 🎉\r\n\r\nRead all about it in the [release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/).\r\n\r\n- 15 new integrations\r\n- 5,111 pull requests by 626 people\r\n- [Full changelog](https://www.home-assistant.io/changelogs/core-2026.12)\r\n\r\nEnjoy the release!",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.12.0.package.json"
+        },
+        {
+          "version": "2026.11.3",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.3.package.json"
+        }
+      ],
       "sourceUrl": "https://www.home-assistant.io/",
       "categories": [
         "Automation",
@@ -381,6 +491,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json",
+      "versionHistory": [
+        {
+          "version": "3.32.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json"
+        }
+      ],
       "sourceUrl": "https://docs.mealie.io/",
       "categories": [
         "Home",
@@ -416,6 +534,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.47.0.package.json",
+      "versionHistory": [
+        {
+          "version": "1.47.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.47.0.package.json"
+        }
+      ],
       "sourceUrl": "https://linkding.link/",
       "categories": [
         "Productivity",
@@ -452,6 +578,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/6.6.0.package.json",
+      "versionHistory": [
+        {
+          "version": "6.6.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/6.6.0.package.json"
+        }
+      ],
       "sourceUrl": "https://pi-hole.net/",
       "categories": [
         "Networking",
@@ -488,6 +622,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.actualbudget.server/26.12.0.package.json",
+      "versionHistory": [
+        {
+          "version": "26.12.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.actualbudget.server/26.12.0.package.json"
+        }
+      ],
       "sourceUrl": "https://actualbudget.org/",
       "categories": [
         "Productivity"
@@ -522,6 +664,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.0.package.json",
+      "versionHistory": [
+        {
+          "version": "1.31.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.0.package.json"
+        }
+      ],
       "sourceUrl": "https://freshrss.org/",
       "categories": [
         "Productivity",
@@ -558,6 +708,14 @@
       "signed": true,
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.4.0.package.json",
+      "versionHistory": [
+        {
+          "version": "12.4.0",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.4.0.package.json"
+        }
+      ],
       "sourceUrl": "https://jellyfin.org/",
       "categories": [
         "Media"
@@ -833,7 +991,7 @@
       }
     ]
   },
-  "catalogVersion": 25,
-  "expires": "2027-01-04T14:07:37Z",
+  "catalogVersion": 27,
+  "expires": "2027-01-04T15:53:17Z",
   "trustVersion": 3
 }
