@@ -89,8 +89,12 @@ writes `/etc/rumahl/apps-dispatch.env` and enables the timer:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/rumahl/apps/main/deploy/home-server/bootstrap.sh -o bootstrap.sh
-sudo RUMAHL_DISPATCH_TOKEN=github_pat_... bash bootstrap.sh
+sudo bash bootstrap.sh
+# paste the dispatch token at the hidden prompt
 ```
+
+Passing `RUMAHL_DISPATCH_TOKEN=...` as an environment variable also works, but
+then the token is in the shell history.
 
 Or do it manually:
 
