@@ -27,6 +27,7 @@ import path from "node:path";
 import process from "node:process";
 import {compareVersions, releaseNotes, signManifest, UpdaterError} from "./lib/release.mjs";
 import {validateManifest} from "./lib/catalog.mjs";
+import {checkManifest, printCompatibility} from "./lib/compatibility.mjs";
 import {
   expandTag,
   majorVersion,
@@ -48,6 +49,13 @@ const appFilter = (() => {
 })();
 const check = args.has("--check");
 const publish = args.has("--publish");
+const skipCompatibility = args.has("--skip-compatibility");
+const requiredPlatforms = (process.env.RUMAHL_REQUIRED_PLATFORMS || "linux/amd64,linux/arm64")
+  .split(",").map((entry) => entry.trim()).filter(Boolean);
+const osFeatures = new Set(
+  (process.env.RUMAHL_OS_FEATURES || "container,container-services")
+    .split(",").map((entry) => entry.trim()).filter(Boolean),
+);
 const githubApi = (process.env.RUMAHL_GITHUB_API || "https://api.github.com").replace(/\/$/, "");
 const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 const appKeyPath = process.env.RUMAHL_APP_SIGNING_KEY || "";
@@ -317,15 +325,54 @@ async function main() {
     console.log("No upstream updates.");
     return;
   }
+
+  const accepted = [];
+  const rejected = [];
+  for (const plan of plans) {
+    if (skipCompatibility) {
+      accepted.push(plan);
+      continue;
+    }
+    const compatibility = await checkManifest(plan.manifest, {
+      appId: plan.appId,
+      platforms: requiredPlatforms,
+      osFeatures,
+    });
+    printCompatibility(compatibility);
+    if (compatibility.ok) accepted.push(plan);
+    else rejected.push({plan, compatibility});
+  }
+  if (rejected.length) {
+    const report = {
+      formatVersion: 1,
+      generatedAt: new Date().toISOString(),
+      platforms: requiredPlatforms,
+      osFeatures: [...osFeatures],
+      blocked: rejected.map(({plan, compatibility}) => ({
+        appId: plan.appId,
+        version: plan.latestVersion,
+        compatibility,
+      })),
+    };
+    await fs.writeFile(path.join(root, "compatibility-report.json"), `${JSON.stringify(report, null, 2)}\n`);
+    console.error(`${rejected.length} update(s) blocked by compatibility checks; see compatibility-report.json.`);
+  }
+  if (accepted.length === 0) {
+    if (check) console.log("Check only; no files written.");
+    process.exitCode = 1;
+    return;
+  }
   if (check) {
     console.log("Check only; no files written.");
+    if (rejected.length) process.exitCode = 1;
     return;
   }
 
-  for (const plan of plans) {
+  for (const plan of accepted) {
     await applyPlan(plan, appKey);
     console.log(`Signed ${plan.appId} ${plan.latestVersion} with ${appKeyId}.`);
   }
+  if (rejected.length) process.exitCode = 1;
 
   run("node", ["scripts/validate.mjs"]);
   run("node", ["scripts/build.mjs"]);
@@ -352,10 +399,10 @@ async function main() {
     console.log("Nothing to commit.");
     return;
   }
-  const summary = plans.map((plan) => `${plan.appId} ${plan.latestVersion}`).join(", ");
+  const summary = accepted.map((plan) => `${plan.appId} ${plan.latestVersion}`).join(", ");
   run("git", ["commit", "-m", `chore(apps): update ${summary} [skip catalog]`]);
   run("git", ["push", "origin", "HEAD:main"]);
-  console.log(`Published ${plans.length} update(s).`);
+  console.log(`Published ${accepted.length} update(s).`);
 }
 
 try {

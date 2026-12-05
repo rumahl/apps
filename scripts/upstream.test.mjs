@@ -10,6 +10,7 @@ import {
   UpstreamError,
   validateUpstreamApp,
 } from "./lib/upstream.mjs";
+import {parsePinnedImage} from "./lib/registry.mjs";
 
 test("normalizes v-prefixed tags and applies a suffix", () => {
   assert.equal(normalizeTagVersion("v1.2.3"), "1.2.3");
@@ -84,4 +85,14 @@ test("validates upstream entries and allows disabled apps", () => {
     images: {main: {repository: "ghcr.io/home-assistant/home-assistant", tag: "{version}"}},
   });
   assert.equal(entry.source.repository, "home-assistant/core");
+});
+
+test("splits a digest-pinned image without losing the registry", () => {
+  const pinned = parsePinnedImage(
+    `ghcr.io/mealie-recipes/mealie@sha256:${"b".repeat(64)}`,
+  );
+  assert.equal(pinned.registry, "ghcr.io");
+  assert.equal(pinned.repository, "mealie-recipes/mealie");
+  assert.equal(pinned.digest, `sha256:${"b".repeat(64)}`);
+  assert.throws(() => parsePinnedImage("ghcr.io/mealie-recipes/mealie:latest"), Error);
 });

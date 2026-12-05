@@ -58,9 +58,10 @@ workflows fall back to `github-actions[bot]` and warn.
   signs, and never accepts a URL from the caller.
 - **External upstream updater** (`scripts/auto-update.mjs` and
   `rumahl/update-bot/`) runs from a scheduled job in the update-bot repository. It reads
-  `upstream.json`, finds newer stable releases, pins image digests, signs the
-  package and catalog and pushes the result. This is the local alternative to
-  the per-app dispatch workflow.
+  `upstream.json`, finds newer stable releases, pins image digests, runs the
+  static compatibility gate, signs the package and catalog and pushes the
+  result. Blocked updates write `compatibility-report.json` and are not
+  published. This is the local alternative to the per-app dispatch workflow.
 - **Lint** validates the catalog, tests the updater helpers and lints the
   workflows with yamllint.
 - **Stale** closes abandoned issues and pull requests after 30 + 7 days,
