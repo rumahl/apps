@@ -74,11 +74,25 @@ The server needs:
   write** on `rumahl/apps` (for `repository_dispatch`)
 - network access to GitHub, Docker Hub and GHCR
 
+To create the token: GitHub → Settings → Developer settings → Personal access
+tokens → Fine-grained tokens → repository access only `rumahl/apps` →
+**Contents: Read and write**. A 90-day expiry is enough.
+
 It does **not** need the package-signing key or the catalog-signing key. The
 `Upstream release` workflow uses the repository secrets
 `CURATED_SIGNING_KEY` and `CATALOG_SIGNING_KEY`.
 
 ### Install
+
+The bootstrap script creates the service account, clones the repository,
+writes `/etc/rumahl/apps-dispatch.env` and enables the timer:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rumahl/apps/main/deploy/home-server/bootstrap.sh -o bootstrap.sh
+sudo RUMAHL_DISPATCH_TOKEN=github_pat_... bash bootstrap.sh
+```
+
+Or do it manually:
 
 ```sh
 cd /srv/rumahl/apps
