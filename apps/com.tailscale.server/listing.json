@@ -6,7 +6,7 @@
   "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "1.104.7",
+  "release": "1.106.4",
   "categories": [
     "Networking",
     "Security"
@@ -19,7 +19,7 @@
   "featured": false,
   "permissions": [],
   "source": "https://tailscale.com/",
-  "releaseNotes": "",
+  "releaseNotes": "Please refer to the changelog available at https://tailscale.com/changelog",
   "submittedBy": "rumahl",
   "developer": "Tailscale"
 }

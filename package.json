@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "sign": "node scripts/sign-release.mjs",
     "key-info": "node scripts/key-info.mjs",
+    "auto-update": "node scripts/auto-update.mjs",
     "test": "node --test scripts/*.test.mjs",
     "import-release": "node scripts/import-release.mjs"
   }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "io.mealie.server",
+  "title": "Mealie",
+  "summary": "Keep recipes, meal plans and shopping lists together.",
+  "description": "Import a recipe from a supported website or write one in the editor. Organise recipes with tags and categories, plan meals for the week and add ingredients to a shopping list. The web interface lets a household use the same recipe collection from multiple devices.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "3.32.0",
+  "categories": [
+    "Home",
+    "Productivity"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp"
+  ],
+  "featured": false,
+  "permissions": [],
+  "source": "https://docs.mealie.io/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "Mealie contributors",
+  "license": "AGPL-3.0"
+}

@@ -56,6 +56,11 @@ workflows fall back to `github-actions[bot]` and warn.
   release from an app's own repository, following the Home Assistant apps
   model. It only reads repositories listed in `store.config.json:apps`, never
   signs, and never accepts a URL from the caller.
+- **External upstream updater** (`scripts/auto-update.mjs` and
+  `rumahl/update-bot/`) runs from a scheduled job in the update-bot repository. It reads
+  `upstream.json`, finds newer stable releases, pins image digests, signs the
+  package and catalog and pushes the result. This is the local alternative to
+  the per-app dispatch workflow.
 - **Lint** validates the catalog, tests the updater helpers and lints the
   workflows with yamllint.
 - **Stale** closes abandoned issues and pull requests after 30 + 7 days,
@@ -84,6 +89,8 @@ packages/<app-id>/<version>.package.json      generated app package document
 theme-packages/<id>/<version>.theme.json      generated inline theme package
 store.json                                    generated public catalog
 store.config.json                             store name, raw base URL and app source repositories
+upstream.json                                 external updater: upstream release and image mappings
+rumahl/update-bot/                           systemd timer and environment for the local updater
 editorial.json                                shared hero, featured apps, collections
 editorial/                                    shared editorial artwork
 trust/trust-store.json                        accepted publisher keys + revocations

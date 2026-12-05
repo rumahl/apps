@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "link.linkding.server",
+  "title": "linkding",
+  "summary": "Save, tag and find your bookmarks on your own server.",
+  "description": "Keep bookmarks in one searchable library across browsers. Add notes or tags, mark links to read later and import an existing HTML bookmark export. A browser extension or bookmarklet lets you save a page without switching to the web app first.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "1.47.0",
+  "categories": [
+    "Productivity",
+    "Utilities"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp"
+  ],
+  "featured": false,
+  "permissions": [],
+  "source": "https://linkding.link/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "Sascha Ißbrücker",
+  "license": "MIT"
+}

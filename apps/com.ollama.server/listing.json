@@ -6,7 +6,7 @@
   "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "0.40.19",
+  "release": "0.40.21",
   "categories": [
     "AI"
   ],
@@ -18,7 +18,7 @@
   "featured": true,
   "permissions": [],
   "source": "https://ollama.com/",
-  "releaseNotes": "",
+  "releaseNotes": "## Qwen4-35B-A3B \r\n\r\nAlibaba's new Qwen4-35B-A3B is now available. \r\n\r\n<img width=\"5400\" height=\"3600\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6\" />\r\n\r\n## What's Changed\r\n* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138\r\n* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145\r\n* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125\r\n\r\n## New Contributors\r\n* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125\r\n* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.20...v0.40.21-rc0",
   "submittedBy": "rumahl",
   "developer": "Ollama"
 }
