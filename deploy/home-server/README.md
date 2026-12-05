@@ -1,13 +1,18 @@
-# Self-hosted app updater
+# Self-hosted app update bot
 
-This runs the release check on your own home server instead of GitHub Actions.
-Once a day it looks for newer stable upstream releases, pins the image digest,
-signs the package, rebuilds and signs the catalog, then pushes the result to
-`rumahl/apps`.
+This runs the upstream release check on your own home server. There are two
+modes:
 
-The storefront keeps reading the catalog from GitHub, so devices see the new
-version without a store deployment. The OS app-update scheduler installs it
-according to the device's update policy.
+1. **Dispatch mode (recommended).** The server detects a new upstream release,
+   runs the compatibility gate and sends a `repository_dispatch` to
+   `rumahl/apps`. GitHub Actions resolves the exact version and digest, signs
+   the package and catalog, validates and pushes. **No signing key is stored on
+   the server.**
+2. **Direct publish mode.** The server also signs and pushes the release. This
+   keeps the whole release independent of GitHub Actions, but the signing keys
+   live on the home server.
+
+The rest of this file uses dispatch mode unless it says otherwise.
 
 ## What it updates
 
@@ -45,8 +50,8 @@ runs a single-container-only image, set `RUMAHL_OS_FEATURES=container`; the
 updater will then block stack updates instead of publishing an install that
 cannot start.
 
-A blocked release writes `compatibility-report.json` and is not signed or
-pushed. Other apps can still update. Run the check alone with:
+A blocked release writes `compatibility-report.json` and is not dispatched,
+signed or pushed. Other apps can still update. Run the check alone with:
 
 ```sh
 node scripts/check-compatibility.mjs
@@ -58,49 +63,49 @@ This is a static gate. For a major upgrade, still install the package on a test
 rumahl OS device before treating it as production-ready; a running container
 can fail for reasons that no registry inspection sees.
 
-## Prerequisites
+## Recommended: dispatch mode
+
+The server needs:
 
 - Node.js 22.14 or newer
 - `git` and `tar`
 - a checkout at `/srv/rumahl/apps`
-- an SSH deploy key (or credential helper) with write access to
-  `rumahl/apps`
-- the curated package-signing key and the catalog-signing key
-- a `GITHUB_TOKEN` for release metadata, so the anonymous GitHub API limit
-  does not stop the run
+- a fine-grained token or GitHub App installation token with **Contents:
+  write** on `rumahl/apps` (for `repository_dispatch`)
+- network access to GitHub, Docker Hub and GHCR
 
-The private keys must never be committed. Install them with mode `0600`:
+It does **not** need the package-signing key or the catalog-signing key. The
+`Upstream release` workflow uses the repository secrets
+`CURATED_SIGNING_KEY` and `CATALOG_SIGNING_KEY`.
 
-```sh
-sudo install -d -m 0700 /etc/rumahl/keys
-sudo install -m 0600 rumahl-curated-2026-1.pem /etc/rumahl/keys/
-sudo install -m 0600 rumahl-catalog-2026-1.pem /etc/rumahl/keys/
-```
-
-## Install
+### Install
 
 ```sh
 cd /srv/rumahl/apps
 git pull --ff-only
 
-sudo install -m 0600 deploy/home-server/apps-update.env.example /etc/rumahl/apps-update.env
-sudo editor /etc/rumahl/apps-update.env
+sudo install -m 0600 deploy/home-server/apps-dispatch.env.example /etc/rumahl/apps-dispatch.env
+sudo editor /etc/rumahl/apps-dispatch.env
 
-sudo cp deploy/home-server/rumahl-apps-update.service /etc/systemd/system/
-sudo cp deploy/home-server/rumahl-apps-update.timer /etc/systemd/system/
+sudo cp deploy/home-server/rumahl-apps-dispatch.service /etc/systemd/system/
+sudo cp deploy/home-server/rumahl-apps-dispatch.timer /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now rumahl-apps-update.timer
+sudo systemctl enable --now rumahl-apps-dispatch.timer
 ```
 
-Change `User=`, `Group=` and `WorkingDirectory=` in the service if your checkout
-or service account uses different values.
+Adjust `User=`, `Group=` and `WorkingDirectory=` in the service if your checkout
+or account uses different values. The service runs `git pull --ff-only` before
+the check; remove that line if the checkout is read-only.
 
-## Check before enabling
+### Check and trigger manually
 
 ```sh
 cd /srv/rumahl/apps
-sudo -u rumahl env $(grep -v '^#' /etc/rumahl/apps-update.env | xargs) \
+sudo -u rumahl env $(grep -v '^#' /etc/rumahl/apps-dispatch.env | xargs) \
   node scripts/auto-update.mjs --check
+
+sudo systemctl start rumahl-apps-dispatch.service
+journalctl -u rumahl-apps-dispatch.service -f
 ```
 
 `--check` only resolves versions and image digests; it writes nothing.
@@ -111,29 +116,55 @@ A single app can be checked with `--app`:
 node scripts/auto-update.mjs --check --app io.home-assistant.app
 ```
 
-Run the first publish manually and watch the output:
+### What the server sends
 
-```sh
-sudo systemctl start rumahl-apps-update.service
-journalctl -u rumahl-apps-update.service -f
+For every accepted update the server calls:
+
+```text
+POST /repos/rumahl/apps/dispatches
+event_type: upstream-release
+client_payload: { app, version }
 ```
 
-## How a pass works
+The workflow ignores caller-supplied image data. It reads `upstream.json` from
+the trusted `main` branch and resolves the release and digest itself.
 
-1. `git pull --ff-only`.
-2. Read `upstream.json` and the current listing/manifest.
-3. Find the newest stable upstream release.
-4. Resolve the immutable multi-architecture image digest.
-5. Sign the new package with `RUMAHL_APP_SIGNING_KEY`.
-6. Run `validate.mjs`, `build.mjs`, `sign-catalog.mjs` and the verifiers.
-7. Commit and push to `main` with `[skip catalog]`, so GitHub does not rebuild
-   the catalog a second time.
+## Alternative: direct publish mode
 
-If a mapping is wrong, the script fails before writing the release. Nothing is
-pushed unless the complete validation and catalog-signing chain succeeds.
+Use this only if you accept signing keys on the home server. The server needs
+an SSH deploy key with write access to `rumahl/apps` and:
+
+```sh
+sudo install -d -m 0700 /etc/rumahl/keys
+sudo install -m 0600 rumahl-curated-2026-1.pem /etc/rumahl/keys/
+sudo install -m 0600 rumahl-catalog-2026-1.pem /etc/rumahl/keys/
+
+sudo install -m 0600 deploy/home-server/apps-update.env.example /etc/rumahl/apps-update.env
+sudo editor /etc/rumahl/apps-update.env
+
+sudo cp deploy/home-server/rumahl-apps-update.service /etc/systemd/system/
+sudo cp deploy/home-server/rumahl-apps-update.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now rumahl-apps-update.timer
+```
+
+In this mode the server signs the package and catalog, rebuilds the generated
+files and pushes with `[skip catalog]`.
+
+## Security notes
+
+- Dispatch mode never puts the signing keys on the server.
+- The dispatch token can trigger a workflow but cannot sign a package.
+- The private keys must never be committed. Direct publish mode keeps them in
+  `/etc/rumahl/keys` with mode `0600`.
+- `ProtectSystem=strict` keeps the rest of the server read-only; only the
+  checkout is writable.
+- A GitHub App token is preferred over a long-lived personal token.
 
 ## Rotation
 
 The updater uses the same keys as the manual release process. Rotate them with
 the normal trust-store procedure; see `docs/signing-keys.md` and
-`docs/release-automation.md`.
+`docs/release-automation.md`. In dispatch mode, only the GitHub Actions secrets
+contain the signing keys; in direct publish mode, rotate
+`/etc/rumahl/keys` as well.

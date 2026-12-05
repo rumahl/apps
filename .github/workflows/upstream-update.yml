@@ -1,0 +1,139 @@
+name: Upstream release
+
+# Triggered by the home-server update bot. The server only detects a release and
+# sends the app id; this workflow resolves the exact upstream version and digest,
+# runs the compatibility gate, signs the package and catalog and pushes the
+# result. Signing keys never leave GitHub Actions.
+on:
+  repository_dispatch:
+    types: [upstream-release]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App id (for example io.home-assistant.app)
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: upstream-release
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP: ${{ github.event.client_payload.app || github.event.inputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Mint the bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
+        with:
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+
+      - name: Use the bot identity
+        env:
+          TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ steps.bot.outputs.login }}
+          EMAIL: ${{ steps.bot.outputs.email }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "$LOGIN"
+          git config user.email "$EMAIL"
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the dispatch payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${APP:-}" ]; then
+            echo "::error::The dispatch payload needs an app id."
+            exit 1
+          fi
+          if ! jq -e --arg app "$APP" '.apps[$app]' upstream.json >/dev/null; then
+            echo "::error::$APP is not configured in upstream.json."
+            exit 1
+          fi
+
+      - name: Write signing keys
+        shell: bash
+        env:
+          CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CURATED_SIGNING_KEY" ] || [ -z "$CATALOG_SIGNING_KEY" ]; then
+            echo "::error::CURATED_SIGNING_KEY and CATALOG_SIGNING_KEY are required."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$CURATED_SIGNING_KEY" > "$RUNNER_TEMP/curated.pem"
+          printf '%s' "$CATALOG_SIGNING_KEY" > "$RUNNER_TEMP/catalog.pem"
+
+      - name: Resolve, check and sign the update
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          RUMAHL_APP_SIGNING_KEY: ${{ runner.temp }}/curated.pem
+          RUMAHL_APP_SIGNING_KEY_ID: rumahl-curated-2026-1
+          RUMAHL_CATALOG_SIGNING_KEY: ${{ runner.temp }}/catalog.pem
+          RUMAHL_CATALOG_SIGNING_KEY_ID: rumahl-catalog-2026-1
+          RUMAHL_OS_FEATURES: container,container-services
+          RUMAHL_REQUIRED_PLATFORMS: linux/amd64,linux/arm64
+        run: |
+          set -euo pipefail
+          node scripts/auto-update.mjs --app "$APP"
+
+      - name: Commit and push
+        shell: bash
+        env:
+          RUMAHL_CATALOG_SIGNING_KEY: ${{ runner.temp }}/catalog.pem
+          RUMAHL_CATALOG_SIGNING_KEY_ID: rumahl-catalog-2026-1
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- apps store.json store.sig.json packages theme-packages)" ]; then
+            echo "No update to publish for ${APP}."
+            exit 0
+          fi
+          git add apps store.json store.sig.json packages theme-packages
+          git commit -m "chore(apps): update ${APP} from upstream [skip catalog]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            node scripts/build.mjs
+            node scripts/sign-catalog.mjs \
+              --key "$RUMAHL_CATALOG_SIGNING_KEY" \
+              --key-id "$RUMAHL_CATALOG_SIGNING_KEY_ID"
+            node scripts/validate.mjs
+            git add apps store.json store.sig.json packages theme-packages
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            sleep 5
+          done
+          echo "::error::Pushing the upstream update failed after three attempts."
+          exit 1
+
+      - name: Remove signing keys
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/curated.pem" "$RUNNER_TEMP/catalog.pem"

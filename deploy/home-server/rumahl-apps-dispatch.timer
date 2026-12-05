@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily rumahl upstream release dispatch
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=15min
+Unit=rumahl-apps-dispatch.service
+
+[Install]
+WantedBy=timers.target
