@@ -24,6 +24,40 @@ Pi-hole is deliberately disabled: its app version (`6.6.0`) and Docker image tag
 where a new major version can require a manual migration. The script logs the
 skipped upgrade instead of publishing it.
 
+## Compatibility gate
+
+An upstream release is not published just because the image tag resolves. Before
+a release is signed, the updater runs `scripts/check-compatibility.mjs` against
+the new manifest:
+
+- the image index must contain every platform in
+  `RUMAHL_REQUIRED_PLATFORMS` (`linux/amd64` and `linux/arm64` by default);
+- the image config must be Linux and match the requested architecture;
+- the image must have an entrypoint or command, unless the manifest supplies
+  one;
+- the endpoint port and declared volumes are compared with the image config;
+- the manifest must fit the runtime features declared in `RUMAHL_OS_FEATURES`.
+
+`RUMAHL_OS_FEATURES=container,container-services` matches the multi-service
+container stack runtime. `container-services` is the feature added on
+`feat/app-runtime-external` (commit `510dfaf` or later). If the device still
+runs a single-container-only image, set `RUMAHL_OS_FEATURES=container`; the
+updater will then block stack updates instead of publishing an install that
+cannot start.
+
+A blocked release writes `compatibility-report.json` and is not signed or
+pushed. Other apps can still update. Run the check alone with:
+
+```sh
+node scripts/check-compatibility.mjs
+node scripts/check-compatibility.mjs --app io.home-assistant.app --strict
+RUMAHL_OS_FEATURES=container node scripts/check-compatibility.mjs
+```
+
+This is a static gate. For a major upgrade, still install the package on a test
+rumahl OS device before treating it as production-ready; a running container
+can fail for reasons that no registry inspection sees.
+
 ## Prerequisites
 
 - Node.js 22.14 or newer
