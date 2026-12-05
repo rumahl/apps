@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "org.freshrss.server",
+  "title": "FreshRSS",
+  "summary": "Read your favourite websites in one self-hosted feed reader.",
+  "description": "Follow RSS and Atom feeds without visiting each site separately. Group subscriptions by topic, save articles as favourites and search your collected articles from the web interface. Import an OPML file to bring over subscriptions from another reader, or use a compatible client to read on another device.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "1.31.0",
+  "categories": [
+    "Productivity",
+    "Utilities"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp",
+    "assets/screenshot-2.webp"
+  ],
+  "featured": false,
+  "permissions": [],
+  "source": "https://freshrss.org/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "FreshRSS contributors",
+  "license": "AGPL-3.0"
+}

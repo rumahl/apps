@@ -1,0 +1,19 @@
+[Unit]
+Description=Update rumahl app releases from upstream sources
+Documentation=file:/srv/rumahl/apps/deploy/home-server/README.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=rumahl
+Group=rumahl
+WorkingDirectory=/srv/rumahl/apps
+EnvironmentFile=/etc/rumahl/apps-update.env
+ExecStart=/usr/bin/node /srv/rumahl/apps/scripts/auto-update.mjs --publish
+TimeoutStartSec=15min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/rumahl/apps

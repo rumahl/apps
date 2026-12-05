@@ -1,0 +1,210 @@
+{
+  "formatVersion": 1,
+  "apps": {
+    "app.immich.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "immich-app/immich",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "app": {
+          "repository": "ghcr.io/imagegenius/immich",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false
+    },
+    "com.adguard.home.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "AdguardTeam/AdGuardHome",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/adguard/adguardhome",
+          "tag": "v{version}"
+        }
+      }
+    },
+    "com.nextcloud.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "nextcloud/server",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/library/nextcloud",
+          "tag": "{version}-apache"
+        }
+      },
+      "allowMajor": false
+    },
+    "com.nginxproxymanager.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "NginxProxyManager/nginx-proxy-manager",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/jc21/nginx-proxy-manager",
+          "tag": "{version}"
+        }
+      }
+    },
+    "com.nousresearch.hermes.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "NousResearch/hermes-agent",
+        "tagPattern": "^v0\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/nousresearch/hermes-agent",
+          "tag": "v{version}"
+        }
+      }
+    },
+    "com.ollama.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "ollama/ollama",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/ollama/ollama",
+          "tag": "{version}"
+        }
+      }
+    },
+    "com.openwebui.app": {
+      "source": {
+        "type": "github-release",
+        "repository": "open-webui/open-webui",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "ghcr.io/open-webui/open-webui",
+          "tag": "v{version}"
+        }
+      }
+    },
+    "com.paperless-ngx.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "paperless-ngx/paperless-ngx",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "app": {
+          "repository": "ghcr.io/paperless-ngx/paperless-ngx",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false
+    },
+    "com.tailscale.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "tailscale/tailscale",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/tailscale/tailscale",
+          "tag": "v{version}"
+        }
+      }
+    },
+    "io.home-assistant.app": {
+      "source": {
+        "type": "github-release",
+        "repository": "home-assistant/core",
+        "tagPattern": "^\\d{4}\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "ghcr.io/home-assistant/home-assistant",
+          "tag": "{version}"
+        }
+      }
+    },
+    "io.mealie.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "mealie-recipes/mealie",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "app": {
+          "repository": "ghcr.io/mealie-recipes/mealie",
+          "tag": "v{version}"
+        }
+      },
+      "allowMajor": false
+    },
+    "link.linkding.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "sissbruecker/linkding",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/sissbruecker/linkding",
+          "tag": "{version}"
+        }
+      }
+    },
+    "net.pi-hole.server": {
+      "enabled": false,
+      "note": "Pi-hole's app version (6.6.0) and its Docker image tag (2026.11.0) use different release trains; update this one manually."
+    },
+    "org.actualbudget.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "actualbudget/actual",
+        "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/actualbudget/actual-server",
+          "tag": "{version}"
+        }
+      }
+    },
+    "org.freshrss.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "FreshRSS/FreshRSS",
+        "tagPattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/freshrss/freshrss",
+          "tag": "{version}"
+        }
+      }
+    },
+    "org.jellyfin.server": {
+      "source": {
+        "type": "github-release",
+        "repository": "jellyfin/jellyfin",
+        "tagPattern": "^v\\d+\\.\\d+$",
+        "versionSuffix": ".0"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/jellyfin/jellyfin",
+          "tag": "{major}.{minor}"
+        }
+      },
+      "allowMajor": false
+    }
+  }
+}

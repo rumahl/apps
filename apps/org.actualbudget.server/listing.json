@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "org.actualbudget.server",
+  "title": "Actual Budget",
+  "summary": "Plan your spending with a local-first envelope budget.",
+  "description": "Assign the money you have to spending and savings categories, then follow the balances through the month. Record transactions manually or import a supported bank export. An Actual sync server can keep your budget available across devices; bank connections are optional and depend on where you live.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "26.12.0",
+  "categories": [
+    "Productivity"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [
+    "assets/screenshot-1.webp"
+  ],
+  "featured": false,
+  "permissions": [],
+  "source": "https://actualbudget.org/",
+  "releaseNotes": "",
+  "submittedBy": "rumahl",
+  "developer": "Actual Budget contributors",
+  "license": "MIT"
+}
