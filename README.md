@@ -56,12 +56,16 @@ workflows fall back to `github-actions[bot]` and warn.
   release from an app's own repository, following the Home Assistant apps
   model. It only reads repositories listed in `store.config.json:apps`, never
   signs, and never accepts a URL from the caller.
+- **Upstream release** (`repository_dispatch` from the external update bot)
+  resolves the version and digest from `upstream.json`, runs the compatibility
+  gate, signs the package and catalog and pushes the result. The server only
+  sends an app id; signing keys stay in Actions.
 - **External upstream updater** (`scripts/auto-update.mjs` and
   `rumahl/update-bot/`) runs from a scheduled job in the update-bot repository. It reads
-  `upstream.json`, finds newer stable releases, pins image digests, runs the
-  static compatibility gate, signs the package and catalog and pushes the
-  result. Blocked updates write `compatibility-report.json` and are not
-  published. This is the local alternative to the per-app dispatch workflow.
+  `upstream.json`, finds newer stable releases, runs the static compatibility
+  gate and either dispatches the `Upstream release` GitHub Actions workflow
+  (recommended, no signing keys on the server) or signs and pushes directly.
+  Blocked updates write `compatibility-report.json` and are not published.
 - **Lint** validates the catalog, tests the updater helpers and lints the
   workflows with yamllint.
 - **Stale** closes abandoned issues and pull requests after 30 + 7 days,

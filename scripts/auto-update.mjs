@@ -49,6 +49,7 @@ const appFilter = (() => {
 })();
 const check = args.has("--check");
 const publish = args.has("--publish");
+const dispatch = args.has("--dispatch");
 const skipCompatibility = args.has("--skip-compatibility");
 const requiredPlatforms = (process.env.RUMAHL_REQUIRED_PLATFORMS || "linux/amd64,linux/arm64")
   .split(",").map((entry) => entry.trim()).filter(Boolean);
@@ -57,7 +58,9 @@ const osFeatures = new Set(
     .split(",").map((entry) => entry.trim()).filter(Boolean),
 );
 const githubApi = (process.env.RUMAHL_GITHUB_API || "https://api.github.com").replace(/\/$/, "");
-const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+const dispatchToken = process.env.RUMAHL_DISPATCH_TOKEN || "";
+const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || dispatchToken;
+const dispatchRepository = process.env.RUMAHL_DISPATCH_REPOSITORY || "rumahl/apps";
 const appKeyPath = process.env.RUMAHL_APP_SIGNING_KEY || "";
 const appKeyId = process.env.RUMAHL_APP_SIGNING_KEY_ID || "rumahl-curated-2026-1";
 const catalogKeyPath = process.env.RUMAHL_CATALOG_SIGNING_KEY || "";
@@ -273,6 +276,31 @@ async function applyPlan(plan, appKey) {
   await writeJson(path.join(root, "apps", plan.appId, "listing.json"), plan.listing);
 }
 
+async function dispatchUpdate(plan) {
+  if (!dispatchToken) {
+    throw new UpdaterError("RUMAHL_DISPATCH_TOKEN is required for --dispatch");
+  }
+  const response = await fetch(`${githubApi}/repos/${dispatchRepository}/dispatches`, {
+    method: "POST",
+    headers: {
+      accept: "application/vnd.github+json",
+      authorization: `Bearer ${dispatchToken}`,
+      "content-type": "application/json",
+      "user-agent": "rumahl-apps-auto-update",
+      "x-github-api-version": "2022-11-28",
+    },
+    body: JSON.stringify({
+      event_type: "upstream-release",
+      client_payload: {app: plan.appId, version: plan.latestVersion},
+    }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (response.status !== 204) {
+    throw new UpdaterError(`repository_dispatch for ${plan.appId} returned HTTP ${response.status}`);
+  }
+  console.log(`Dispatched ${plan.appId} ${plan.latestVersion} to ${dispatchRepository}.`);
+}
+
 function printPlan(plan) {
   if (plan.skipped) {
     if (plan.latestVersion) {
@@ -289,9 +317,12 @@ function printPlan(plan) {
 }
 
 async function main() {
+  if (dispatch && publish) fail("choose --dispatch or --publish, not both");
+  if (dispatch && check) fail("choose --check or --dispatch, not both");
   if (publish && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required with --publish");
   if (publish && !catalogKeyPath) fail("RUMAHL_CATALOG_SIGNING_KEY is required with --publish");
-  if (!check && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
+  if (!check && !dispatch && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
+  if (!check && dispatch && !dispatchToken) fail("RUMAHL_DISPATCH_TOKEN is required with --dispatch");
   if (publish && !check) {
     const dirty = git(["status", "--porcelain", "--untracked-files=no"]).trim();
     if (dirty) fail("tracked files are modified; commit or stash them before --publish");
@@ -364,6 +395,13 @@ async function main() {
   }
   if (check) {
     console.log("Check only; no files written.");
+    if (rejected.length) process.exitCode = 1;
+    return;
+  }
+  if (dispatch) {
+    for (const plan of accepted) {
+      await dispatchUpdate(plan);
+    }
     if (rejected.length) process.exitCode = 1;
     return;
   }
