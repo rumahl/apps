@@ -106,6 +106,15 @@ trust/trust-store.json                        accepted publisher keys + revocati
 `showcase-editorial.json`, `showcase/`, and `trust/`, then let the catalog
 workflow regenerate the rest.
 
+## Version history
+
+Every release directory under `apps/<app-id>/releases/<version>/` stays in the
+repository. The catalog build validates and packages **all** releases, then
+emits a `versionHistory` entry with an immutable `packageUrl` for each one. The
+storefront and the OS Store can therefore show older versions, download their
+package documents and install a specific version. A release is never rewritten
+or removed by a later catalog build.
+
 ## Release identity
 
 Releases belong to the `rumahl` organization. The bot is a GitHub App
