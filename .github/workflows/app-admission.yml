@@ -1,0 +1,90 @@
+name: App admission
+
+# Runs trusted workflow code from the base branch, never from a PR checkout.
+# Once tested, require the App admission commit status on main. Keep the existing
+# release and catalog bot publishing paths out of this PR-only policy.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  group: app-admission-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+  queue: max
+
+jobs:
+  admission:
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/approve-new-app '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const event = context.payload;
+            const number = event.pull_request?.number ?? event.issue.number;
+            const args = {owner, repo, pull_number: number};
+            const {data: pr} = await github.rest.pulls.get(args);
+            if (pr.state !== "open" || pr.base.ref !== "main") return;
+
+            const command = event.comment?.body.trim().match(/^\/approve-new-app ([0-9a-f]{40})$/);
+            let approved = false;
+            if (event.comment) {
+              if (!command || command[1] !== pr.head.sha || event.comment.user?.type !== "User") return;
+              const {data} = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner, repo, username: event.comment.user.login,
+              });
+              if (!["admin", "maintain"].includes(data.permission) && data.role_name !== "maintain") return;
+              approved = true;
+            } else if (event.pull_request.head.sha !== pr.head.sha) {
+              return;
+            }
+
+            const publish = (state, description) => github.rest.repos.createCommitStatus({
+              owner, repo, sha: pr.head.sha, state, description, context: "App admission",
+            });
+            await publish("pending", "Checking for new apps");
+            try {
+              const files = await github.paginate(github.rest.pulls.listFiles, {...args, per_page: 100});
+              if (files.length !== pr.changed_files || files.length >= 3000) {
+                throw new Error("PR file list is incomplete or too large to classify safely");
+              }
+              const appIds = new Set(files.filter(file => file.status !== "removed").map(file =>
+                file.filename.match(/^apps\/([^/]+)\/(?:listing\.json|releases\/[^/]+\/package\.json)$/)?.[1]
+              ).filter(Boolean));
+              const newApps = [];
+              for (const id of appIds) {
+                try {
+                  await github.rest.repos.getContent({
+                    owner, repo, path: "apps/" + id + "/listing.json", ref: pr.base.sha,
+                  });
+                } catch (error) {
+                  if (error.status !== 404) throw error;
+                  newApps.push(id);
+                }
+              }
+              const {data: latest} = await github.rest.pulls.get(args);
+              if (latest.state !== "open" || latest.base.ref !== "main" || latest.head.sha !== pr.head.sha) return;
+              if (!newApps.length) {
+                await publish("success", "No new app IDs in this pull request");
+              } else if (approved) {
+                await publish("success", "New apps approved by a maintainer for this commit");
+              } else {
+                const instructions = "/approve-new-app " + pr.head.sha;
+                core.notice("New app IDs: " + newApps.join(", ") + ". After review, a maintainer comments: " + instructions);
+                await publish("failure", "New app: maintainer must approve the exact commit");
+              }
+            } catch (error) {
+              await publish("error", "App admission could not be verified");
+              throw error;
+            }
