@@ -22,5 +22,8 @@
   "source": "https://docs.paperless-ngx.com/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Paperless-ngx"
+  "developer": "Paperless-ngx",
+  "releaseDates": {
+    "3.5.1": "2026-11-18"
+  }
 }

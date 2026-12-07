@@ -21,5 +21,8 @@
   "source": "https://openwebui.com/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Open WebUI"
+  "developer": "Open WebUI",
+  "releaseDates": {
+    "0.13.5": "2026-11-25"
+  }
 }

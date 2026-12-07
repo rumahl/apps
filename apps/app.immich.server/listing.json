@@ -21,5 +21,8 @@
   "source": "https://immich.app/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Immich"
+  "developer": "Immich",
+  "releaseDates": {
+    "3.4.2": "2026-11-18"
+  }
 }

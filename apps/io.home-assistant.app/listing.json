@@ -22,5 +22,9 @@
   "releaseNotes": "Home Assistant 2026.12 is here! 🎉\r\n\r\nRead all about it in the [release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/).\r\n\r\n- 15 new integrations\r\n- 5,111 pull requests by 626 people\r\n- [Full changelog](https://www.home-assistant.io/changelogs/core-2026.12)\r\n\r\nEnjoy the release!",
   "submittedBy": "rumahl",
   "screenshotAspect": "portrait",
-  "developer": "Home Assistant"
+  "developer": "Home Assistant",
+  "releaseDates": {
+    "2026.12.0": "2026-12-02",
+    "2026.11.3": "2026-11-23"
+  }
 }

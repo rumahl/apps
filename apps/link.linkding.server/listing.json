@@ -22,5 +22,8 @@
   "releaseNotes": "",
   "submittedBy": "rumahl",
   "developer": "Sascha Ißbrücker",
-  "license": "MIT"
+  "license": "MIT",
+  "releaseDates": {
+    "1.47.0": "2026-09-13"
+  }
 }

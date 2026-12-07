@@ -20,5 +20,8 @@
   "releaseNotes": "",
   "submittedBy": "rumahl",
   "developer": "Actual Budget contributors",
-  "license": "MIT"
+  "license": "MIT",
+  "releaseDates": {
+    "26.12.0": "2026-12-01"
+  }
 }

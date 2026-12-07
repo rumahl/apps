@@ -242,10 +242,18 @@ async function planApp(appId, entry) {
     throw new UpstreamError(`${appId}: manifest has no service ${missing.join(", ")}`);
   }
 
+  const publishedAt = typeof latest.publishedAt === "string" && /^\d{4}-\d{2}-\d{2}/.test(latest.publishedAt)
+    ? latest.publishedAt.slice(0, 10)
+    : "";
+  const releaseDates = {
+    ...(listing.releaseDates && typeof listing.releaseDates === "object" ? listing.releaseDates : {}),
+    ...(publishedAt ? {[latest.version]: publishedAt} : {}),
+  };
   const nextListing = {
     ...listing,
     release: latest.version,
     ...(releaseNotes(latest.notes) ? {releaseNotes: releaseNotes(latest.notes)} : {}),
+    ...(Object.keys(releaseDates).length ? {releaseDates} : {}),
   };
   return {
     appId,

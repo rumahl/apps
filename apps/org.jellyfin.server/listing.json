@@ -22,5 +22,8 @@
   "source": "https://jellyfin.org/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Jellyfin"
+  "developer": "Jellyfin",
+  "releaseDates": {
+    "12.4.0": "2026-10-26"
+  }
 }

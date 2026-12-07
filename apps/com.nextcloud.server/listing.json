@@ -22,5 +22,8 @@
   "source": "https://nextcloud.com/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Nextcloud GmbH"
+  "developer": "Nextcloud GmbH",
+  "releaseDates": {
+    "35.0.3": "2026-11-12"
+  }
 }

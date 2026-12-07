@@ -115,6 +115,13 @@ storefront and the OS Store can therefore show older versions, download their
 package documents and install a specific version. A release is never rewritten
 or removed by a later catalog build.
 
+Release dates live in `listing.json` under `releaseDates`, for example
+`{"1.2.3": "2026-12-04"}`. `auto-update.mjs` records the date of every new
+upstream release; `scripts/backfill-release-dates.mjs` fills existing versions
+from their GitHub releases. The catalog copies the dates into `versionHistory`
+and also exposes the container services declared by the current signed runtime
+manifest, so the storefront can show what an app installs.
+
 ## Release identity
 
 Releases belong to the `rumahl` organization. The bot is a GitHub App

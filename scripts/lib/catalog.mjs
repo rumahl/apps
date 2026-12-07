@@ -461,6 +461,21 @@ function commonListing(value, file, kind) {
     : typeof value.rating === "number" && Number.isFinite(value.rating) && value.rating >= 0 && value.rating <= 5
       ? Math.round(value.rating * 10) / 10
       : (() => { throw new ValidationError(file, "rating must be a number between 0 and 5"); })();
+  const releaseDates = {};
+  if (value.releaseDates !== undefined) {
+    if (!value.releaseDates || typeof value.releaseDates !== "object" || Array.isArray(value.releaseDates)) {
+      throw new ValidationError(file, "releaseDates must be an object");
+    }
+    const entries = Object.entries(value.releaseDates);
+    if (entries.length > 128) throw new ValidationError(file, "releaseDates must contain at most 128 entries");
+    for (const [version, date] of entries) {
+      validateVersion(version, `${file}:releaseDates.${version}`);
+      if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
+        throw new ValidationError(`${file}:releaseDates.${version}`, "must be a YYYY-MM-DD date");
+      }
+      releaseDates[version] = date;
+    }
+  }
   return {
     id,
     title,
@@ -487,6 +502,7 @@ function commonListing(value, file, kind) {
     icon: value.icon === undefined ? "" : text(value.icon, `${file}:icon`, 1024),
     screenshots: value.screenshots,
     screenshotAspect: value.screenshotAspect === "portrait" ? "portrait" : undefined,
+    releaseDates,
   };
 }
 
@@ -598,6 +614,7 @@ export async function loadApps(root, trust) {
       version: release.version,
       releaseNotes: releaseNotesFor(release),
       signed: release.signed,
+      ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
     }));
     const derivedPermissions = Array.isArray(current.manifest.app.permissions)
       ? current.manifest.app.permissions.map((request) => request?.id).filter((value) => typeof value === "string")
@@ -945,6 +962,15 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     fullAccess: app.fullAccess,
     runtime: app.manifest.app.runtime.kind,
     lifecycle: app.manifest.app.lifecycle ?? "on-demand",
+    services: Array.isArray(app.manifest.app.runtime.services)
+      ? app.manifest.app.runtime.services.slice(0, MAX_SERVICES).map((service) => ({
+          id: service.id,
+          image: service.image,
+          ...(Array.isArray(service.dependsOn) && service.dependsOn.length
+            ? {dependsOn: service.dependsOn}
+            : {}),
+        }))
+      : [],
     ...(app.screenshotAspect ? {screenshotAspect: app.screenshotAspect} : {}),
     iconUrl: mediaUrl(rawBaseUrl, app.icon ? `apps/${encodeURIComponent(app.id)}/${app.icon}` : null),
     screenshots: app.screenshots.map((file) => mediaUrl(rawBaseUrl, `apps/${encodeURIComponent(app.id)}/${file}`)),
