@@ -292,6 +292,53 @@ stable name to a persistent data directory. The optional `ports`, `capabilities`
 a small allowlist. The OS pulls the images at install time, so the generated
 package document stays small.
 
+A service can name the stable upstream kind it implements:
+
+```json
+{
+  "id": "database",
+  "serviceKind": "postgresql",
+  "sharing": "optional",
+  "image": "docker.io/library/postgres@sha256:…",
+  "sharingEnv": {
+    "host": "DB_HOSTNAME",
+    "port": "DB_PORT",
+    "database": "DB_DATABASE_NAME",
+    "user": "DB_USERNAME",
+    "password": "DB_PASSWORD"
+  }
+}
+```
+
+`sharing` is `optional` by default. An app that cannot run against a shared
+provider sets it to `unsupported` and keeps its private service. The catalog
+also verifies the exact upstream repository, so a fork such as Immich's
+PostgreSQL image is never presented as the standard PostgreSQL service.
+`sharingEnv` maps the app's environment variables for a future shared binding;
+it is optional and does not change how the private service starts.
+
+A standalone service app adds a signed provider block and a runtime service of
+the same kind:
+
+```json
+{
+  "appId": "service.postgresql",
+  "service": {
+    "kind": "postgresql",
+    "isolation": "database"
+  }
+}
+```
+
+`isolation` is `database` for a database server that gives each app its own
+database, or `keyspace` for a cache that gives each app its own namespace.
+Service apps have no HTTP entrypoint, are always on and appear in the Store as
+regular, installable listings. Their files live under `apps/service.<kind>/`
+and follow the same release, signature and version-history rules as other
+apps. The catalog exposes the provider block as `service` and the per-service
+kind/shareability as `kind` and `shareable`, so the storefront can show which
+containers can be shared.
+
 ### Shared editorial content
 
 `editorial.json` is the shared discovery layer for both storefronts:

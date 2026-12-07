@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "service.valkey",
+  "title": "Valkey",
+  "summary": "Shared in-memory cache for self-hosted apps.",
+  "description": "Valkey is an open-source in-memory key/value store used as a cache, queue and short-lived application state by many self-hosted apps. Install it once as a shared service and let apps that support sharing use their own keyspace inside it.\n\nApps that need a custom cache image or a dedicated instance keep their own private cache container and are marked as dedicated in the Store.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "9.2.1",
+  "categories": [
+    "Services"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [],
+  "featured": false,
+  "permissions": [],
+  "source": "https://valkey.io/",
+  "releaseNotes": "Initial shared service package for Valkey 9.2.1.",
+  "submittedBy": "rumahl",
+  "developer": "Valkey",
+  "releaseDates": {
+    "9.2.1": "2026-12-05"
+  }
+}

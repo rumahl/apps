@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "publisherId": "com.rumahl",
+  "app": {
+    "appId": "service.postgresql",
+    "version": "17.12.0",
+    "displayName": "PostgreSQL",
+    "runtime": {
+      "kind": "container",
+      "services": [
+        {
+          "id": "postgres",
+          "serviceKind": "postgresql",
+          "sharing": "optional",
+          "image": "docker.io/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+          "environment": [
+            {
+              "name": "POSTGRES_USER",
+              "value": "rumahl"
+            },
+            {
+              "name": "POSTGRES_PASSWORD",
+              "secret": "admin-password"
+            },
+            {
+              "name": "POSTGRES_DB",
+              "value": "rumahl"
+            },
+            {
+              "name": "PGDATA",
+              "value": "/var/lib/postgresql/data"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "data",
+              "path": "/var/lib/postgresql/data"
+            }
+          ],
+          "user": "image",
+          "readOnlyRootfs": false
+        }
+      ],
+      "entrypoints": []
+    },
+    "service": {
+      "kind": "postgresql",
+      "isolation": "database"
+    },
+    "lifecycle": "always-on",
+    "permissions": []
+  },
+  "files": []
+}

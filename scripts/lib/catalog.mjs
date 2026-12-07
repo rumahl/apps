@@ -46,6 +46,30 @@ const SERVICE_DEVICES = new Set(["/dev/net/tun"]);
 const SERVICE_SYSCTLS = new Set([
   "net.ipv4.ip_forward", "net.ipv6.conf.all.forwarding",
 ]);
+const SHARING_MODES = new Set(["optional", "unsupported"]);
+const SERVICE_ISOLATION = new Set(["database", "keyspace"]);
+const SHARING_ENV_KEYS = ["host", "port", "database", "user", "password"];
+// Only upstream service images that expose a well-known, stable network
+// protocol are shareable. A fork such as Immich's PostgreSQL image carries
+// extra extensions and must stay dedicated to the app that ships it.
+const SERVICE_KINDS = new Map([
+  ["docker.io/library/postgres", "postgresql"],
+  ["postgres", "postgresql"],
+  ["docker.io/valkey/valkey", "valkey"],
+  ["valkey/valkey", "valkey"],
+  ["docker.io/library/redis", "redis"],
+  ["redis", "redis"],
+  ["docker.io/library/mariadb", "mariadb"],
+  ["mariadb", "mariadb"],
+  ["docker.io/library/mysql", "mysql"],
+  ["mysql", "mysql"],
+  ["docker.io/library/rabbitmq", "rabbitmq"],
+  ["rabbitmq", "rabbitmq"],
+  ["docker.io/library/memcached", "memcached"],
+  ["memcached", "memcached"],
+  ["quay.io/minio/minio", "minio"],
+  ["minio/minio", "minio"],
+]);
 const MEDIA_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
 const VERSION = /^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$/;
 const APP_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/;
@@ -73,6 +97,33 @@ export function validateServiceId(value, field) {
     throw new ValidationError(field, "must be a lowercase service id");
   }
   return value;
+}
+
+export function serviceKindFor(service) {
+  if (typeof service?.serviceKind === "string") return service.serviceKind;
+  if (typeof service?.image !== "string") return null;
+  return SERVICE_KINDS.get(service.image.split("@")[0]) ?? null;
+}
+
+function validateSharingEnvironment(value, field) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(field, "must be an object");
+  }
+  const entries = Object.entries(value);
+  if (entries.length === 0 || entries.length > SHARING_ENV_KEYS.length) {
+    throw new ValidationError(field, "must map at least one connection field");
+  }
+  const result = {};
+  for (const [key, name] of entries) {
+    if (!SHARING_ENV_KEYS.includes(key)) {
+      throw new ValidationError(`${field}.${key}`, `must be one of ${SHARING_ENV_KEYS.join(", ")}`);
+    }
+    if (typeof name !== "string" || !SERVICE_ENV_NAME.test(name)) {
+      throw new ValidationError(`${field}.${key}`, "must be a valid environment name");
+    }
+    result[key] = name;
+  }
+  return result;
 }
 
 function validateServiceImage(value, field) {
@@ -123,6 +174,21 @@ function validateContainerServices(runtime, file) {
     if (ids.has(id)) throw new ValidationError(field, `duplicate service ${id}`);
     ids.add(id);
     validateServiceImage(service.image, `${field}.image`);
+    if (service.serviceKind !== undefined) {
+      validateServiceId(service.serviceKind, `${field}.serviceKind`);
+    }
+    if (service.sharing !== undefined && !SHARING_MODES.has(service.sharing)) {
+      throw new ValidationError(`${field}.sharing`, "must be optional or unsupported");
+    }
+    if (service.sharingEnv !== undefined) {
+      if (service.sharing === "unsupported") {
+        throw new ValidationError(`${field}.sharingEnv`, "cannot be set when sharing is unsupported");
+      }
+      if (service.serviceKind === undefined && serviceKindFor(service) === null) {
+        throw new ValidationError(`${field}.serviceKind`, "is required when sharingEnv is set");
+      }
+      validateSharingEnvironment(service.sharingEnv, `${field}.sharingEnv`);
+    }
 
     const environment = service.environment === undefined ? [] : service.environment;
     if (!Array.isArray(environment) || environment.length > MAX_SERVICE_ENVIRONMENT) {
@@ -307,6 +373,21 @@ export function validateManifest(manifest, file) {
     throw new ValidationError(file, "app.runtime.kind must be web, container or native");
   }
   const services = validateContainerServices(runtime, file);
+  let serviceProvider = null;
+  if (app.service !== undefined) {
+    if (!app.service || typeof app.service !== "object" || Array.isArray(app.service)) {
+      throw new ValidationError(file, "app.service must be an object");
+    }
+    const kind = validateServiceId(app.service.kind, `${file}:app.service.kind`);
+    if (!SERVICE_ISOLATION.has(app.service.isolation)) {
+      throw new ValidationError(`${file}:app.service.isolation`, "must be database or keyspace");
+    }
+    if (!services) throw new ValidationError(file, "app.service requires runtime.services");
+    if (!services.some((service) => serviceKindFor(service) === kind)) {
+      throw new ValidationError(`${file}:app.service.kind`, "must match a declared service kind");
+    }
+    serviceProvider = {kind, isolation: app.service.isolation};
+  }
   if (
     !Array.isArray(runtime.entrypoints)
     || runtime.entrypoints.length > 64
@@ -397,7 +478,7 @@ export function validateManifest(manifest, file) {
     if (total > MAX_PACKAGE_BYTES) throw new ValidationError(file, "package exceeds the total payload limit");
     files.set(relative, {size, sha256: digest});
   }
-  return {manifest, publisherId, appId, version, displayName, runtime, files};
+  return {manifest, publisherId, appId, version, displayName, runtime, serviceProvider, files};
 }
 
 async function readMedia(root, relative, field) {
@@ -963,14 +1044,25 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     runtime: app.manifest.app.runtime.kind,
     lifecycle: app.manifest.app.lifecycle ?? "on-demand",
     services: Array.isArray(app.manifest.app.runtime.services)
-      ? app.manifest.app.runtime.services.slice(0, MAX_SERVICES).map((service) => ({
-          id: service.id,
-          image: service.image,
-          ...(Array.isArray(service.dependsOn) && service.dependsOn.length
-            ? {dependsOn: service.dependsOn}
-            : {}),
-        }))
+      ? app.manifest.app.runtime.services.slice(0, MAX_SERVICES).map((service) => {
+          const kind = serviceKindFor(service);
+          return {
+            id: service.id,
+            image: service.image,
+            ...(kind ? {kind, shareable: service.sharing !== "unsupported"} : {}),
+            ...(service.sharingEnv ? {sharingEnv: service.sharingEnv} : {}),
+            ...(Array.isArray(service.dependsOn) && service.dependsOn.length
+              ? {dependsOn: service.dependsOn}
+              : {}),
+          };
+        })
       : [],
+    ...(app.manifest.app.service
+      ? {service: {
+          kind: app.manifest.app.service.kind,
+          isolation: app.manifest.app.service.isolation,
+        }}
+      : {}),
     ...(app.screenshotAspect ? {screenshotAspect: app.screenshotAspect} : {}),
     iconUrl: mediaUrl(rawBaseUrl, app.icon ? `apps/${encodeURIComponent(app.id)}/${app.icon}` : null),
     screenshots: app.screenshots.map((file) => mediaUrl(rawBaseUrl, `apps/${encodeURIComponent(app.id)}/${file}`)),
