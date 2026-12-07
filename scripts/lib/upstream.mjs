@@ -1,5 +1,5 @@
 /**
- * Pure helpers for the external upstream updater.
+ * Pure helpers for the upstream release updater.
  *
  * These functions deliberately avoid network and filesystem access so the
  * version selection and image-tag rules can be tested without credentials.

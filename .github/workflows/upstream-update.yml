@@ -1,6 +1,6 @@
 name: Upstream release
 
-# Triggered by the external update bot. The server only detects a release and
+# Triggered by an external update bot. The bot only detects a release and
 # sends the app id; this workflow resolves the exact upstream version and digest,
 # runs the compatibility gate, signs the package and catalog and pushes the
 # result. Signing keys never leave GitHub Actions.

@@ -56,16 +56,11 @@ workflows fall back to `github-actions[bot]` and warn.
   release from an app's own repository, following the Home Assistant apps
   model. It only reads repositories listed in `store.config.json:apps`, never
   signs, and never accepts a URL from the caller.
-- **Upstream release** (`repository_dispatch` from the external update bot)
+- **Upstream release** (`repository_dispatch` from an external update bot)
   resolves the version and digest from `upstream.json`, runs the compatibility
-  gate, signs the package and catalog and pushes the result. The server only
-  sends an app id; signing keys stay in Actions.
-- **External upstream updater** (`scripts/auto-update.mjs` and
-  `rumahl/update-bot/`) runs from a scheduled job in the update-bot repository. It reads
-  `upstream.json`, finds newer stable releases, runs the static compatibility
-  gate and either dispatches the `Upstream release` GitHub Actions workflow
-  (recommended, no signing keys on the server) or signs and pushes directly.
-  Blocked updates write `compatibility-report.json` and are not published.
+  gate, signs the package and catalog and pushes the result. The external bot
+  only sends an app id; signing keys stay in Actions. Deployment files for that
+  bot are intentionally not part of this package repository.
 - **Lint** validates the catalog, tests the updater helpers and lints the
   workflows with yamllint.
 - **Stale** closes abandoned issues and pull requests after 30 + 7 days,
@@ -94,8 +89,7 @@ packages/<app-id>/<version>.package.json      generated app package document
 theme-packages/<id>/<version>.theme.json      generated inline theme package
 store.json                                    generated public catalog
 store.config.json                             store name, raw base URL and app source repositories
-upstream.json                                 external updater: upstream release and image mappings
-rumahl/update-bot/                           systemd timer and environment for the local updater
+upstream.json                                 upstream release and image mappings
 editorial.json                                shared hero, featured apps, collections
 editorial/                                    shared editorial artwork
 trust/trust-store.json                        accepted publisher keys + revocations

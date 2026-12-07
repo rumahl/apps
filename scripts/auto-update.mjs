@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * External upstream updater for rumahl apps.
+ * Upstream updater helper for rumahl apps.
  *
  * It reads upstream.json, finds newer stable releases, pins the corresponding
  * image digest, signs the release with the store's curated key, rebuilds the
  * catalog, signs the catalog and (with --publish) commits and pushes the
- * result. Intended to run from a scheduled job in the update-bot repository.
+ * result. Intended to run from an external scheduler, not from this repository.
  *
  * Usage:
  *   node scripts/auto-update.mjs --check
