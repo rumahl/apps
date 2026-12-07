@@ -24,6 +24,7 @@
           "version": "3.4.2",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-18",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json"
         }
       ],
@@ -41,6 +42,26 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "app",
+          "image": "ghcr.io/imagegenius/immich@sha256:5acac3467fb20f99c327f80148ed08d530f8ba4cc43930b2c09798bb6831cef9",
+          "dependsOn": [
+            "database",
+            "cache"
+          ]
+        },
+        {
+          "id": "database",
+          "image": "ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+        },
+        {
+          "id": "cache",
+          "image": "docker.io/valkey/valkey@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742",
+          "kind": "valkey",
+          "shareable": true
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/screenshot-1.webp",
@@ -68,12 +89,14 @@
           "version": "1.0.1",
           "releaseNotes": "It’s not always the big issues: sometimes what you need is a few fixes and tweaks to pump up the overall stability 🔩\r\n\r\n## Full changelog\r\n\r\nSee also the [v1.0.1 GitHub milestone][ms-v1.0.1].\r\n\r\n### Changed\r\n\r\n- Dark theme colors in the new web interface have been aligned with the design system, including dashboard charts, notifications, dropdowns, and tooltips.\r\n\r\n### Fixed\r\n\r\n- Interactive cards in the new web interface becoming unreachable when the pointer crossed the gap between a row and its card (#8779).\r\n\r\n- The query log search in the new web interface being reset to a lone quote by a stale response (#8776).\r\n\r\n- DNS rewrites to the same domain being rejected by the new web interface (#8775).\r\n\r\n- Rapid changes to global blocked services in the new web interface silently overwriting each other (#8769).\r\n\r\n- Query log error on shutdown (#8770).\r\n\r\n- The selected filter chips in the new web interface being hard to tell apart from the unselected ones (#8745).\r\n\r\n- The custom filtering rules editor in the new web interface no longer being resizable (#8730).\r\n\r\n- The dashboard percentages in the new web interface being formatted with a different number of decimals in each card (#8763).\r\n\r\n- The *Log out* button in the new web interface being shown when authentication is disabled (#8746).\r\n\r\n- The access settings in the new web interface resetting each other when one of them was saved (#8748).\r\n\r\n- The query log in the new web interface crashing on queries received over DNSCrypt (#8754).\r\n\r\n- The *Top upstreams* percentages in the new web interface not adding up to 100% (#8738).\r\n\r\n- The certificate details in the new web interface being hidden by a validation warning or a key/certificate mismatch (#8727).\r\n\r\n- The stats period labels in the new web interface showing the `last_days` key instead of the text in German and Slovak (#8736).\r\n\r\n- The custom rules examples and the rules editor placeholder in the new web interface missing the `^` at the end of block and allow rules (#8726).\r\n\r\n- Renaming a blocklist in the new web interface disabling it (#8728).\r\n\r\n- Caching behavior under reverse proxies (#8599).\r\n\r\n- Query log HTTP API panicking on invalid `limit` and `offset` query parameter values.\r\n\r\n- The new web interface blanking out or silently reloading itself when the DNS server was not running or its status check failed; it now explains the state, lists the likely causes of a stopped DNS server, and offers a retry when the check itself failed.\r\n\r\n[ms-v1.0.1]: https://github.com/AdguardTeam/AdGuardHome/milestone/117?closed=1",
           "signed": true,
+          "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.1.package.json"
         },
         {
           "version": "1.0.0",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-19",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.0.package.json"
         }
       ],
@@ -91,6 +114,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/adguard/adguardhome@sha256:53ab56791bd418ba6675f8a57ff48e4c24333cfe01dd522af9373d33527ce54d"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/screenshot-1.webp",
@@ -118,6 +147,7 @@
           "version": "35.0.3",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-12",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.3.package.json"
         }
       ],
@@ -135,6 +165,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/library/nextcloud@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/screenshot-1.webp",
@@ -163,6 +199,7 @@
           "version": "2.17.1",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-19",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.17.1.package.json"
         }
       ],
@@ -180,6 +217,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/jc21/nginx-proxy-manager@sha256:04a9d0835560b9719ab577275f84fe1f713298a1c1e2bdefa034b87f10e062e1"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nginxproxymanager.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nginxproxymanager.server/assets/screenshot-1.png",
@@ -207,12 +250,14 @@
           "version": "0.23.6",
           "releaseNotes": "# Hermes Agent v0.23.6\n\n**Release Date:** December 1, 2026\n\n> Patch release. This tag rolls up the ~586 PRs merged since v0.23.5 into a stable release for the GitHub release (CLI and installers), the Microsoft Store app, Docker and Hermes Cloud. Full curated notes for this window ship with v0.24.0.\n\n<!-- HERMES_BUILDS_TABLE -->\n\n**What this patch changes for some setups:**\n\n- Feishu / Lark, QQ Bot, DingTalk and Weixin now run as plugins instead of in core. Existing homes that use them get the plugin installed automatically; Feishu is installed by default and stays idle until configured.\n- The ByteRover and RetainDB memory providers are removed.\n\n## About this release\n\nMeasured at commit `a6d60eda2aa6`, the window since v0.23.5 contains **2,533 non-merge commits** across **4,998 changed files** (+165,466 / −103,936), **586 merged PRs** and **974 closed issues**.\n\nAlso in the window, undocumented here on purpose: a cron Inbox for scheduled-job results in Desktop and Web that you can continue in place, `/loop --forever` and `--later`, `/mute` as a per-chat toggle, status bars and `/usage` showing whether the prompt cache is live or cold (with time left), home-channel warnings before a Nous Portal sign-in expires, opt-in Matrix catch-up of messages sent while the gateway was down, agent-CLI providers pooling several logins per profile, cost multipliers in window-plan model pickers, the WhatsApp Web build pinned in config.yaml, a slash-command consolidation (`/verbose` as the one detail command; several commands folded into their parents), an opt-in typed-graph mode for the llm-wiki skill, faster plugin and package-manager passes, and a large batch of new plugin-catalog entries.\n\n**Full curated release notes for this window ship with v0.24.0**, which will document everything from v0.23.0 onward — highlights, feature areas, and complete contributor credits. Nothing in this window is skipped.\n\n## Updating\n\n- Microsoft Store app: updates through the Store.\n- Desktop app installed from the installer (.exe / .dmg): no change in this release; it updates with the next bundled release.\n- CLI: `hermes update`, or re-run the installer one-liner.\n- Docker / Hermes Cloud: `nousresearch/hermes-agent:stable` (or `:latest`).\n\n**Full Changelog**: [v0.23.5...v0.23.6](https://github.com/NousResearch/hermes-agent/compare/v0.23.5...v0.23.6)",
           "signed": true,
+          "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.6.package.json"
         },
         {
           "version": "0.23.5",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-28",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.5.package.json"
         }
       ],
@@ -230,6 +275,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/nousresearch/hermes-agent@sha256:0baca7f8fc79c3cac0b06d3537e8d2e98b5ee1283f2d7d73a763d42cabfa579b"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
@@ -257,12 +308,14 @@
           "version": "0.40.21",
           "releaseNotes": "## Qwen4-35B-A3B \r\n\r\nAlibaba's new Qwen4-35B-A3B is now available. \r\n\r\n<img width=\"5400\" height=\"3600\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6\" />\r\n\r\n## What's Changed\r\n* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138\r\n* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145\r\n* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125\r\n\r\n## New Contributors\r\n* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125\r\n* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.20...v0.40.21-rc0",
           "signed": true,
+          "publishedAt": "2026-12-04",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.21.package.json"
         },
         {
           "version": "0.40.19",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.19.package.json"
         }
       ],
@@ -279,6 +332,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/screenshot-1.webp",
@@ -306,6 +365,7 @@
           "version": "0.13.5",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-25",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json"
         }
       ],
@@ -323,6 +383,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "ghcr.io/open-webui/open-webui@sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.openwebui.app/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.openwebui.app/assets/screenshot-1.webp",
@@ -350,6 +416,7 @@
           "version": "3.5.1",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-18",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.1.package.json"
         }
       ],
@@ -367,6 +434,21 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "app",
+          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:8508853b8a0f8394074260957d0be186c8c64f346973b24a7583de4580f306b9",
+          "dependsOn": [
+            "cache"
+          ]
+        },
+        {
+          "id": "cache",
+          "image": "docker.io/valkey/valkey@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742",
+          "kind": "valkey",
+          "shareable": true
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/screenshot-1.webp",
@@ -395,12 +477,14 @@
           "version": "1.106.4",
           "releaseNotes": "Please refer to the changelog available at https://tailscale.com/changelog",
           "signed": true,
+          "publishedAt": "2026-12-04",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.4.package.json"
         },
         {
           "version": "1.104.7",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-12",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.7.package.json"
         }
       ],
@@ -418,6 +502,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/tailscale/tailscale@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.tailscale.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.tailscale.server/assets/screenshot-1.webp",
@@ -445,12 +535,14 @@
           "version": "2026.12.0",
           "releaseNotes": "Home Assistant 2026.12 is here! 🎉\r\n\r\nRead all about it in the [release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/).\r\n\r\n- 15 new integrations\r\n- 5,111 pull requests by 626 people\r\n- [Full changelog](https://www.home-assistant.io/changelogs/core-2026.12)\r\n\r\nEnjoy the release!",
           "signed": true,
+          "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.12.0.package.json"
         },
         {
           "version": "2026.11.3",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-23",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.3.package.json"
         }
       ],
@@ -468,6 +560,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "ghcr.io/home-assistant/home-assistant@sha256:c9919da0a62f34530d1c640e15c4ec145e86360e22c30d6c55fb59304824f6b6"
+        }
+      ],
       "screenshotAspect": "portrait",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/icon.png",
       "screenshots": [
@@ -496,6 +594,7 @@
           "version": "3.32.0",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json"
         }
       ],
@@ -513,6 +612,21 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "app",
+          "image": "ghcr.io/mealie-recipes/mealie@sha256:fcf6e2da559d9cc5f8409218c735a5d95d41ba3dfb1796013807acea8258a112",
+          "dependsOn": [
+            "database"
+          ]
+        },
+        {
+          "id": "database",
+          "image": "docker.io/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+          "kind": "postgresql",
+          "shareable": true
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.mealie.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.mealie.server/assets/screenshot-1.webp"
@@ -539,6 +653,7 @@
           "version": "1.47.0",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-09-13",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.47.0.package.json"
         }
       ],
@@ -556,6 +671,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/sissbruecker/linkding@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/link.linkding.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/link.linkding.server/assets/screenshot-1.webp",
@@ -600,6 +721,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/pihole/pihole@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/screenshot-1.png",
@@ -627,6 +754,7 @@
           "version": "26.12.0",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-12-01",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.actualbudget.server/26.12.0.package.json"
         }
       ],
@@ -643,6 +771,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/actualbudget/actual-server@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.actualbudget.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.actualbudget.server/assets/screenshot-1.webp"
@@ -669,6 +803,7 @@
           "version": "1.31.0",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-11-23",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.0.package.json"
         }
       ],
@@ -686,6 +821,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/freshrss/freshrss@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.freshrss.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.freshrss.server/assets/screenshot-1.webp",
@@ -713,6 +854,7 @@
           "version": "12.4.0",
           "releaseNotes": "",
           "signed": true,
+          "publishedAt": "2026-10-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.4.0.package.json"
         }
       ],
@@ -729,6 +871,12 @@
       "fullAccess": false,
       "runtime": "container",
       "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "main",
+          "image": "docker.io/jellyfin/jellyfin@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
+        }
+      ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/icon.png",
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-1.webp",
@@ -736,6 +884,108 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-3.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-4.webp"
       ]
+    },
+    {
+      "id": "service.postgresql",
+      "title": "PostgreSQL",
+      "version": "17.12.0",
+      "summary": "Shared relational database for self-hosted apps.",
+      "description": "PostgreSQL is the default relational database for many apps on rumahl OS. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a custom PostgreSQL build, extra extensions or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
+      "releaseNotes": "Initial shared service package for PostgreSQL 17.12.",
+      "publisher": "rumahl",
+      "developer": "PostgreSQL Global Development Group",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/17.12.0.package.json",
+      "versionHistory": [
+        {
+          "version": "17.12.0",
+          "releaseNotes": "Initial shared service package for PostgreSQL 17.12.",
+          "signed": true,
+          "publishedAt": "2026-11-26",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/17.12.0.package.json"
+        }
+      ],
+      "sourceUrl": "https://www.postgresql.org/",
+      "categories": [
+        "Services"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "postgres",
+          "image": "docker.io/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+          "kind": "postgresql",
+          "shareable": true
+        }
+      ],
+      "service": {
+        "kind": "postgresql",
+        "isolation": "database"
+      },
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.postgresql/assets/icon.png",
+      "screenshots": []
+    },
+    {
+      "id": "service.valkey",
+      "title": "Valkey",
+      "version": "9.2.1",
+      "summary": "Shared in-memory cache for self-hosted apps.",
+      "description": "Valkey is an open-source in-memory key/value store used as a cache, queue and short-lived application state by many self-hosted apps. Install it once as a shared service and let apps that support sharing use their own keyspace inside it.\n\nApps that need a custom cache image or a dedicated instance keep their own private cache container and are marked as dedicated in the Store.",
+      "releaseNotes": "Initial shared service package for Valkey 9.2.1.",
+      "publisher": "rumahl",
+      "developer": "Valkey",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/9.2.1.package.json",
+      "versionHistory": [
+        {
+          "version": "9.2.1",
+          "releaseNotes": "Initial shared service package for Valkey 9.2.1.",
+          "signed": true,
+          "publishedAt": "2026-12-05",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/9.2.1.package.json"
+        }
+      ],
+      "sourceUrl": "https://valkey.io/",
+      "categories": [
+        "Services"
+      ],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "services": [
+        {
+          "id": "cache",
+          "image": "docker.io/valkey/valkey@sha256:1b0f8bddc9e92cfb06880738844dcfab84133c7b6a4825f5379cfcd7b8d53c70",
+          "kind": "valkey",
+          "shareable": true
+        }
+      ],
+      "service": {
+        "kind": "valkey",
+        "isolation": "keyspace"
+      },
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.valkey/assets/icon.png",
+      "screenshots": []
     }
   ],
   "themes": [],
@@ -991,7 +1241,7 @@
       }
     ]
   },
-  "catalogVersion": 31,
-  "expires": "2027-01-06T09:17:52Z",
+  "catalogVersion": 32,
+  "expires": "2027-01-06T13:58:05Z",
   "trustVersion": 3
 }
