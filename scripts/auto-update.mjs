@@ -275,7 +275,6 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     for (const release of available) {
       const published = publishedDate(release.publishedAt);
       if (since && published && published < since) continue;
-      if (entry.allowMajor === false && majorVersion(release.version) !== majorVersion(currentVersion)) continue;
       if (await releaseExists(appId, release.version)) continue;
       candidates.push(release);
     }
@@ -305,10 +304,14 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   if (targets.length === 0) {
     return {appId, currentVersion, latestVersion: latest.version, skipped: "no resolvable upstream release"};
   }
-  // Backfilled history may end below the already published version. The
-  // listing must stay on the newest catalog version, not on the newest file
-  // this run happened to add.
-  const newestVersion = [currentVersion, ...targets.map((target) => target.version)]
+  // Backfilled history may end below the already published version, and an app
+  // without automatic major upgrades may add a newer line without promoting
+  // it. The listing stays on the recommended line, not on the newest file this
+  // run happened to add.
+  const recommendedTargets = entry.allowMajor === false
+    ? targets.filter((target) => majorVersion(target.version) === majorVersion(currentVersion))
+    : targets;
+  const newestVersion = [currentVersion, ...recommendedTargets.map((target) => target.version)]
     .sort((left, right) => compareVersions(left, right))
     .at(-1);
   const newest = targets.find((target) => target.version === newestVersion) ?? null;
@@ -397,7 +400,7 @@ function printPlan(plan) {
     ? versions.length === 1
       ? `${plan.currentVersion} -> ${plan.latestVersion}`
       : `${plan.currentVersion} -> ${plan.latestVersion} (${versions.length} releases: ${versions.join(", ")})`
-    : `backfill ${versions.length} release(s) before ${plan.currentVersion}: ${versions.join(", ")}`;
+    : `${plan.currentVersion} stays recommended; adding ${versions.length} release(s): ${versions.join(", ")}`;
   console.log(`- ${plan.appId}: ${range}`);
   if (versions.length === 1) {
     for (const change of plan.targets?.[0]?.changes ?? []) {
