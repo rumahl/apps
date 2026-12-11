@@ -394,6 +394,10 @@ async function readSecurityFeed() {
 }
 
 async function dispatchEvent(eventType, clientPayload) {
+  if (process.env.RUMAHL_DISPATCH_DRY_RUN === "1") {
+    console.log(`dry-run ${eventType}: ${JSON.stringify(clientPayload)}`);
+    return;
+  }
   if (!dispatchToken) {
     throw new UpdaterError("RUMAHL_DISPATCH_TOKEN is required for --dispatch");
   }
@@ -455,7 +459,7 @@ async function main() {
   if (publish && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required with --publish");
   if (publish && !catalogKeyPath) fail("RUMAHL_CATALOG_SIGNING_KEY is required with --publish");
   if (!check && !dispatch && !backfill && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
-  if ((!check && dispatch) || backfill) {
+  if (((!check && dispatch) || backfill) && process.env.RUMAHL_DISPATCH_DRY_RUN !== "1") {
     if (!dispatchToken) fail("RUMAHL_DISPATCH_TOKEN is required with --dispatch and --backfill");
   }
   if (publish && !check) {
