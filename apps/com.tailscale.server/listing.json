@@ -6,7 +6,7 @@
   "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "1.106.4",
+  "release": "1.106.5",
   "categories": [
     "Networking",
     "Security"
@@ -32,7 +32,8 @@
     "1.104.1": "2026-10-07",
     "1.104.2": "2026-10-21",
     "1.104.4": "2026-10-28",
-    "1.106.3": "2026-12-02"
+    "1.106.3": "2026-12-02",
+    "1.106.5": "2026-12-11"
   },
   "searchTags": [
     "VPN",
@@ -50,7 +51,8 @@
     "1.102.5": "Please refer to the changelog available at https://tailscale.com/changelog",
     "1.102.4": "Please refer to the changelog available at https://tailscale.com/changelog",
     "1.102.3": "Please refer to the changelog available at https://tailscale.com/changelog",
-    "1.102.2": "Please refer to the changelog available at https://tailscale.com/changelog"
+    "1.102.2": "Please refer to the changelog available at https://tailscale.com/changelog",
+    "1.106.5": "Please refer to the changelog available at https://tailscale.com/changelog"
   },
   "releaseUrls": {
     "1.106.4": "https://github.com/tailscale/tailscale/releases/tag/v1.106.4",
@@ -62,6 +64,25 @@
     "1.102.5": "https://github.com/tailscale/tailscale/releases/tag/v1.102.5",
     "1.102.4": "https://github.com/tailscale/tailscale/releases/tag/v1.102.4",
     "1.102.3": "https://github.com/tailscale/tailscale/releases/tag/v1.102.3",
-    "1.102.2": "https://github.com/tailscale/tailscale/releases/tag/v1.102.2"
-  }
+    "1.102.2": "https://github.com/tailscale/tailscale/releases/tag/v1.102.2",
+    "1.106.5": "https://github.com/tailscale/tailscale/releases/tag/v1.106.5"
+  },
+  "securityReleases": {
+    "1.106.5": {
+      "advisory": "CVE-2026-137199",
+      "severity": "critical",
+      "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+    }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-137199",
+      "severity": "critical",
+      "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+      "introduced": "0.0.0",
+      "fixed": "1.106.5",
+      "publishedAt": "2026-12-11",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+    }
+  ]
 }
