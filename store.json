@@ -1041,6 +1041,118 @@
           "signed": true,
           "publishedAt": "2026-11-18",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.1.package.json"
+        },
+        {
+          "version": "3.5.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-17",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.0.package.json"
+        },
+        {
+          "version": "3.4.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-03",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.4.2.package.json"
+        },
+        {
+          "version": "3.4.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-31",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.4.1.package.json"
+        },
+        {
+          "version": "3.4.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-29",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.4.0.package.json"
+        },
+        {
+          "version": "3.3.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-22",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.4.package.json"
+        },
+        {
+          "version": "3.3.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.3.package.json"
+        },
+        {
+          "version": "3.3.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-16",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.2.package.json"
+        },
+        {
+          "version": "3.3.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-12",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.1.package.json"
+        },
+        {
+          "version": "3.3.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-06",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.0.package.json"
+        },
+        {
+          "version": "3.2.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-20",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.2.1.package.json"
+        },
+        {
+          "version": "3.2.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.2.0.package.json"
+        },
+        {
+          "version": "3.1.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-04",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.3.package.json"
+        },
+        {
+          "version": "3.1.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-01",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.2.package.json"
+        },
+        {
+          "version": "3.1.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-31",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.1.package.json"
+        },
+        {
+          "version": "3.1.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-27",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.0.package.json"
+        },
+        {
+          "version": "3.0.5",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-01",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.0.5.package.json"
         }
       ],
       "sourceUrl": "https://docs.paperless-ngx.com/",
@@ -1871,7 +1983,7 @@
       }
     ]
   },
-  "catalogVersion": 49,
-  "expires": "2027-01-10T08:58:46Z",
+  "catalogVersion": 50,
+  "expires": "2027-01-10T08:59:06Z",
   "trustVersion": 3
 }
