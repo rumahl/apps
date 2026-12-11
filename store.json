@@ -3093,10 +3093,10 @@
       "releaseLines": [
         {
           "id": "17",
-          "label": "17",
+          "label": "PostgreSQL 17",
           "channel": "stable",
           "version": "17.12.0",
-          "status": "active",
+          "status": "lts",
           "maintained": true,
           "recommended": true,
           "publishedAt": "2026-11-26",
@@ -3372,7 +3372,7 @@
       "releaseLines": [
         {
           "id": "9",
-          "label": "9",
+          "label": "Valkey 9",
           "channel": "stable",
           "version": "9.2.2",
           "status": "active",
@@ -3383,22 +3383,22 @@
         },
         {
           "id": "8",
-          "label": "8",
+          "label": "Valkey 8",
           "channel": "stable",
           "version": "8.1.13",
           "status": "active",
-          "maintained": false,
+          "maintained": true,
           "recommended": false,
           "publishedAt": "2026-12-09",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/8.1.13.package.json"
         },
         {
           "id": "7",
-          "label": "7",
+          "label": "Valkey 7",
           "channel": "stable",
           "version": "7.2.17",
-          "status": "active",
-          "maintained": false,
+          "status": "lts",
+          "maintained": true,
           "recommended": false,
           "publishedAt": "2026-12-09",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/7.2.17.package.json"
@@ -3733,7 +3733,7 @@
       }
     ]
   },
-  "catalogVersion": 78,
-  "expires": "2027-01-10T10:30:56Z",
+  "catalogVersion": 80,
+  "expires": "2027-01-10T10:58:52Z",
   "trustVersion": 3
 }
