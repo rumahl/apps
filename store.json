@@ -3066,10 +3066,10 @@
     {
       "id": "service.postgresql",
       "title": "PostgreSQL",
-      "version": "17.12.0",
+      "version": "19.0.0",
       "summary": "Shared relational database for self-hosted apps.",
       "description": "PostgreSQL is the default relational database for many apps on rumahl OS. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a custom PostgreSQL build, extra extensions or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
-      "releaseNotes": "Initial shared service package for PostgreSQL 17.12.",
+      "releaseNotes": "PostgreSQL 19.0.0 is the recommended PostgreSQL major. PostgreSQL 17 and 18 remain available as maintained lines.",
       "publisher": "rumahl",
       "developer": "PostgreSQL Global Development Group",
       "developerGithub": "",
@@ -3078,13 +3078,13 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/17.12.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/19.0.0.package.json",
       "versionHistory": [
         {
           "version": "19.0.0",
           "line": "19",
           "channel": "stable",
-          "releaseNotes": "",
+          "releaseNotes": "PostgreSQL 19.0.0 is the recommended PostgreSQL major. PostgreSQL 17 and 18 remain available as maintained lines.",
           "signed": true,
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/19.0.0.package.json"
         },
@@ -3140,7 +3140,7 @@
           "version": "17.12.0",
           "line": "17",
           "channel": "stable",
-          "releaseNotes": "Initial shared service package for PostgreSQL 17.12.",
+          "releaseNotes": "",
           "signed": true,
           "publishedAt": "2026-11-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/17.12.0.package.json"
@@ -3194,7 +3194,7 @@
           "version": "19.0.0",
           "status": "active",
           "maintained": true,
-          "recommended": false,
+          "recommended": true,
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/19.0.0.package.json"
         },
         {
@@ -3214,7 +3214,7 @@
           "version": "17.12.0",
           "status": "lts",
           "maintained": true,
-          "recommended": true,
+          "recommended": false,
           "publishedAt": "2026-11-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/17.12.0.package.json"
         }
@@ -3235,7 +3235,7 @@
       "services": [
         {
           "id": "postgres",
-          "image": "docker.io/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+          "image": "docker.io/library/postgres@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
           "kind": "postgresql",
           "shareable": true
         }
@@ -3849,7 +3849,7 @@
       }
     ]
   },
-  "catalogVersion": 82,
-  "expires": "2027-01-10T10:59:31Z",
+  "catalogVersion": 84,
+  "expires": "2027-01-10T11:11:51Z",
   "trustVersion": 3
 }
