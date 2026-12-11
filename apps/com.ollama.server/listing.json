@@ -6,7 +6,7 @@
   "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "0.40.21",
+  "release": "0.40.22",
   "categories": [
     "AI"
   ],
@@ -18,7 +18,7 @@
   "featured": true,
   "permissions": [],
   "source": "https://ollama.com/",
-  "releaseNotes": "## Qwen4-35B-A3B \r\n\r\nAlibaba's new Qwen4-35B-A3B is now available. \r\n\r\n<img width=\"5400\" height=\"3600\" alt=\"image\" src=\"https://github.com/user-attachments/assets/fe42b0b2-1f65-43e9-ab1e-0030bd3a13d6\" />\r\n\r\n## What's Changed\r\n* build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138\r\n* llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145\r\n* docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125\r\n\r\n## New Contributors\r\n* @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125\r\n* @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.20...v0.40.21-rc0",
+  "releaseNotes": "## Conversation paging\r\n\r\nOllama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt.\r\n\r\nPaging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the [FAQ](https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache).\r\n\r\n\r\n## DeepSeek V4.1 Flash\r\n\r\nDeepSeek's [deepseek-v4.1-flash](https://ollama.com/library/deepseek-v4.1-flash) is now supported locally in Ollama on Apple hardware. It is a multimodal mixture-of-experts model with a one-million-token context window, and requires at least 300 GB of VRAM.  (512G Mac Studio recommended)\r\n\r\n```sh\r\nollama run deepseek-v4.1-flash\r\n```\r\n\r\n## What's Changed\r\n\r\n- Inkling 2 Mini performance improvements on MLX\r\n- Improved concurrency performance for drafting models on MLX\r\n- MLX models now honor stop sequences, ending generation at the first match with\r\n  done reason stop\r\n- The Go SDK and desktop app report an interruption when a chat or generate\r\n  stream ends before done, instead of showing a truncated reply as complete\r\n- `ollama run` now sets thinking levels from the model's capabilities, so Qwen4\r\n  offers off, low, high, and xhigh\r\n- `ollama launch` with Claude now uses the context size Ollama allocated for\r\n  automatically sized local models\r\n- EmbeddingGemma 2 image embeddings now use the reference 280-token budget,\r\n  improving their similarity to the original model\r\n- Malformed registry responses can no longer crash the server during pull or\r\n  push\r\n- Molmo 3 ends the turn instead of generating to the token limit when a chat\r\n  reply starts a pointing response\r\n- The desktop app's chat sidebar opens immediately with long histories\r\n- Added B300 (sm103) support to the Windows CUDA build, and updated MLX and\r\n  llama.cpp\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22",
   "submittedBy": "rumahl",
   "developer": "Ollama",
   "releaseDates": {
@@ -61,7 +61,8 @@
     "0.40.16": "2026-11-09",
     "0.40.17": "2026-11-10",
     "0.40.18": "2026-11-24",
-    "0.40.20": "2026-11-28"
+    "0.40.20": "2026-11-28",
+    "0.40.22": "2026-12-05"
   },
   "searchTags": [
     "Local AI",
@@ -109,7 +110,8 @@
     "0.32.12": "<img width=\"600\" alt=\"ollama and qwen capybara\" src=\"https://github.com/user-attachments/assets/5fa5e93b-d48b-4a6a-b72a-25379ab9429c\" />\r\n\r\n## Qwen 3.8 27B\r\n\r\nThis release adds the support of [Qwen 3.8 27B](https://ollama.com/library/qwen3.8). Qwen3.8 delivers substantial gains across coding, professional work, research, and long-horizon agentic tasks.\r\n\r\n```\r\nollama run qwen3.8:27b\r\n```\r\n\r\nFor Apple Silicon devices, Ollama has in particular optimized for maximum performance and output quality suitable for repeated tasks and coding agents.\r\n\r\n```\r\nollama run qwen3.8:27b-mlx\r\n```",
     "0.32.11": "## What's Changed\r\n* `ollama launch dsh` now supports DeepSeek Harness, [DeepSeek's open-source agent harness](https://deepseek.com/harness/en/)\r\n* `ollama launch muse` now supports [Muse Code](https://developer.meta.com/ai/products/muse-code/), Meta's agentic coding CLI\r\n* The OpenAI-compatible Responses API now supports web search\r\n* Muse Glimmer template updates\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.32.10...v0.32.11",
     "0.32.9": "## NVIDIA Nemotron 3.5 Lightning\r\n\r\n[NVIDIA Nemotron 3.5 Lightning](https://ollama.com/library/nemotron-3.5-lightning) is an open 30B mixture-of-experts (MoE) model with 3B active parameters built for that execution layer of always-on agents. It is designed for harnesses like OpenClaw and Hermes Agent – all supported by the [NVIDIA NemoClaw](https://github.com/NVIDIA/NemoClaw) open source security and management stack for running always-on AI agents.\r\n\r\n```\r\nollama run nemotron-3.5-lightning\r\n```\r\n\r\n## What's Changed\r\n* Added the Nemotron 3 architecture\r\n* Handle boundary condition in Muse Glimmer function calling parser\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.32.8...v0.32.9",
-    "0.32.6": "## What's Changed\r\n  - Qwen3.5 is faster on Apple GPUs: the MLX engine now uses the model's MTP head for speculative decoding automatically\r\n  - `/v1/chat/completions` streaming now matches OpenAI's wire format: `role` only on the first chunk, `finish_reason` on its own chunk,\r\n  and usage in a separate chunk with `stream_options.include_usage`.\r\n  - Truncated OpenAI responses now report `finish_reason: \"length\"` instead of `\"tool_calls\"`.\r\n  - `ollama run kimi-k3` now offers `kimi-k3:cloud` for cloud-only models that publish no default tag, instead of failing.\r\n  - TUI fixes: pipe-delimited prose no longer renders as a table, Enter accepts the highlighted `@` file completion, and `/prompt`\r\n  scrolling is no longer laggy.\r\n  - Experimental image generation has been temporarily removed. Continue using 0.32.5 for image generation support\r\n  - Updated the MLX and llama.cpp engines.\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.32.5...v0.32.6-rc0"
+    "0.32.6": "## What's Changed\r\n  - Qwen3.5 is faster on Apple GPUs: the MLX engine now uses the model's MTP head for speculative decoding automatically\r\n  - `/v1/chat/completions` streaming now matches OpenAI's wire format: `role` only on the first chunk, `finish_reason` on its own chunk,\r\n  and usage in a separate chunk with `stream_options.include_usage`.\r\n  - Truncated OpenAI responses now report `finish_reason: \"length\"` instead of `\"tool_calls\"`.\r\n  - `ollama run kimi-k3` now offers `kimi-k3:cloud` for cloud-only models that publish no default tag, instead of failing.\r\n  - TUI fixes: pipe-delimited prose no longer renders as a table, Enter accepts the highlighted `@` file completion, and `/prompt`\r\n  scrolling is no longer laggy.\r\n  - Experimental image generation has been temporarily removed. Continue using 0.32.5 for image generation support\r\n  - Updated the MLX and llama.cpp engines.\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.32.5...v0.32.6-rc0",
+    "0.40.22": "## Conversation paging\r\n\r\nOllama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt.\r\n\r\nPaging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the [FAQ](https://docs.ollama.com/faq#how-do-i-control-the-mlx-conversation-cache).\r\n\r\n\r\n## DeepSeek V4.1 Flash\r\n\r\nDeepSeek's [deepseek-v4.1-flash](https://ollama.com/library/deepseek-v4.1-flash) is now supported locally in Ollama on Apple hardware. It is a multimodal mixture-of-experts model with a one-million-token context window, and requires at least 300 GB of VRAM.  (512G Mac Studio recommended)\r\n\r\n```sh\r\nollama run deepseek-v4.1-flash\r\n```\r\n\r\n## What's Changed\r\n\r\n- Inkling 2 Mini performance improvements on MLX\r\n- Improved concurrency performance for drafting models on MLX\r\n- MLX models now honor stop sequences, ending generation at the first match with\r\n  done reason stop\r\n- The Go SDK and desktop app report an interruption when a chat or generate\r\n  stream ends before done, instead of showing a truncated reply as complete\r\n- `ollama run` now sets thinking levels from the model's capabilities, so Qwen4\r\n  offers off, low, high, and xhigh\r\n- `ollama launch` with Claude now uses the context size Ollama allocated for\r\n  automatically sized local models\r\n- EmbeddingGemma 2 image embeddings now use the reference 280-token budget,\r\n  improving their similarity to the original model\r\n- Malformed registry responses can no longer crash the server during pull or\r\n  push\r\n- Molmo 3 ends the turn instead of generating to the token limit when a chat\r\n  reply starts a pointing response\r\n- The desktop app's chat sidebar opens immediately with long histories\r\n- Added B300 (sm103) support to the Windows CUDA build, and updated MLX and\r\n  llama.cpp\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.21...v0.40.22"
   },
   "releaseUrls": {
     "0.40.21": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
@@ -151,6 +153,25 @@
     "0.32.12": "https://github.com/ollama/ollama/releases/tag/v0.32.12",
     "0.32.11": "https://github.com/ollama/ollama/releases/tag/v0.32.11",
     "0.32.9": "https://github.com/ollama/ollama/releases/tag/v0.32.9",
-    "0.32.6": "https://github.com/ollama/ollama/releases/tag/v0.32.6"
-  }
+    "0.32.6": "https://github.com/ollama/ollama/releases/tag/v0.32.6",
+    "0.40.22": "https://github.com/ollama/ollama/releases/tag/v0.40.22"
+  },
+  "securityReleases": {
+    "0.40.22": {
+      "advisory": "CVE-2026-104846",
+      "severity": "critical",
+      "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat"
+    }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-104846",
+      "severity": "critical",
+      "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
+      "introduced": "0.0.0",
+      "fixed": "0.40.22",
+      "publishedAt": "2026-12-11",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
+    }
+  ]
 }
