@@ -525,6 +525,40 @@ const CHANNEL_ID = /^[a-z][a-z0-9-]{0,31}$/;
 const LINE_STATUS = new Set(["active", "lts", "deprecated", "eol"]);
 const SECURITY_SEVERITIES = new Set(["critical", "high", "medium", "low"]);
 
+function releaseNotesByVersion(value, file) {
+  const notes = {};
+  if (value === undefined) return notes;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(file, "releaseNotesByVersion must be an object");
+  }
+  const entries = Object.entries(value);
+  if (entries.length > 512) {
+    throw new ValidationError(file, "releaseNotesByVersion must contain at most 512 entries");
+  }
+  for (const [version, raw] of entries) {
+    validateVersion(version, `${file}:releaseNotesByVersion.${version}`);
+    const note = text(raw, `${file}:releaseNotesByVersion.${version}`, 6000);
+    if (note) notes[version] = note;
+  }
+  return notes;
+}
+
+function releaseUrls(value, file) {
+  const urls = {};
+  if (value === undefined) return urls;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(file, "releaseUrls must be an object");
+  }
+  const entries = Object.entries(value);
+  if (entries.length > 512) throw new ValidationError(file, "releaseUrls must contain at most 512 entries");
+  for (const [version, raw] of entries) {
+    validateVersion(version, `${file}:releaseUrls.${version}`);
+    const url = httpsUrl(raw, `${file}:releaseUrls.${version}`);
+    if (url) urls[version] = url;
+  }
+  return urls;
+}
+
 /** Free-form search tags; the store index and the OS app directory use them. */
 function searchTags(value, file) {
   if (value === undefined) return [];
@@ -709,6 +743,8 @@ function commonListing(value, file, kind) {
     screenshots: value.screenshots,
     screenshotAspect: value.screenshotAspect === "portrait" ? "portrait" : undefined,
     releaseDates,
+    releaseNotesByVersion: releaseNotesByVersion(value.releaseNotesByVersion, file),
+    releaseUrls: releaseUrls(value.releaseUrls, file),
     securityReleases: securityReleases(value.securityReleases, file),
     releaseMeta: releaseMeta(value.releaseMeta, file),
     lineInfo: lineInfo(value.lineInfo, file),
@@ -816,9 +852,13 @@ export async function loadApps(root, trust) {
       console.warn(`Draft app skipped: ${listing.id} (no release ${listing.release} yet)`);
       continue;
     }
-    const releaseNotesFor = (release) => release.version === listing.release
-      ? listing.releaseNotes || ""
-      : "";
+    const notesFor = (release) => {
+      const notes = listing.releaseNotesByVersion[release.version] || "";
+      if (release.version === listing.release) return listing.releaseNotes || notes;
+      // Historical notes stay short in the catalog; the release URL carries
+      // the full text.
+      return notes.slice(0, 2000);
+    };
     // Releases without explicit metadata follow the longest declared line that
     // prefixes their version (0.13.4 belongs to the declared 0.13 line), then
     // fall back to the major or calendar line.
@@ -849,9 +889,10 @@ export async function loadApps(root, trust) {
         version: release.version,
         line: meta.line,
         channel: meta.channel,
-        releaseNotes: releaseNotesFor(release),
+        releaseNotes: notesFor(release),
         signed: release.signed,
         ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
+        ...(listing.releaseUrls[release.version] ? {releaseNotesUrl: listing.releaseUrls[release.version]} : {}),
         ...(listing.securityReleases[release.version] ? {security: listing.securityReleases[release.version]} : {}),
       };
     });

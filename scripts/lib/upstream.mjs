@@ -96,6 +96,7 @@ export function selectGithubReleases(releases, {tagPattern = "", versionSuffix =
       version,
       notes: typeof release.body === "string" ? release.body : "",
       publishedAt: typeof release.published_at === "string" ? release.published_at : "",
+      url: typeof release.html_url === "string" ? release.html_url : "",
     });
   }
   candidates.sort((left, right) => compareVersions(right.version, left.version));

@@ -43,14 +43,14 @@
     "34.0.7": "2026-12-10"
   },
   "lineInfo": {
-    "35": {
-      "label": "35.x",
-      "status": "active"
-    },
     "34": {
       "label": "34.x LTS",
       "status": "lts",
       "until": "2027-06-30"
+    },
+    "35": {
+      "label": "35.x",
+      "status": "active"
     }
   },
   "searchTags": [
@@ -59,5 +59,43 @@
     "Calendar",
     "Contacts",
     "Collaboration"
-  ]
+  ],
+  "releaseNotesByVersion": {
+    "35.0.4": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.4",
+    "35.0.3": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.3",
+    "35.0.2": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.2",
+    "35.0.1": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.1",
+    "35.0.0": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.0",
+    "34.0.7": "https://github.com/nextcloud-releases/server/releases/tag/v34.0.7",
+    "34.0.6": "https://github.com/nextcloud-releases/server/releases/tag/v34.0.6",
+    "34.0.5": "https://github.com/nextcloud-releases/server/releases/tag/v34.0.5",
+    "34.0.4": "https://github.com/nextcloud-releases/server/releases/tag/v34.0.4",
+    "34.0.3": "https://github.com/nextcloud-releases/server/releases/tag/v34.0.3",
+    "33.0.12": "https://github.com/nextcloud-releases/server/releases/tag/v33.0.12",
+    "33.0.11": "https://github.com/nextcloud-releases/server/releases/tag/v33.0.11",
+    "33.0.10": "https://github.com/nextcloud-releases/server/releases/tag/v33.0.10",
+    "33.0.9": "https://github.com/nextcloud-releases/server/releases/tag/v33.0.9",
+    "33.0.8": "https://github.com/nextcloud-releases/server/releases/tag/v33.0.8",
+    "32.0.15": "https://github.com/nextcloud-releases/server/releases/tag/v32.0.15",
+    "32.0.14": "https://github.com/nextcloud-releases/server/releases/tag/v32.0.14"
+  },
+  "releaseUrls": {
+    "35.0.4": "https://github.com/nextcloud/server/releases/tag/v35.0.4",
+    "35.0.3": "https://github.com/nextcloud/server/releases/tag/v35.0.3",
+    "35.0.2": "https://github.com/nextcloud/server/releases/tag/v35.0.2",
+    "35.0.1": "https://github.com/nextcloud/server/releases/tag/v35.0.1",
+    "35.0.0": "https://github.com/nextcloud/server/releases/tag/v35.0.0",
+    "34.0.7": "https://github.com/nextcloud/server/releases/tag/v34.0.7",
+    "34.0.6": "https://github.com/nextcloud/server/releases/tag/v34.0.6",
+    "34.0.5": "https://github.com/nextcloud/server/releases/tag/v34.0.5",
+    "34.0.4": "https://github.com/nextcloud/server/releases/tag/v34.0.4",
+    "34.0.3": "https://github.com/nextcloud/server/releases/tag/v34.0.3",
+    "33.0.12": "https://github.com/nextcloud/server/releases/tag/v33.0.12",
+    "33.0.11": "https://github.com/nextcloud/server/releases/tag/v33.0.11",
+    "33.0.10": "https://github.com/nextcloud/server/releases/tag/v33.0.10",
+    "33.0.9": "https://github.com/nextcloud/server/releases/tag/v33.0.9",
+    "33.0.8": "https://github.com/nextcloud/server/releases/tag/v33.0.8",
+    "32.0.15": "https://github.com/nextcloud/server/releases/tag/v32.0.15",
+    "32.0.14": "https://github.com/nextcloud/server/releases/tag/v32.0.14"
+  }
 }

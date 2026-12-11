@@ -57,6 +57,7 @@ const publish = args.has("--publish");
 const dispatch = args.has("--dispatch");
 const history = args.has("--history");
 const backfill = args.has("--backfill");
+const notesMode = args.has("--notes");
 const skipCompatibility = args.has("--skip-compatibility");
 const requiredPlatforms = (process.env.RUMAHL_REQUIRED_PLATFORMS || "linux/amd64,linux/arm64")
   .split(",").map((entry) => entry.trim()).filter(Boolean);
@@ -244,7 +245,14 @@ async function planRelease(appId, entry, template, release) {
   if (missing.length) {
     throw new UpstreamError(`${appId}: manifest has no service ${missing.join(", ")}`);
   }
-  return {version: release.version, notes: release.notes, publishedAt: release.publishedAt, manifest, changes};
+  return {
+    version: release.version,
+    notes: release.notes,
+    publishedAt: release.publishedAt,
+    url: release.url || "",
+    manifest,
+    changes,
+  };
 }
 
 async function planApp(appId, entry, {history = false, since = ""} = {}) {
@@ -319,15 +327,28 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   const releaseDates = {
     ...(listing.releaseDates && typeof listing.releaseDates === "object" ? listing.releaseDates : {}),
   };
+  const releaseNotesByVersion = {
+    ...(listing.releaseNotesByVersion && typeof listing.releaseNotesByVersion === "object"
+      ? listing.releaseNotesByVersion
+      : {}),
+  };
+  const releaseUrls = {
+    ...(listing.releaseUrls && typeof listing.releaseUrls === "object" ? listing.releaseUrls : {}),
+  };
   for (const target of targets) {
     const published = publishedDate(target.publishedAt);
     if (published) releaseDates[target.version] = published;
+    const notes = releaseNotes(target.notes);
+    if (notes) releaseNotesByVersion[target.version] = notes;
+    if (target.url) releaseUrls[target.version] = target.url;
   }
   const nextListing = {
     ...listing,
     release: newestVersion,
     ...(newest && releaseNotes(newest.notes) ? {releaseNotes: releaseNotes(newest.notes)} : {}),
     ...(Object.keys(releaseDates).length ? {releaseDates} : {}),
+    ...(Object.keys(releaseNotesByVersion).length ? {releaseNotesByVersion} : {}),
+    ...(Object.keys(releaseUrls).length ? {releaseUrls} : {}),
   };
   return {
     appId,
@@ -456,9 +477,12 @@ async function main() {
   if (dispatch && publish) fail("choose --dispatch or --publish, not both");
   if (dispatch && check) fail("choose --check or --dispatch, not both");
   if (backfill && (check || publish)) fail("--backfill only dispatches; do not combine it with --check or --publish");
+  if (notesMode && (check || dispatch || publish || backfill || history)) {
+    fail("--notes updates listings only; run it without --check, --dispatch, --publish, --backfill or --history");
+  }
   if (publish && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required with --publish");
   if (publish && !catalogKeyPath) fail("RUMAHL_CATALOG_SIGNING_KEY is required with --publish");
-  if (!check && !dispatch && !backfill && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
+  if (!check && !dispatch && !backfill && !notesMode && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
   if (((!check && dispatch) || backfill) && process.env.RUMAHL_DISPATCH_DRY_RUN !== "1") {
     if (!dispatchToken) fail("RUMAHL_DISPATCH_TOKEN is required with --dispatch and --backfill");
   }
@@ -480,6 +504,50 @@ async function main() {
     .filter(([appId]) => !appFilter || appId === appFilter)
     .sort(([left], [right]) => left.localeCompare(right));
   if (appFilter && entries.length === 0) fail(`unknown app: ${appFilter}`);
+
+  if (notesMode) {
+    let changed = 0;
+    for (const [appId, rawEntry] of entries) {
+      const entry = validateUpstreamApp(appId, rawEntry);
+      if (!entry) {
+        console.log(`- ${appId}: disabled in upstream.json`);
+        continue;
+      }
+      const listingPath = path.join(root, "apps", appId, "listing.json");
+      const listing = await readJson(listingPath);
+      const available = await upstreamReleases(entry.source);
+      const releaseNotesByVersion = {
+        ...(listing.releaseNotesByVersion && typeof listing.releaseNotesByVersion === "object"
+          ? listing.releaseNotesByVersion
+          : {}),
+      };
+      const releaseUrls = {
+        ...(listing.releaseUrls && typeof listing.releaseUrls === "object" ? listing.releaseUrls : {}),
+      };
+      let touched = false;
+      for (const release of available) {
+        if (!(await releaseExists(appId, release.version))) continue;
+        const notes = releaseNotes(release.notes);
+        if (notes && releaseNotesByVersion[release.version] !== notes) {
+          releaseNotesByVersion[release.version] = notes;
+          touched = true;
+        }
+        if (release.url && releaseUrls[release.version] !== release.url) {
+          releaseUrls[release.version] = release.url;
+          touched = true;
+        }
+      }
+      if (!touched) {
+        console.log(`- ${appId}: release notes current`);
+        continue;
+      }
+      await writeJson(listingPath, {...listing, releaseNotesByVersion, releaseUrls});
+      changed += 1;
+      console.log(`- ${appId}: release notes updated`);
+    }
+    console.log(`Updated release notes for ${changed} app(s).`);
+    return;
+  }
 
   if (backfill) {
     // One-off catch-up: dispatch every app whose signed history is missing a
