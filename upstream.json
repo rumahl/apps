@@ -220,7 +220,12 @@
           "tag": "{major}.{minor}"
         }
       },
-      "allowMajor": false
+      "allowMajor": false,
+      "lines": [
+        "17",
+        "18",
+        "19"
+      ]
     },
     "service.valkey": {
       "source": {
@@ -234,7 +239,12 @@
           "tag": "{version}"
         }
       },
-      "allowMajor": false
+      "allowMajor": false,
+      "lines": [
+        "7",
+        "8",
+        "9"
+      ]
     }
   }
 }

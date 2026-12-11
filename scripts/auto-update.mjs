@@ -164,6 +164,13 @@ function publishedDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : "";
 }
 
+/** Calendar versions share a year.month line; everything else uses its major. */
+function releaseLine(version) {
+  const parts = version.split(/[+-]/, 1)[0].split(".").map((part) => Number.parseInt(part, 10) || 0);
+  if (parts.length >= 2 && parts[0] >= 2000) return `${parts[0]}.${parts[1]}`;
+  return String(parts[0] ?? 0);
+}
+
 async function releaseExists(appId, version) {
   try {
     await fs.access(currentManifestPath(appId, version));
@@ -264,12 +271,13 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   if (available.length === 0) return {appId, currentVersion, skipped: "no stable upstream release found"};
   const latestOverall = available[0];
   const currentMajor = majorVersion(currentVersion);
+  const lineIds = Array.isArray(entry.lines) && entry.lines.length ? new Set(entry.lines) : null;
   const sameMajor = entry.allowMajor === false
     ? available.filter((release) => majorVersion(release.version) === currentMajor)
     : available;
   const latest = sameMajor[0] ?? null;
 
-  if (!history && entry.allowMajor === false) {
+  if (!history && !lineIds && entry.allowMajor === false) {
     if (!latest) {
       return {
         appId,
@@ -297,10 +305,21 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     // signed package yet. Oldest first so release dates accumulate in order.
     candidates = [];
     for (const release of available) {
+      if (lineIds && !lineIds.has(releaseLine(release.version))) continue;
       const published = publishedDate(release.publishedAt);
       if (since && published && published < since) continue;
       if (await releaseExists(appId, release.version)) continue;
       candidates.push(release);
+    }
+    candidates.sort((left, right) => compareVersions(left.version, right.version));
+  } else if (lineIds) {
+    // A multi-line package gets the newest release of every declared line.
+    // This keeps older service majors available without making them the
+    // recommended version.
+    candidates = [];
+    for (const line of entry.lines) {
+      const head = available.find((release) => releaseLine(release.version) === line);
+      if (head && !(await releaseExists(appId, head.version))) candidates.push(head);
     }
     candidates.sort((left, right) => compareVersions(left.version, right.version));
   } else {

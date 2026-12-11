@@ -20,5 +20,19 @@
   "developer": "PostgreSQL Global Development Group",
   "releaseDates": {
     "17.12.0": "2026-11-26"
+  },
+  "lineInfo": {
+    "17": {
+      "label": "PostgreSQL 17",
+      "status": "lts"
+    },
+    "18": {
+      "label": "PostgreSQL 18",
+      "status": "active"
+    },
+    "19": {
+      "label": "PostgreSQL 19",
+      "status": "active"
+    }
   }
 }

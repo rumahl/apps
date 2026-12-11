@@ -203,6 +203,16 @@ export function validateUpstreamApp(appId, entry) {
   if (entry.allowMajor !== undefined && typeof entry.allowMajor !== "boolean") {
     throw new UpstreamError(`${appId}: allowMajor must be a boolean`);
   }
+  if (entry.lines !== undefined) {
+    if (!Array.isArray(entry.lines) || entry.lines.length === 0 || entry.lines.length > 32) {
+      throw new UpstreamError(`${appId}: lines must contain between 1 and 32 entries`);
+    }
+    for (const line of entry.lines) {
+      if (typeof line !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(line)) {
+        throw new UpstreamError(`${appId}: lines contains an invalid line id`);
+      }
+    }
+  }
   const images = entry.images;
   if (!images || typeof images !== "object" || Array.isArray(images) || Object.keys(images).length === 0) {
     throw new UpstreamError(`${appId}: images must contain at least one service`);
