@@ -550,11 +550,277 @@
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.21.package.json"
         },
         {
+          "version": "0.40.20",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-28",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.20.package.json"
+        },
+        {
           "version": "0.40.19",
           "releaseNotes": "",
           "signed": true,
           "publishedAt": "2026-11-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.19.package.json"
+        },
+        {
+          "version": "0.40.18",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.18.package.json"
+        },
+        {
+          "version": "0.40.17",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.17.package.json"
+        },
+        {
+          "version": "0.40.16",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-09",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.16.package.json"
+        },
+        {
+          "version": "0.40.15",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-03",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.15.package.json"
+        },
+        {
+          "version": "0.40.14",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-03",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.14.package.json"
+        },
+        {
+          "version": "0.40.13",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-28",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.13.package.json"
+        },
+        {
+          "version": "0.40.12",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-27",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.12.package.json"
+        },
+        {
+          "version": "0.40.11",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.11.package.json"
+        },
+        {
+          "version": "0.40.10",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-23",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.10.package.json"
+        },
+        {
+          "version": "0.40.9",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-22",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.9.package.json"
+        },
+        {
+          "version": "0.40.8",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.8.package.json"
+        },
+        {
+          "version": "0.40.7",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-18",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.7.package.json"
+        },
+        {
+          "version": "0.40.6",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-16",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.6.package.json"
+        },
+        {
+          "version": "0.40.5",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.5.package.json"
+        },
+        {
+          "version": "0.40.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-12",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.4.package.json"
+        },
+        {
+          "version": "0.40.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-11",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.3.package.json"
+        },
+        {
+          "version": "0.40.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-08",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.2.package.json"
+        },
+        {
+          "version": "0.40.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.1.package.json"
+        },
+        {
+          "version": "0.40.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-25",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.0.package.json"
+        },
+        {
+          "version": "0.35.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-29",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.35.1.package.json"
+        },
+        {
+          "version": "0.35.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-28",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.35.0.package.json"
+        },
+        {
+          "version": "0.34.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-23",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.34.4.package.json"
+        },
+        {
+          "version": "0.34.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.34.3.package.json"
+        },
+        {
+          "version": "0.34.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-15",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.34.2.package.json"
+        },
+        {
+          "version": "0.34.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.34.1.package.json"
+        },
+        {
+          "version": "0.34.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-05",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.34.0.package.json"
+        },
+        {
+          "version": "0.33.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-02",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.33.3.package.json"
+        },
+        {
+          "version": "0.33.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-27",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.33.2.package.json"
+        },
+        {
+          "version": "0.33.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-26",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.33.1.package.json"
+        },
+        {
+          "version": "0.33.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.33.0.package.json"
+        },
+        {
+          "version": "0.32.15",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.15.package.json"
+        },
+        {
+          "version": "0.32.14",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-15",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.14.package.json"
+        },
+        {
+          "version": "0.32.13",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.13.package.json"
+        },
+        {
+          "version": "0.32.12",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.12.package.json"
+        },
+        {
+          "version": "0.32.11",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.11.package.json"
+        },
+        {
+          "version": "0.32.9",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-11",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.9.package.json"
+        },
+        {
+          "version": "0.32.6",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-04",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.32.6.package.json"
         }
       ],
       "sourceUrl": "https://ollama.com/",
@@ -1500,7 +1766,7 @@
       }
     ]
   },
-  "catalogVersion": 47,
-  "expires": "2027-01-10T08:57:55Z",
+  "catalogVersion": 48,
+  "expires": "2027-01-10T08:58:25Z",
   "trustVersion": 3
 }
