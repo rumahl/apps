@@ -4043,7 +4043,7 @@
           "label": "MongoDB 8",
           "channel": "stable",
           "version": "8.3.18",
-          "status": "lts",
+          "status": "active",
           "maintained": true,
           "recommended": false,
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.18.package.json"
@@ -6665,7 +6665,7 @@
       }
     ]
   },
-  "catalogVersion": 100,
-  "expires": "2027-01-10T13:53:09Z",
+  "catalogVersion": 102,
+  "expires": "2027-01-10T14:01:41Z",
   "trustVersion": 3
 }
