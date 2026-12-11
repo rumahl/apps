@@ -68,6 +68,23 @@ function text(value, maximum) {
  * versions that were recorded by an earlier release, and `publishedFixes`
  * carries versions the updater has already marked as a security fix.
  */
+function affectedMajor(description) {
+  const matches = [...String(description ?? "").matchAll(/affects?(?:\s+the)?\s+(\d+)\.x\s+line/gi)];
+  const majors = matches.map((match) => Number(match[1])).filter((value) => Number.isFinite(value));
+  return majors.length ? Math.min(...majors) : 0;
+}
+
+function excludedLines(description) {
+  const lines = new Set();
+  for (const sentence of String(description ?? "").split(/(?<=[.!?])\s+/)) {
+    if (!/not affected/i.test(sentence)) continue;
+    for (const match of sentence.matchAll(/(\d+)\.(\d+)\.x/g)) {
+      lines.add(`${Number(match[1])}.${Number(match[2])}`);
+    }
+  }
+  return [...lines];
+}
+
 function packageName(value) {
   const name = String(value ?? "").split("/").at(-1) ?? "";
   return name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -105,6 +122,11 @@ export function advisoryFromGithub(raw, {existing = null, publishedFixes = [], p
   const vulnerableRanges = vulnerabilities
     .map((entry) => text(entry?.vulnerable_version_range, 200))
     .filter(Boolean);
+  const major = affectedMajor(raw.description);
+  const introduction = major
+    ? (compareVersions(introduced || "0.0.0", `${major}.0.0`) >= 0 ? introduced : `${major}.0.0`)
+    : introduced || "0.0.0";
+  const excluded = excludedLines(raw.description);
   const severity = SEVERITY.get(text(raw.severity, 16).toLowerCase()) ?? "medium";
   const summary = text(raw.summary, 500);
   const publishedAt = text(raw.published_at, 10);
@@ -113,9 +135,10 @@ export function advisoryFromGithub(raw, {existing = null, publishedFixes = [], p
     id,
     severity,
     ...(summary ? {summary} : {}),
-    introduced: introduced || "0.0.0",
+    introduced: introduction,
     fixed: usable[0],
     ...(vulnerableRanges.length ? {vulnerableRanges} : {}),
+    ...(excluded.length ? {excludedLines: excluded} : {}),
     ...(usable.length > 1 ? {fixedIn: usable.slice(1)} : {}),
     ...(publishedAt && /^\d{4}-\d{2}-\d{2}$/.test(publishedAt) ? {publishedAt} : {}),
     ...(url.startsWith("https://") ? {url} : {}),
@@ -195,6 +218,8 @@ function inRange(version, range) {
 
 /** True when a published version is exposed to an advisory. */
 export function affectsRelease(version, advisory) {
+  const versionLine = version.split(".").slice(0, 2).join(".");
+  if (Array.isArray(advisory.excludedLines) && advisory.excludedLines.includes(versionLine)) return false;
   if (compareVersions(version, advisory.introduced) < 0) return false;
   const ranges = Array.isArray(advisory.vulnerableRanges) ? advisory.vulnerableRanges : [];
   const fixes = [advisory.fixed, ...(advisory.fixedIn ?? [])].filter(Boolean);

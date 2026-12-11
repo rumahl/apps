@@ -149,6 +149,10 @@
       "vulnerableRanges": [
         ">= 8.1.0, <= 9.2.0-rc2"
       ],
+      "excludedLines": [
+        "7.2",
+        "8.0"
+      ],
       "fixedIn": [
         "9.0.9",
         "9.1.5",
@@ -284,10 +288,14 @@
       "id": "CVE-2026-136155",
       "severity": "high",
       "summary": "Unauthenticated use-after-free of the Lua interpreter state in Valkey (script debugger command cache)",
-      "introduced": "0.0.0",
+      "introduced": "9.0.0",
       "fixed": "9.1.2",
       "vulnerableRanges": [
         "<=9.1.1"
+      ],
+      "excludedLines": [
+        "8.0",
+        "8.1"
       ],
       "publishedAt": "2026-08-31",
       "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-fq2f-crmw-q97r"

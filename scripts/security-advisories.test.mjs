@@ -65,6 +65,29 @@ test("keeps backports and excludes the 8.0 line from CVE-2026-125941", () => {
   assert.equal(affectsRelease("9.2.2", advisory), false);
 });
 
+test("uses the advisory description to exclude unaffected lines", () => {
+  const advisory = advisoryFromGithub({
+    cve_id: "CVE-2026-136155",
+    severity: "high",
+    summary: "Use-after-free in the Lua interpreter state",
+    description: "This issue affects the 9.x line. The 8.0.x and 8.1.x lines use the previous non-module debugger and are not affected.",
+    published_at: "2026-08-31T23:36:20Z",
+    html_url: "https://github.com/valkey-io/valkey/security/advisories/GHSA-fq2f-crmw-q97r",
+    vulnerabilities: [{
+      package: {name: "valkey-server"},
+      vulnerable_version_range: "<=9.1.1",
+      patched_versions: "9.1.2",
+    }],
+  });
+  assert.equal(advisory.introduced, "9.0.0");
+  assert.deepEqual(advisory.excludedLines, ["8.0", "8.1"]);
+  assert.equal(affectsRelease("7.2.15", advisory), false);
+  assert.equal(affectsRelease("8.0.14", advisory), false);
+  assert.equal(affectsRelease("8.1.13", advisory), false);
+  assert.equal(affectsRelease("9.0.9", advisory), true);
+  assert.equal(affectsRelease("9.1.2", advisory), false);
+});
+
 test("does not apply an old open-ended range to a newer line", () => {
   const advisory = advisoryFromGithub({
     cve_id: "CVE-2025-21605",

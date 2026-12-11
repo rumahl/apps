@@ -592,6 +592,18 @@ function securityAdvisories(value, file) {
     if (compareVersions(introduced, fixed) >= 0) {
       throw new ValidationError(`${field}.fixed`, "must be newer than introduced");
     }
+    const excludedLines = [];
+    if (raw.excludedLines !== undefined) {
+      if (!Array.isArray(raw.excludedLines) || raw.excludedLines.length > 32) {
+        throw new ValidationError(`${field}.excludedLines`, "must contain at most 32 lines");
+      }
+      for (const [offset, line] of raw.excludedLines.entries()) {
+        if (typeof line !== "string" || !/^\d+\.\d+$/.test(line)) {
+          throw new ValidationError(`${field}.excludedLines[${offset}]`, "must be a major.minor line");
+        }
+        excludedLines.push(line);
+      }
+    }
     const vulnerableRanges = [];
     if (raw.vulnerableRanges !== undefined) {
       if (!Array.isArray(raw.vulnerableRanges) || raw.vulnerableRanges.length > 32) {
@@ -625,6 +637,7 @@ function securityAdvisories(value, file) {
       fixed,
       ...(fixedIn.length ? {fixedIn} : {}),
       ...(vulnerableRanges.length ? {vulnerableRanges} : {}),
+      ...(excludedLines.length ? {excludedLines} : {}),
       summary: text(raw.summary, `${field}.summary`, 500, {optional: true}),
       publishedAt,
       url: httpsUrl(raw.url, `${field}.url`),
