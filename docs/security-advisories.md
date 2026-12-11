@@ -1,0 +1,65 @@
+# Security advisories
+
+The catalog marks published versions that are affected by a security advisory
+and the releases that fix it. This is maintained by the updater, not by hand.
+
+## Source of truth
+
+`scripts/sync-security-advisories.mjs` reads the published GitHub security
+advisories for every app repository. A repository comes from
+`upstream.json`:
+
+- `source.repository` when the source is a GitHub release;
+- `securityRepository` for services that track Docker tags, for example
+  `valkey-io/valkey` or `MariaDB/server`.
+
+GitHub's per-line ranges are converted into the catalog model:
+
+- `introduced` is the lowest version covered by the range;
+- `fixed` and `fixedIn` are the versions listed in `patched_versions`, a
+  release the updater already marked, or the existing listing;
+- `vulnerableRanges` keeps the original range so a release line that upstream
+  never mentions is not marked as affected.
+
+Two extra guards keep imprecise upstream data from creating false findings:
+
+- Package names are matched against the images the app ships. An advisory for
+  `@immich/cli` does not mark the Immich server.
+- Explicit statements in the advisory text are honoured: "affects the 9.x
+  line" raises the lower bound and "8.0.x and 8.1.x lines are not affected"
+  excludes those lines.
+
+## Automatic runs
+
+- **Every release:** the `Upstream release` workflow refreshes the app's
+  advisories before signing. A failure there is logged but does not block the
+  release.
+- **Daily:** the `Security advisories` workflow runs at 04:17 UTC. It fetches
+  every repository, rewrites only changed listings, rebuilds the catalog,
+  signs it with the catalog key and pushes the result.
+- **On demand:** run the workflow manually, optionally with one app id.
+
+The workflows share the release queue, retry transient GitHub failures and
+exit non-zero when every request fails, so a broken run is visible instead of
+looking like "no changes".
+
+## Manual check
+
+```bash
+GITHUB_TOKEN=$(gh auth token) node scripts/sync-security-advisories.mjs --check
+GITHUB_TOKEN=$(gh auth token) node scripts/sync-security-advisories.mjs --app service.valkey
+```
+
+`--check` prints the affected listings without writing. The script is
+idempotent: a second run with unchanged upstream data writes nothing.
+
+## Manual corrections
+
+An entry can still be corrected in `apps/<id>/listing.json`. Entries that do
+not come from GitHub (for example the local vulnerability feed) are kept, and
+the next sync updates the GitHub entries in place instead of replacing the
+whole list. Fix versions already recorded for an advisory are preserved when
+GitHub does not publish `patched_versions`.
+
+Tests for the range parser and the merge rules live in
+`scripts/security-advisories.test.mjs` and run with `npm test`.

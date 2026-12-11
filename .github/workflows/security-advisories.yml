@@ -17,7 +17,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: security-advisories
+  # Share the release queue so an advisory sync never races a release push.
+  group: upstream-release
   cancel-in-progress: false
 
 jobs:

@@ -42,25 +42,48 @@ function publishedFixes(listing) {
   return fixes;
 }
 
-async function githubAdvisories(repository) {
-  const response = await fetch(
-    `https://api.github.com/repos/${repository}/security-advisories?state=published&per_page=100`,
-    {
-      headers: {
-        accept: "application/vnd.github+json",
-        "x-github-api-version": "2022-11-28",
-        "user-agent": "rumahl-apps-security-sync",
-        ...(token ? {authorization: `Bearer ${token}`} : {}),
-      },
-      signal: AbortSignal.timeout(30_000),
-    },
-  );
-  if (!response.ok) {
-    throw new Error(`${repository}: GitHub returned HTTP ${response.status}`);
+function sleep(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+async function githubJson(repository, page) {
+  const headers = {
+    accept: "application/vnd.github+json",
+    "x-github-api-version": "2022-11-28",
+    "user-agent": "rumahl-apps-security-sync",
+    ...(token ? {authorization: `Bearer ${token}`} : {}),
+  };
+  let last = "";
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(
+        `https://api.github.com/repos/${repository}/security-advisories?state=published&per_page=100&page=${page}`,
+        {headers, signal: AbortSignal.timeout(30_000)},
+      );
+      if (response.status === 404) return [];
+      if (response.ok) {
+        const body = await response.json();
+        if (!Array.isArray(body)) throw new Error("invalid advisory list");
+        return body;
+      }
+      last = `HTTP ${response.status}`;
+      if (response.status !== 403 && response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      last = error.message;
+    }
+    if (attempt < 3) await sleep(attempt * 2_000);
   }
-  const body = await response.json();
-  if (!Array.isArray(body)) throw new Error(`${repository}: GitHub returned an invalid advisory list`);
-  return body;
+  throw new Error(`${repository}: GitHub returned ${last || "an invalid response"}`);
+}
+
+async function githubAdvisories(repository) {
+  const advisories = [];
+  for (let page = 1; page <= 10; page += 1) {
+    const body = await githubJson(repository, page);
+    advisories.push(...body);
+    if (body.length < 100) break;
+  }
+  return advisories;
 }
 
 function repositoryFor(entry) {
@@ -138,3 +161,5 @@ for (const [appId, entry] of Object.entries(config.apps ?? {})) {
 
 console.log(`${check ? "Checked" : "Synced"} ${fetched} repositor${fetched === 1 ? "y" : "ies"}; ${changed} listing(s) changed, ${added} net new advisory(ies)${failed ? `, ${failed} request(s) failed` : ""}.`);
 if (check) console.log("Check only; no files written.");
+// A total API outage must be visible instead of looking like a quiet no-op.
+if (fetched === 0 && failed > 0) process.exitCode = 1;

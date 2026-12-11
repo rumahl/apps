@@ -87,6 +87,15 @@ jobs:
           printf '%s' "$CURATED_SIGNING_KEY" > "$RUNNER_TEMP/curated.pem"
           printf '%s' "$CATALOG_SIGNING_KEY" > "$RUNNER_TEMP/catalog.pem"
 
+      - name: Refresh advisory ranges for this app
+        continue-on-error: true
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node scripts/sync-security-advisories.mjs --app "$APP"
+
       - name: Resolve, check and sign the update
         if: ${{ github.event.action != 'security-advisory' }}
         shell: bash
