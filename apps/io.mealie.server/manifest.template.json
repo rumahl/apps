@@ -89,7 +89,9 @@
             }
           ],
           "user": "image",
-          "readOnlyRootfs": false
+          "readOnlyRootfs": false,
+          "serviceKind": "postgresql",
+          "minVersion": "13.0.0"
         }
       ],
       "entrypoints": [

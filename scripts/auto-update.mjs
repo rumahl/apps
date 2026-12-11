@@ -266,7 +266,13 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   const listingPath = path.join(root, "apps", appId, "listing.json");
   const listing = await readJson(listingPath);
   const currentVersion = listing.release;
-  const currentManifest = await readJson(currentManifestPath(appId, currentVersion));
+  const templatePath = path.join(root, "apps", appId, "manifest.template.json");
+  let currentManifest;
+  try {
+    currentManifest = await readJson(templatePath);
+  } catch {
+    currentManifest = await readJson(currentManifestPath(appId, currentVersion));
+  }
   const available = await upstreamReleases(entry.source);
   if (available.length === 0) return {appId, currentVersion, skipped: "no stable upstream release found"};
   const latestOverall = available[0];
