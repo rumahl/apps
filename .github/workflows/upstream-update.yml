@@ -115,11 +115,16 @@ jobs:
           git add apps store.json store.sig.json packages theme-packages
           git commit -m "chore(apps): update ${APP} from upstream [skip catalog]"
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then
-              exit 0
-            fi
             git fetch origin main
-            git rebase origin/main
+            # Another release may have landed while this run was queued. Replay
+            # this release on top of the latest catalog. store.json,
+            # store.sig.json and packages are generated from apps/, so keep the
+            # remote copies on conflict and rebuild them below.
+            if ! git rebase -X ours origin/main; then
+              git rebase --abort || true
+              echo "::error::Could not apply the ${APP} update on top of main."
+              exit 1
+            fi
             node scripts/build.mjs
             node scripts/sign-catalog.mjs \
               --key "$RUMAHL_CATALOG_SIGNING_KEY" \
@@ -128,6 +133,9 @@ jobs:
             git add apps store.json store.sig.json packages theme-packages
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
+            fi
+            if git push origin HEAD:main; then
+              exit 0
             fi
             sleep 5
           done
