@@ -250,6 +250,20 @@
           "signed": true,
           "publishedAt": "2026-11-19",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.17.1.package.json"
+        },
+        {
+          "version": "2.17.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-12",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.17.0.package.json"
+        },
+        {
+          "version": "2.16.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nginxproxymanager.server/2.16.0.package.json"
         }
       ],
       "sourceUrl": "https://nginxproxymanager.com/",
@@ -1311,7 +1325,7 @@
       }
     ]
   },
-  "catalogVersion": 43,
-  "expires": "2027-01-10T08:56:31Z",
+  "catalogVersion": 44,
+  "expires": "2027-01-10T08:56:44Z",
   "trustVersion": 3
 }
