@@ -71,10 +71,10 @@
     {
       "id": "com.adguard.home.server",
       "title": "AdGuard Home",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "summary": "Network-wide privacy protection for your home.",
       "description": "AdGuard Home is a network-wide DNS filter. Block ads and trackers, inspect query logs and keep the filtering policy on your own hardware.",
-      "releaseNotes": "It’s not always the big issues: sometimes what you need is a few fixes and tweaks to pump up the overall stability 🔩\r\n\r\n## Full changelog\r\n\r\nSee also the [v1.0.1 GitHub milestone][ms-v1.0.1].\r\n\r\n### Changed\r\n\r\n- Dark theme colors in the new web interface have been aligned with the design system, including dashboard charts, notifications, dropdowns, and tooltips.\r\n\r\n### Fixed\r\n\r\n- Interactive cards in the new web interface becoming unreachable when the pointer crossed the gap between a row and its card (#8779).\r\n\r\n- The query log search in the new web interface being reset to a lone quote by a stale response (#8776).\r\n\r\n- DNS rewrites to the same domain being rejected by the new web interface (#8775).\r\n\r\n- Rapid changes to global blocked services in the new web interface silently overwriting each other (#8769).\r\n\r\n- Query log error on shutdown (#8770).\r\n\r\n- The selected filter chips in the new web interface being hard to tell apart from the unselected ones (#8745).\r\n\r\n- The custom filtering rules editor in the new web interface no longer being resizable (#8730).\r\n\r\n- The dashboard percentages in the new web interface being formatted with a different number of decimals in each card (#8763).\r\n\r\n- The *Log out* button in the new web interface being shown when authentication is disabled (#8746).\r\n\r\n- The access settings in the new web interface resetting each other when one of them was saved (#8748).\r\n\r\n- The query log in the new web interface crashing on queries received over DNSCrypt (#8754).\r\n\r\n- The *Top upstreams* percentages in the new web interface not adding up to 100% (#8738).\r\n\r\n- The certificate details in the new web interface being hidden by a validation warning or a key/certificate mismatch (#8727).\r\n\r\n- The stats period labels in the new web interface showing the `last_days` key instead of the text in German and Slovak (#8736).\r\n\r\n- The custom rules examples and the rules editor placeholder in the new web interface missing the `^` at the end of block and allow rules (#8726).\r\n\r\n- Renaming a blocklist in the new web interface disabling it (#8728).\r\n\r\n- Caching behavior under reverse proxies (#8599).\r\n\r\n- Query log HTTP API panicking on invalid `limit` and `offset` query parameter values.\r\n\r\n- The new web interface blanking out or silently reloading itself when the DNS server was not running or its status check failed; it now explains the state, lists the likely causes of a stopped DNS server, and offers a retry when the check itself failed.\r\n\r\n[ms-v1.0.1]: https://github.com/AdguardTeam/AdGuardHome/milestone/117?closed=1",
+      "releaseNotes": "Dealing with panic attacks is bad enough in real life.  You certainly don’t need any panic in your AdGuard Home, that’s why we fixed an easily triggered panic vulnerability and added robust defenses against similar issues.  No more panic, stay calm and filter traffic! 🙅‍♀️\r\n\r\n## Acknowledgements\r\n\r\nA special thanks to @DicksonWu654 for reporting the vulnerability, @olsh for the contribution, our community moderators team, as well as to everyone who filed and inspected issues, added translations, and helped us test this release!\r\n\r\n## Full changelog\r\n\r\nSee also the [v1.0.2 GitHub milestone][ms-v1.0.2].\r\n\r\n### Security\r\n\r\n- Fixed potential panics and added a more robust defence against them.\r\n\r\n  This is [GHSA-8xv2-p3c9-j63f]. We thank @DicksonWu654 for reporting this security issue.\r\n\r\n### Fixed\r\n\r\n- Request statistics in parallel mode, when receiving a `SERVFAIL` response.\r\n\r\n- HTTPS upstreams leaving the TLS handshake timeout unset.\r\n\r\n[GHSA-8xv2-p3c9-j63f]: https://github.com/AdguardTeam/golibs/security/advisories/GHSA-8xv2-p3c9-j63f\r\n[ms-v1.0.2]:           https://github.com/AdguardTeam/AdGuardHome/milestone/118?closed=1",
       "publisher": "rumahl",
       "developer": "AdGuard",
       "developerGithub": "",
@@ -83,11 +83,18 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.1.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.2.package.json",
       "versionHistory": [
         {
+          "version": "1.0.2",
+          "releaseNotes": "Dealing with panic attacks is bad enough in real life.  You certainly don’t need any panic in your AdGuard Home, that’s why we fixed an easily triggered panic vulnerability and added robust defenses against similar issues.  No more panic, stay calm and filter traffic! 🙅‍♀️\r\n\r\n## Acknowledgements\r\n\r\nA special thanks to @DicksonWu654 for reporting the vulnerability, @olsh for the contribution, our community moderators team, as well as to everyone who filed and inspected issues, added translations, and helped us test this release!\r\n\r\n## Full changelog\r\n\r\nSee also the [v1.0.2 GitHub milestone][ms-v1.0.2].\r\n\r\n### Security\r\n\r\n- Fixed potential panics and added a more robust defence against them.\r\n\r\n  This is [GHSA-8xv2-p3c9-j63f]. We thank @DicksonWu654 for reporting this security issue.\r\n\r\n### Fixed\r\n\r\n- Request statistics in parallel mode, when receiving a `SERVFAIL` response.\r\n\r\n- HTTPS upstreams leaving the TLS handshake timeout unset.\r\n\r\n[GHSA-8xv2-p3c9-j63f]: https://github.com/AdguardTeam/golibs/security/advisories/GHSA-8xv2-p3c9-j63f\r\n[ms-v1.0.2]:           https://github.com/AdguardTeam/AdGuardHome/milestone/118?closed=1",
+          "signed": true,
+          "publishedAt": "2026-12-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.2.package.json"
+        },
+        {
           "version": "1.0.1",
-          "releaseNotes": "It’s not always the big issues: sometimes what you need is a few fixes and tweaks to pump up the overall stability 🔩\r\n\r\n## Full changelog\r\n\r\nSee also the [v1.0.1 GitHub milestone][ms-v1.0.1].\r\n\r\n### Changed\r\n\r\n- Dark theme colors in the new web interface have been aligned with the design system, including dashboard charts, notifications, dropdowns, and tooltips.\r\n\r\n### Fixed\r\n\r\n- Interactive cards in the new web interface becoming unreachable when the pointer crossed the gap between a row and its card (#8779).\r\n\r\n- The query log search in the new web interface being reset to a lone quote by a stale response (#8776).\r\n\r\n- DNS rewrites to the same domain being rejected by the new web interface (#8775).\r\n\r\n- Rapid changes to global blocked services in the new web interface silently overwriting each other (#8769).\r\n\r\n- Query log error on shutdown (#8770).\r\n\r\n- The selected filter chips in the new web interface being hard to tell apart from the unselected ones (#8745).\r\n\r\n- The custom filtering rules editor in the new web interface no longer being resizable (#8730).\r\n\r\n- The dashboard percentages in the new web interface being formatted with a different number of decimals in each card (#8763).\r\n\r\n- The *Log out* button in the new web interface being shown when authentication is disabled (#8746).\r\n\r\n- The access settings in the new web interface resetting each other when one of them was saved (#8748).\r\n\r\n- The query log in the new web interface crashing on queries received over DNSCrypt (#8754).\r\n\r\n- The *Top upstreams* percentages in the new web interface not adding up to 100% (#8738).\r\n\r\n- The certificate details in the new web interface being hidden by a validation warning or a key/certificate mismatch (#8727).\r\n\r\n- The stats period labels in the new web interface showing the `last_days` key instead of the text in German and Slovak (#8736).\r\n\r\n- The custom rules examples and the rules editor placeholder in the new web interface missing the `^` at the end of block and allow rules (#8726).\r\n\r\n- Renaming a blocklist in the new web interface disabling it (#8728).\r\n\r\n- Caching behavior under reverse proxies (#8599).\r\n\r\n- Query log HTTP API panicking on invalid `limit` and `offset` query parameter values.\r\n\r\n- The new web interface blanking out or silently reloading itself when the DNS server was not running or its status check failed; it now explains the state, lists the likely causes of a stopped DNS server, and offers a retry when the check itself failed.\r\n\r\n[ms-v1.0.1]: https://github.com/AdguardTeam/AdGuardHome/milestone/117?closed=1",
+          "releaseNotes": "",
           "signed": true,
           "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.1.package.json"
@@ -117,7 +124,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/adguard/adguardhome@sha256:53ab56791bd418ba6675f8a57ff48e4c24333cfe01dd522af9373d33527ce54d"
+          "image": "docker.io/adguard/adguardhome@sha256:bf07bd1fcdc47c4b5878897442d77ff8ed103de9cbe65c6b1d868829bf86d152"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/icon.png",
@@ -1255,7 +1262,7 @@
       }
     ]
   },
-  "catalogVersion": 35,
-  "expires": "2027-01-10T08:47:43Z",
+  "catalogVersion": 37,
+  "expires": "2027-01-10T08:48:49Z",
   "trustVersion": 3
 }
