@@ -564,24 +564,8 @@ async function main() {
   }
   if (dispatch) {
     const security = await readSecurityFeed();
-    const acceptedIds = new Set(accepted.map((plan) => plan.appId));
     for (const plan of accepted) {
       await dispatchUpdate(plan, {security: security[plan.appId] ?? null});
-    }
-    // A finding can arrive after the release was published. Mark the current
-    // release once, and let the listing itself remember that it was marked.
-    for (const [appId, entry] of Object.entries(security)) {
-      if (acceptedIds.has(appId) || !config.apps[appId]) continue;
-      let listing;
-      try {
-        listing = await readJson(path.join(root, "apps", appId, "listing.json"));
-      } catch {
-        continue;
-      }
-      const marked = listing.securityReleases?.[listing.release];
-      if (marked?.advisory && entry.advisory && marked.advisory === entry.advisory) continue;
-      await dispatchEvent("security-advisory", {app: appId, version: listing.release, security: entry});
-      console.log(`Dispatched security advisory for ${appId} ${listing.release} to ${dispatchRepository}.`);
     }
     if (rejected.length) process.exitCode = 1;
     return;
