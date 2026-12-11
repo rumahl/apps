@@ -469,7 +469,7 @@
       "releaseLines": [
         {
           "id": "35",
-          "label": "35",
+          "label": "35.x",
           "channel": "stable",
           "version": "35.0.4",
           "status": "active",
@@ -480,11 +480,12 @@
         },
         {
           "id": "34",
-          "label": "34",
+          "label": "34.x LTS",
           "channel": "stable",
           "version": "34.0.7",
-          "status": "active",
-          "maintained": false,
+          "status": "lts",
+          "maintained": true,
+          "until": "2027-06-30",
           "recommended": false,
           "publishedAt": "2026-12-10",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/34.0.7.package.json"
@@ -3156,7 +3157,7 @@
       }
     ]
   },
-  "catalogVersion": 65,
-  "expires": "2027-01-10T09:23:34Z",
+  "catalogVersion": 66,
+  "expires": "2027-01-10T09:24:42Z",
   "trustVersion": 3
 }
