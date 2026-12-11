@@ -147,6 +147,13 @@
         "Files",
         "Media"
       ],
+      "searchTags": [
+        "Photos",
+        "Backup",
+        "Gallery",
+        "Self-hosted",
+        "Camera"
+      ],
       "rating": null,
       "downloads": null,
       "featured": true,
@@ -273,6 +280,13 @@
       "categories": [
         "Networking",
         "Security"
+      ],
+      "searchTags": [
+        "DNS",
+        "Ad Blocking",
+        "Network",
+        "Privacy",
+        "Filtering"
       ],
       "rating": null,
       "downloads": null,
@@ -518,6 +532,13 @@
         "Files",
         "Productivity"
       ],
+      "searchTags": [
+        "Files",
+        "Sync",
+        "Calendar",
+        "Contacts",
+        "Collaboration"
+      ],
       "rating": null,
       "downloads": null,
       "featured": true,
@@ -602,6 +623,12 @@
       "categories": [
         "Networking",
         "Tools"
+      ],
+      "searchTags": [
+        "Reverse Proxy",
+        "TLS",
+        "Network",
+        "Certificates"
       ],
       "rating": null,
       "downloads": null,
@@ -803,6 +830,12 @@
       "categories": [
         "AI",
         "Productivity"
+      ],
+      "searchTags": [
+        "AI Agent",
+        "Assistant",
+        "Automation",
+        "Local AI"
       ],
       "rating": null,
       "downloads": null,
@@ -1220,6 +1253,12 @@
       "categories": [
         "AI"
       ],
+      "searchTags": [
+        "Local AI",
+        "LLM",
+        "Ollama",
+        "Models"
+      ],
       "rating": null,
       "downloads": null,
       "featured": true,
@@ -1429,6 +1468,13 @@
       "categories": [
         "AI",
         "Productivity"
+      ],
+      "searchTags": [
+        "Local AI",
+        "Chat",
+        "LLM",
+        "Ollama",
+        "AI Assistant"
       ],
       "rating": null,
       "downloads": null,
@@ -1649,6 +1695,12 @@
         "Productivity",
         "Files"
       ],
+      "searchTags": [
+        "Documents",
+        "OCR",
+        "Archive",
+        "Paperless"
+      ],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -1805,6 +1857,12 @@
       "categories": [
         "Networking",
         "Security"
+      ],
+      "searchTags": [
+        "VPN",
+        "Mesh",
+        "Remote Access",
+        "Network"
       ],
       "rating": null,
       "downloads": null,
@@ -2096,6 +2154,16 @@
         "Automation",
         "Home"
       ],
+      "searchTags": [
+        "Smart Home",
+        "Home",
+        "Light Control",
+        "Local Smart Home",
+        "Automation",
+        "Matter",
+        "Zigbee",
+        "Sensor Dashboard"
+      ],
       "rating": null,
       "downloads": null,
       "featured": true,
@@ -2262,6 +2330,12 @@
         "Home",
         "Productivity"
       ],
+      "searchTags": [
+        "Recipes",
+        "Cooking",
+        "Meal Plan",
+        "Shopping List"
+      ],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -2363,6 +2437,12 @@
         "Productivity",
         "Utilities"
       ],
+      "searchTags": [
+        "Bookmarks",
+        "Read Later",
+        "Links",
+        "Search"
+      ],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -2427,6 +2507,7 @@
         "Networking",
         "Security"
       ],
+      "searchTags": [],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -2536,6 +2617,12 @@
       "sourceUrl": "https://actualbudget.org/",
       "categories": [
         "Productivity"
+      ],
+      "searchTags": [
+        "Budget",
+        "Finance",
+        "Envelope Budget",
+        "Money"
       ],
       "rating": null,
       "downloads": null,
@@ -2647,6 +2734,12 @@
         "Productivity",
         "Utilities"
       ],
+      "searchTags": [
+        "RSS",
+        "News",
+        "Feeds",
+        "Reader"
+      ],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -2748,6 +2841,13 @@
       "categories": [
         "Media"
       ],
+      "searchTags": [
+        "Media",
+        "Movies",
+        "TV",
+        "Streaming",
+        "Music"
+      ],
       "rating": null,
       "downloads": null,
       "featured": true,
@@ -2815,6 +2915,7 @@
       "categories": [
         "Services"
       ],
+      "searchTags": [],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -2881,6 +2982,7 @@
       "categories": [
         "Services"
       ],
+      "searchTags": [],
       "rating": null,
       "downloads": null,
       "featured": false,
@@ -2932,6 +3034,7 @@
         "Home",
         "Automation"
       ],
+      "searchTags": [],
       "permissions": [
         "Local network",
         "Home devices"
@@ -2980,6 +3083,7 @@
         "Utilities",
         "Home"
       ],
+      "searchTags": [],
       "permissions": [],
       "featured": false,
       "fullAccess": false,
@@ -3021,6 +3125,7 @@
         "Networking",
         "Security"
       ],
+      "searchTags": [],
       "permissions": [],
       "featured": false,
       "fullAccess": false,
@@ -3033,6 +3138,49 @@
       "availabilityNote": "In development",
       "status": "in-development",
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/karu-inspect/icon.png",
+      "screenshots": [],
+      "showcase": true
+    },
+    {
+      "id": "com.rumahl.linux-runtime",
+      "title": "rumahl Linux Runtime",
+      "version": "1.0.0",
+      "summary": "The system runtime that runs container apps with native windows, audio and input.",
+      "description": "The rumahl Linux Runtime is the system layer behind container apps. It starts isolated app sessions and connects them to the shell. The rumahl Display Engine, our Selkies fork, streams display, audio and input; clipboard, file transfer, microphone, camera and printing start disabled.",
+      "releaseNotes": "In development. The runtime is not published as a signed system app yet.",
+      "publisher": "rumahl",
+      "developer": "rumahl",
+      "developerGithub": "rumahl",
+      "developerOrg": "",
+      "developerVerified": null,
+      "signed": false,
+      "publisherId": "",
+      "submittedBy": "rumahl",
+      "sourceUrl": "https://github.com/rumahl/rumahl",
+      "packageUrl": "https://github.com/rumahl/rumahl",
+      "categories": [
+        "System"
+      ],
+      "searchTags": [
+        "Runtime",
+        "Linux",
+        "Container Runtime",
+        "Display Engine",
+        "Streaming",
+        "System"
+      ],
+      "permissions": [],
+      "featured": false,
+      "fullAccess": false,
+      "rating": null,
+      "downloads": null,
+      "runtime": "native",
+      "lifecycle": "always-on",
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "In development",
+      "status": "in-development",
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/showcase/rumahl-linux-runtime/icon.png",
       "screenshots": [],
       "showcase": true
     }
@@ -3157,7 +3305,7 @@
       }
     ]
   },
-  "catalogVersion": 67,
-  "expires": "2027-01-10T09:27:42Z",
+  "catalogVersion": 68,
+  "expires": "2027-01-10T09:36:46Z",
   "trustVersion": 3
 }
