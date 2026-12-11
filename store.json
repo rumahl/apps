@@ -1656,6 +1656,27 @@
           "signed": true,
           "publishedAt": "2026-09-13",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.47.0.package.json"
+        },
+        {
+          "version": "1.46.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-18",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.46.2.package.json"
+        },
+        {
+          "version": "1.46.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.46.1.package.json"
+        },
+        {
+          "version": "1.46.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-09",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/link.linkding.server/1.46.0.package.json"
         }
       ],
       "sourceUrl": "https://linkding.link/",
@@ -2242,7 +2263,7 @@
       }
     ]
   },
-  "catalogVersion": 53,
-  "expires": "2027-01-10T08:59:54Z",
+  "catalogVersion": 54,
+  "expires": "2027-01-10T09:00:16Z",
   "trustVersion": 3
 }
