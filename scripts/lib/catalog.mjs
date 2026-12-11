@@ -520,6 +520,42 @@ function developerVerification(value, field) {
   return {method, user, org: org || null, checkedAt};
 }
 
+const SECURITY_SEVERITIES = new Set(["critical", "high", "medium", "low"]);
+
+function securityReleases(value, file) {
+  const releases = {};
+  if (value === undefined) return releases;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(file, "securityReleases must be an object");
+  }
+  const entries = Object.entries(value);
+  if (entries.length > 128) throw new ValidationError(file, "securityReleases must contain at most 128 entries");
+  for (const [version, raw] of entries) {
+    validateVersion(version, `${file}:securityReleases.${version}`);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new ValidationError(`${file}:securityReleases.${version}`, "must be an object");
+    }
+    const advisory = text(raw.advisory, `${file}:securityReleases.${version}:advisory`, 128, {optional: true});
+    const severity = text(raw.severity, `${file}:securityReleases.${version}:severity`, 16, {optional: true});
+    if (severity && !SECURITY_SEVERITIES.has(severity)) {
+      throw new ValidationError(
+        `${file}:securityReleases.${version}:severity`,
+        "must be critical, high, medium or low",
+      );
+    }
+    const summary = text(raw.summary, `${file}:securityReleases.${version}:summary`, 500, {optional: true});
+    if (!advisory && !severity && !summary) {
+      throw new ValidationError(`${file}:securityReleases.${version}`, "needs an advisory, severity or summary");
+    }
+    releases[version] = {
+      ...(advisory ? {advisory} : {}),
+      ...(severity ? {severity} : {}),
+      ...(summary ? {summary} : {}),
+    };
+  }
+  return releases;
+}
+
 function commonListing(value, file, kind) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new ValidationError(file, "must be an object");
   if (value.schemaVersion !== 1) throw new ValidationError(file, "schemaVersion must be 1");
@@ -584,6 +620,7 @@ function commonListing(value, file, kind) {
     screenshots: value.screenshots,
     screenshotAspect: value.screenshotAspect === "portrait" ? "portrait" : undefined,
     releaseDates,
+    securityReleases: securityReleases(value.securityReleases, file),
   };
 }
 
@@ -696,6 +733,7 @@ export async function loadApps(root, trust) {
       releaseNotes: releaseNotesFor(release),
       signed: release.signed,
       ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
+      ...(listing.securityReleases[release.version] ? {security: listing.securityReleases[release.version]} : {}),
     }));
     const derivedPermissions = Array.isArray(current.manifest.app.permissions)
       ? current.manifest.app.permissions.map((request) => request?.id).filter((value) => typeof value === "string")

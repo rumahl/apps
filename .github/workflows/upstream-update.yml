@@ -101,6 +101,23 @@ jobs:
           set -euo pipefail
           node scripts/auto-update.mjs --app "$APP" --history
 
+      - name: Mark a security release
+        if: ${{ github.event.client_payload.security != null }}
+        shell: bash
+        env:
+          VERSION: ${{ github.event.client_payload.version }}
+          ADVISORY: ${{ github.event.client_payload.security.advisory }}
+          SEVERITY: ${{ github.event.client_payload.security.severity }}
+          SUMMARY: ${{ github.event.client_payload.security.summary }}
+        run: |
+          set -euo pipefail
+          node scripts/mark-security-release.mjs \
+            --app "$APP" \
+            --version "$VERSION" \
+            --advisory "$ADVISORY" \
+            --severity "$SEVERITY" \
+            --summary "$SUMMARY"
+
       - name: Commit and push
         shell: bash
         env:
