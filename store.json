@@ -105,6 +105,20 @@
           "signed": true,
           "publishedAt": "2026-11-19",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.0.package.json"
+        },
+        {
+          "version": "0.107.80",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-03",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/0.107.80.package.json"
+        },
+        {
+          "version": "0.107.79",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-18",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/0.107.79.package.json"
         }
       ],
       "sourceUrl": "https://adguard.com/adguard-home/overview.html",
@@ -1276,7 +1290,7 @@
       }
     ]
   },
-  "catalogVersion": 40,
-  "expires": "2027-01-10T08:55:30Z",
+  "catalogVersion": 42,
+  "expires": "2027-01-10T08:56:15Z",
   "trustVersion": 3
 }
