@@ -111,6 +111,10 @@ jobs:
           SUMMARY: ${{ github.event.client_payload.security.summary }}
         run: |
           set -euo pipefail
+          if [ -z "$(git status --porcelain -- apps)" ]; then
+            echo "No release changed in this run; nothing to mark."
+            exit 0
+          fi
           node scripts/mark-security-release.mjs \
             --app "$APP" \
             --version "$VERSION" \
