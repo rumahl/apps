@@ -1948,6 +1948,34 @@
           "signed": true,
           "publishedAt": "2026-10-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.4.0.package.json"
+        },
+        {
+          "version": "12.3.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-23",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.3.0.package.json"
+        },
+        {
+          "version": "12.2.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-05",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.2.0.package.json"
+        },
+        {
+          "version": "12.1.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-15",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.1.0.package.json"
+        },
+        {
+          "version": "12.0.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-08",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.jellyfin.server/12.0.0.package.json"
         }
       ],
       "sourceUrl": "https://jellyfin.org/",
@@ -2333,7 +2361,7 @@
       }
     ]
   },
-  "catalogVersion": 56,
-  "expires": "2027-01-10T09:00:58Z",
+  "catalogVersion": 57,
+  "expires": "2027-01-10T09:01:15Z",
   "trustVersion": 3
 }
