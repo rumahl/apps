@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "service.mariadb",
+  "title": "MariaDB",
+  "summary": "Shared MySQL-compatible relational database for self-hosted apps.",
+  "description": "MariaDB is a community-developed relational database that stays compatible with MySQL tools and drivers. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MariaDB build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "11.8.10",
+  "categories": [
+    "Services"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [],
+  "featured": false,
+  "permissions": [],
+  "source": "https://mariadb.org/",
+  "releaseNotes": "MariaDB 11.8 is the recommended line. MariaDB 10.11 and 11.4 remain available as long-term lines, and 12 and 13 are offered for early adopters.",
+  "submittedBy": "rumahl",
+  "developer": "MariaDB Foundation",
+  "lineInfo": {
+    "10": {
+      "label": "MariaDB 10.11",
+      "status": "lts"
+    },
+    "11": {
+      "label": "MariaDB 11",
+      "status": "active"
+    },
+    "12": {
+      "label": "MariaDB 12",
+      "status": "active"
+    },
+    "13": {
+      "label": "MariaDB 13",
+      "status": "active"
+    }
+  }
+}

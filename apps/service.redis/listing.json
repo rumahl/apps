@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "service.redis",
+  "title": "Redis",
+  "summary": "Shared in-memory cache and queue for self-hosted apps.",
+  "description": "Redis is an in-memory key/value store used as a cache, queue and short-lived application state by many self-hosted apps. Install it once as a shared service and let apps that support sharing use their own keyspace inside it.\n\nApps that need Redis modules, a custom build or a dedicated cache container keep their own private cache and are marked as dedicated in the Store. Valkey is available as a fully open-source alternative with the same protocol.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "8.12.2",
+  "categories": [
+    "Services"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [],
+  "featured": false,
+  "permissions": [],
+  "source": "https://redis.io/",
+  "releaseNotes": "Redis 8.12 is the recommended line. Redis 7.4 remains available as the long-term line for apps that have not moved yet.",
+  "submittedBy": "rumahl",
+  "developer": "Redis Ltd.",
+  "lineInfo": {
+    "7": {
+      "label": "Redis 7.4 LTS",
+      "status": "lts"
+    },
+    "8": {
+      "label": "Redis 8",
+      "status": "active"
+    }
+  }
+}

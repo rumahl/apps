@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "publisherId": "com.rumahl",
+  "app": {
+    "appId": "service.redis",
+    "version": "8.12.2",
+    "displayName": "Redis",
+    "runtime": {
+      "kind": "container",
+      "services": [
+        {
+          "id": "cache",
+          "serviceKind": "redis",
+          "sharing": "optional",
+          "image": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "environment": [],
+          "volumes": [
+            {
+              "name": "data",
+              "path": "/data"
+            }
+          ],
+          "user": "image",
+          "readOnlyRootfs": false
+        }
+      ],
+      "entrypoints": []
+    },
+    "service": {
+      "kind": "redis",
+      "isolation": "keyspace"
+    },
+    "lifecycle": "always-on",
+    "permissions": []
+  }
+}

@@ -245,6 +245,81 @@
         "8",
         "9"
       ]
+    },
+    "service.mongodb": {
+      "source": {
+        "type": "docker-tag",
+        "repository": "docker.io/library/mongo",
+        "tagPattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "database": {
+          "repository": "docker.io/library/mongo",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false,
+      "lines": [
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "service.mariadb": {
+      "source": {
+        "type": "docker-tag",
+        "repository": "docker.io/library/mariadb",
+        "tagPattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "database": {
+          "repository": "docker.io/library/mariadb",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false,
+      "lines": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ]
+    },
+    "service.mysql": {
+      "source": {
+        "type": "docker-tag",
+        "repository": "docker.io/library/mysql",
+        "tagPattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "database": {
+          "repository": "docker.io/library/mysql",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false,
+      "lines": [
+        "8",
+        "9"
+      ]
+    },
+    "service.redis": {
+      "source": {
+        "type": "docker-tag",
+        "repository": "docker.io/library/redis",
+        "tagPattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "cache": {
+          "repository": "docker.io/library/redis",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false,
+      "lines": [
+        "7",
+        "8"
+      ]
     }
   }
 }

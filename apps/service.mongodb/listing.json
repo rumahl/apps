@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "service.mongodb",
+  "title": "MongoDB",
+  "summary": "Shared document database for self-hosted apps.",
+  "description": "MongoDB is a document database used by apps that store flexible, nested records instead of fixed tables. Install it once as a shared service and let compatible apps create their own database and credentials inside it.\n\nApps that need a specific MongoDB build, extra tooling or a pinned replica set keep their own private database container and are marked as dedicated in the Store.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "9.0.9",
+  "categories": [
+    "Services"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [],
+  "featured": false,
+  "permissions": [],
+  "source": "https://www.mongodb.com/",
+  "releaseNotes": "MongoDB 9.0 is the newest major line. MongoDB 8.0 and 7.0 remain available as maintained lines for apps that have not moved yet.",
+  "submittedBy": "rumahl",
+  "developer": "MongoDB Inc.",
+  "lineInfo": {
+    "7": {
+      "label": "MongoDB 7",
+      "status": "lts"
+    },
+    "8": {
+      "label": "MongoDB 8",
+      "status": "lts"
+    },
+    "9": {
+      "label": "MongoDB 9",
+      "status": "active"
+    }
+  }
+}

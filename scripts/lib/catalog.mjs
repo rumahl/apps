@@ -63,6 +63,8 @@ const SERVICE_KINDS = new Map([
   ["mariadb", "mariadb"],
   ["docker.io/library/mysql", "mysql"],
   ["mysql", "mysql"],
+  ["docker.io/library/mongo", "mongodb"],
+  ["mongo", "mongodb"],
   ["docker.io/library/rabbitmq", "rabbitmq"],
   ["rabbitmq", "rabbitmq"],
   ["docker.io/library/memcached", "memcached"],

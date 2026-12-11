@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "service.mysql",
+  "title": "MySQL",
+  "summary": "Shared relational database for self-hosted apps.",
+  "description": "MySQL is the relational database many self-hosted apps expect by default. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MySQL build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "9.7.4",
+  "categories": [
+    "Services"
+  ],
+  "icon": "assets/icon.png",
+  "screenshots": [],
+  "featured": false,
+  "permissions": [],
+  "source": "https://www.mysql.com/",
+  "releaseNotes": "MySQL 9.7 is the recommended innovation line. MySQL 8.4 remains available as the long-term line for apps that need it.",
+  "submittedBy": "rumahl",
+  "developer": "Oracle",
+  "lineInfo": {
+    "8": {
+      "label": "MySQL 8.4 LTS",
+      "status": "lts"
+    },
+    "9": {
+      "label": "MySQL 9",
+      "status": "active"
+    }
+  }
+}
