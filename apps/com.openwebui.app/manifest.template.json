@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "com.openwebui.app",
-    "version": "0.13.5",
+    "version": "0.14.0",
     "displayName": "Open WebUI",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "main",
-          "image": "ghcr.io/open-webui/open-webui@sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22",
+          "image": "ghcr.io/open-webui/open-webui@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10",
           "environment": [
             {
               "name": "DATA_DIR",
