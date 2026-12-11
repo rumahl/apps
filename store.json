@@ -26,6 +26,83 @@
           "signed": true,
           "publishedAt": "2026-11-18",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json"
+        },
+        {
+          "version": "3.4.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-11",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.1.package.json"
+        },
+        {
+          "version": "3.4.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.0.package.json"
+        },
+        {
+          "version": "3.3.6",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-04",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.3.6.package.json"
+        },
+        {
+          "version": "3.3.5",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.3.5.package.json"
+        },
+        {
+          "version": "3.3.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-20",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.3.4.package.json"
+        },
+        {
+          "version": "3.3.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.3.3.package.json"
+        },
+        {
+          "version": "3.3.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-08",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.3.1.package.json"
+        },
+        {
+          "version": "3.3.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.3.0.package.json"
+        },
+        {
+          "version": "3.2.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-28",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.2.4.package.json"
+        },
+        {
+          "version": "3.2.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-15",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.2.2.package.json"
+        },
+        {
+          "version": "3.2.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.2.0.package.json"
         }
       ],
       "sourceUrl": "https://immich.app/",
@@ -1325,7 +1402,7 @@
       }
     ]
   },
-  "catalogVersion": 44,
-  "expires": "2027-01-10T08:56:44Z",
+  "catalogVersion": 46,
+  "expires": "2027-01-10T08:57:41Z",
   "trustVersion": 3
 }
