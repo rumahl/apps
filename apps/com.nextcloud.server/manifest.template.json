@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "com.nextcloud.server",
-    "version": "35.0.3",
+    "version": "35.0.4",
     "displayName": "Nextcloud",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "main",
-          "image": "docker.io/library/nextcloud@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42",
+          "image": "docker.io/library/nextcloud@sha256:44580008a8e335bcaff0d0c4342e011389576b84c8593d01c1f335c158520447",
           "environment": [
             {
               "name": "SQLITE_DATABASE",

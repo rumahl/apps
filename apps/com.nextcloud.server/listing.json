@@ -6,7 +6,7 @@
   "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "35.0.3",
+  "release": "35.0.4",
   "categories": [
     "Files",
     "Productivity"
@@ -20,10 +20,11 @@
   "featured": true,
   "permissions": [],
   "source": "https://nextcloud.com/",
-  "releaseNotes": "",
+  "releaseNotes": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.4",
   "submittedBy": "rumahl",
   "developer": "Nextcloud GmbH",
   "releaseDates": {
-    "35.0.3": "2026-11-12"
+    "35.0.3": "2026-11-12",
+    "35.0.4": "2026-12-10"
   }
 }

@@ -129,10 +129,10 @@
     {
       "id": "com.nextcloud.server",
       "title": "Nextcloud",
-      "version": "35.0.3",
+      "version": "35.0.4",
       "summary": "A self-hosted productivity platform for files, calendars and contacts.",
       "description": "Nextcloud brings files, calendars, contacts and collaboration together on your own server. Share selectively, keep version history and stay in control of where your data lives.",
-      "releaseNotes": "",
+      "releaseNotes": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.4",
       "publisher": "rumahl",
       "developer": "Nextcloud GmbH",
       "developerGithub": "",
@@ -141,8 +141,15 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.3.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.4.package.json",
       "versionHistory": [
+        {
+          "version": "35.0.4",
+          "releaseNotes": "https://github.com/nextcloud-releases/server/releases/tag/v35.0.4",
+          "signed": true,
+          "publishedAt": "2026-12-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nextcloud.server/35.0.4.package.json"
+        },
         {
           "version": "35.0.3",
           "releaseNotes": "",
@@ -168,7 +175,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/library/nextcloud@sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42"
+          "image": "docker.io/library/nextcloud@sha256:44580008a8e335bcaff0d0c4342e011389576b84c8593d01c1f335c158520447"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nextcloud.server/assets/icon.png",
@@ -1241,7 +1248,7 @@
       }
     ]
   },
-  "catalogVersion": 32,
-  "expires": "2027-01-06T13:58:05Z",
+  "catalogVersion": 33,
+  "expires": "2027-01-10T08:44:30Z",
   "trustVersion": 3
 }
