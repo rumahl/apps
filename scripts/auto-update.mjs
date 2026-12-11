@@ -292,7 +292,18 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
 
   const targets = [];
   for (const release of candidates) {
-    targets.push(await planRelease(appId, entry, currentManifest, release));
+    try {
+      targets.push(await planRelease(appId, entry, currentManifest, release));
+    } catch (error) {
+      const mustResolve = history
+        && release.version === latest.version
+        && compareVersions(latest.version, currentVersion) > 0;
+      if (mustResolve) throw error;
+      console.warn(`- ${appId} ${release.version}: skipped (${error.message})`);
+    }
+  }
+  if (targets.length === 0) {
+    return {appId, currentVersion, latestVersion: latest.version, skipped: "no resolvable upstream release"};
   }
   // Backfilled history may end below the already published version. The
   // listing must stay on the newest catalog version, not on the newest file
