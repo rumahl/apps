@@ -5,7 +5,7 @@ name: Security advisories
 # for a new app release. The catalog is rebuilt and signed in the same run.
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       app:

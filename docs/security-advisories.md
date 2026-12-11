@@ -34,7 +34,7 @@ Two extra guards keep imprecise upstream data from creating false findings:
 - **Every release:** the `Upstream release` workflow refreshes the app's
   advisories before signing. A failure there is logged but does not block the
   release.
-- **Daily:** the `Security advisories` workflow runs at 04:17 UTC. It fetches
+- **Every six hours:** the `Security advisories` workflow runs at 00:17, 06:17, 12:17 and 18:17 UTC. It fetches
   every repository, rewrites only changed listings, rebuilds the catalog,
   signs it with the catalog key and pushes the result.
 - **On demand:** run the workflow manually, optionally with one app id.
