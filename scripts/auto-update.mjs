@@ -68,6 +68,7 @@ const githubApi = (process.env.RUMAHL_GITHUB_API || "https://api.github.com").re
 const dispatchToken = process.env.RUMAHL_DISPATCH_TOKEN || "";
 const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || dispatchToken;
 const dispatchRepository = process.env.RUMAHL_DISPATCH_REPOSITORY || "rumahl/apps";
+const securityFeedPath = process.env.RUMAHL_SECURITY_FEED || "/var/lib/rumahl/security-advisories.json";
 const appKeyPath = process.env.RUMAHL_APP_SIGNING_KEY || "";
 const appKeyId = process.env.RUMAHL_APP_SIGNING_KEY_ID || "rumahl-curated-2026-1";
 const catalogKeyPath = process.env.RUMAHL_CATALOG_SIGNING_KEY || "";
@@ -360,7 +361,39 @@ async function applyPlan(plan, appKey) {
   return written;
 }
 
-async function dispatchUpdate(plan, {history = false} = {}) {
+/**
+ * Reads the optional local vulnerability feed. The feed is written on the
+ * update host, never in this repository:
+ *   { "<app id>": { "advisory", "severity", "summary" } }
+ */
+async function readSecurityFeed() {
+  try {
+    const data = JSON.parse(await fs.readFile(securityFeedPath, "utf8"));
+    if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+    const feed = {};
+    for (const [appId, raw] of Object.entries(data)) {
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/.test(appId) || !raw || typeof raw !== "object" || Array.isArray(raw)) {
+        continue;
+      }
+      const advisory = typeof raw.advisory === "string" ? raw.advisory.trim().slice(0, 128) : "";
+      const severity = typeof raw.severity === "string" ? raw.severity.trim().toLowerCase() : "";
+      const summary = typeof raw.summary === "string" ? raw.summary.trim().slice(0, 500) : "";
+      if (!advisory && !severity && !summary) continue;
+      feed[appId] = {
+        ...(advisory ? {advisory} : {}),
+        ...(["critical", "high", "medium", "low"].includes(severity) ? {severity} : {}),
+        ...(summary ? {summary} : {}),
+      };
+    }
+    return feed;
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    console.warn(`security feed ignored: ${error.message}`);
+    return {};
+  }
+}
+
+async function dispatchEvent(eventType, clientPayload) {
   if (!dispatchToken) {
     throw new UpdaterError("RUMAHL_DISPATCH_TOKEN is required for --dispatch");
   }
@@ -373,15 +406,21 @@ async function dispatchUpdate(plan, {history = false} = {}) {
       "user-agent": "rumahl-apps-auto-update",
       "x-github-api-version": "2022-11-28",
     },
-    body: JSON.stringify({
-      event_type: "upstream-release",
-      client_payload: {app: plan.appId, version: plan.latestVersion, ...(history ? {history: true} : {})},
-    }),
+    body: JSON.stringify({event_type: eventType, client_payload: clientPayload}),
     signal: AbortSignal.timeout(30_000),
   });
   if (response.status !== 204) {
-    throw new UpdaterError(`repository_dispatch for ${plan.appId} returned HTTP ${response.status}`);
+    throw new UpdaterError(`${eventType} dispatch returned HTTP ${response.status}`);
   }
+}
+
+async function dispatchUpdate(plan, {history = false, security = null} = {}) {
+  await dispatchEvent("upstream-release", {
+    app: plan.appId,
+    version: plan.latestVersion,
+    ...(history ? {history: true} : {}),
+    ...(security ? {security} : {}),
+  });
   console.log(`Dispatched ${plan.appId} ${plan.latestVersion} to ${dispatchRepository}.`);
 }
 
@@ -483,7 +522,7 @@ async function main() {
     if (!plan.skipped) plans.push(plan);
   }
 
-  if (plans.length === 0) {
+  if (plans.length === 0 && !dispatch) {
     console.log("No upstream updates.");
     return;
   }
@@ -519,6 +558,30 @@ async function main() {
     await fs.writeFile(path.join(root, "compatibility-report.json"), `${JSON.stringify(report, null, 2)}\n`);
     console.error(`${rejected.length} update(s) blocked by compatibility checks; see compatibility-report.json.`);
   }
+  if (dispatch) {
+    const security = await readSecurityFeed();
+    const acceptedIds = new Set(accepted.map((plan) => plan.appId));
+    for (const plan of accepted) {
+      await dispatchUpdate(plan, {security: security[plan.appId] ?? null});
+    }
+    // A finding can arrive after the release was published. Mark the current
+    // release once, and let the listing itself remember that it was marked.
+    for (const [appId, entry] of Object.entries(security)) {
+      if (acceptedIds.has(appId) || !config.apps[appId]) continue;
+      let listing;
+      try {
+        listing = await readJson(path.join(root, "apps", appId, "listing.json"));
+      } catch {
+        continue;
+      }
+      const marked = listing.securityReleases?.[listing.release];
+      if (marked?.advisory && entry.advisory && marked.advisory === entry.advisory) continue;
+      await dispatchEvent("security-advisory", {app: appId, version: listing.release, security: entry});
+      console.log(`Dispatched security advisory for ${appId} ${listing.release} to ${dispatchRepository}.`);
+    }
+    if (rejected.length) process.exitCode = 1;
+    return;
+  }
   if (accepted.length === 0) {
     if (check) console.log("Check only; no files written.");
     process.exitCode = 1;
@@ -526,13 +589,6 @@ async function main() {
   }
   if (check) {
     console.log("Check only; no files written.");
-    if (rejected.length) process.exitCode = 1;
-    return;
-  }
-  if (dispatch) {
-    for (const plan of accepted) {
-      await dispatchUpdate(plan);
-    }
     if (rejected.length) process.exitCode = 1;
     return;
   }

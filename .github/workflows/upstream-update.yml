@@ -6,7 +6,7 @@ name: Upstream release
 # result. Signing keys never leave GitHub Actions.
 on:
   repository_dispatch:
-    types: [upstream-release]
+    types: [upstream-release, security-advisory]
   workflow_dispatch:
     inputs:
       app:
@@ -73,6 +73,7 @@ jobs:
           fi
 
       - name: Write signing keys
+        if: ${{ github.event.action != 'security-advisory' }}
         shell: bash
         env:
           CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
@@ -88,6 +89,7 @@ jobs:
           printf '%s' "$CATALOG_SIGNING_KEY" > "$RUNNER_TEMP/catalog.pem"
 
       - name: Resolve, check and sign the update
+        if: ${{ github.event.action != 'security-advisory' }}
         shell: bash
         env:
           GITHUB_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
@@ -111,7 +113,7 @@ jobs:
           SUMMARY: ${{ github.event.client_payload.security.summary }}
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- apps)" ]; then
+          if [ "${{ github.event.action }}" != "security-advisory" ] && [ -z "$(git status --porcelain -- apps)" ]; then
             echo "No release changed in this run; nothing to mark."
             exit 0
           fi
