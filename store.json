@@ -1330,6 +1330,13 @@
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.12.2.package.json"
         },
         {
+          "version": "2026.12.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-12-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.12.1.package.json"
+        },
+        {
           "version": "2026.12.0",
           "releaseNotes": "",
           "signed": true,
@@ -1342,6 +1349,125 @@
           "signed": true,
           "publishedAt": "2026-11-23",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.3.package.json"
+        },
+        {
+          "version": "2026.11.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-16",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.2.package.json"
+        },
+        {
+          "version": "2026.11.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-09",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.1.package.json"
+        },
+        {
+          "version": "2026.11.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-04",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.11.0.package.json"
+        },
+        {
+          "version": "2026.10.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.10.4.package.json"
+        },
+        {
+          "version": "2026.10.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-23",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.10.3.package.json"
+        },
+        {
+          "version": "2026.10.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-16",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.10.2.package.json"
+        },
+        {
+          "version": "2026.10.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.10.1.package.json"
+        },
+        {
+          "version": "2026.10.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.10.0.package.json"
+        },
+        {
+          "version": "2026.9.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-27",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.9.4.package.json"
+        },
+        {
+          "version": "2026.9.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-18",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.9.3.package.json"
+        },
+        {
+          "version": "2026.9.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-11",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.9.2.package.json"
+        },
+        {
+          "version": "2026.9.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-05",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.9.1.package.json"
+        },
+        {
+          "version": "2026.9.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-02",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.9.0.package.json"
+        },
+        {
+          "version": "2026.8.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.8.3.package.json"
+        },
+        {
+          "version": "2026.8.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.8.2.package.json"
+        },
+        {
+          "version": "2026.8.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.8.1.package.json"
+        },
+        {
+          "version": "2026.8.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-05",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.home-assistant.app/2026.8.0.package.json"
         }
       ],
       "sourceUrl": "https://www.home-assistant.io/",
@@ -2039,7 +2165,7 @@
       }
     ]
   },
-  "catalogVersion": 51,
-  "expires": "2027-01-10T08:59:20Z",
+  "catalogVersion": 52,
+  "expires": "2027-01-10T08:59:38Z",
   "trustVersion": 3
 }
