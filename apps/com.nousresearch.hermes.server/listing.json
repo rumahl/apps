@@ -95,7 +95,18 @@
     "1.0.2": {
       "advisory": "CVE-2026-140252",
       "severity": "high",
-      "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar"
+      "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive."
     }
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-140252",
+      "severity": "high",
+      "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
+      "introduced": "0.0.0",
+      "fixed": "1.0.2",
+      "publishedAt": "2026-12-11",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
+    }
+  ]
 }

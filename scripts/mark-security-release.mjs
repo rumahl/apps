@@ -65,5 +65,29 @@ const securityReleases = {
     ...(summary ? {summary} : {}),
   },
 };
-await fs.writeFile(listingPath, `${JSON.stringify({...listing, securityReleases}, null, 2)}\n`);
+
+// The feed reports an advisory for the installed release and the updater
+// publishes the release that fixes it. Older published versions stay
+// installable, so record the range too: every earlier version is affected
+// until this fix is installed.
+let securityAdvisories = Array.isArray(listing.securityAdvisories) ? listing.securityAdvisories : [];
+if (advisory && summary) {
+  securityAdvisories = [
+    ...securityAdvisories.filter((entry) => !entry || entry.id !== advisory),
+    {
+      id: advisory,
+      severity: severity || "medium",
+      summary,
+      introduced: "0.0.0",
+      fixed: version,
+      publishedAt: new Date().toISOString().slice(0, 10),
+      ...(advisory.startsWith("CVE-")
+        ? {url: `https://nvd.nist.gov/vuln/detail/${advisory}`}
+        : advisory.startsWith("GHSA-")
+          ? {url: `https://github.com/advisories/${advisory}`}
+          : {}),
+    },
+  ];
+}
+await fs.writeFile(listingPath, `${JSON.stringify({...listing, securityReleases, ...(securityAdvisories.length ? {securityAdvisories} : {})}, null, 2)}\n`);
 console.log(`Marked ${appId} ${version} as a security release${advisory ? ` (${advisory})` : ""}.`);
