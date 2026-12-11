@@ -21,12 +21,18 @@
   "source": "https://linkding.link/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Sascha Ißbrücker",
+  "developer": "Sascha I\u00dfbr\u00fccker",
   "license": "MIT",
   "releaseDates": {
     "1.47.0": "2026-09-13",
     "1.46.0": "2026-08-09",
     "1.46.1": "2026-08-14",
     "1.46.2": "2026-08-18"
-  }
+  },
+  "searchTags": [
+    "Bookmarks",
+    "Read Later",
+    "Links",
+    "Search"
+  ]
 }

@@ -525,6 +525,24 @@ const CHANNEL_ID = /^[a-z][a-z0-9-]{0,31}$/;
 const LINE_STATUS = new Set(["active", "lts", "deprecated", "eol"]);
 const SECURITY_SEVERITIES = new Set(["critical", "high", "medium", "low"]);
 
+/** Free-form search tags; the store index and the OS app directory use them. */
+function searchTags(value, file) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 16) {
+    throw new ValidationError(file, "searchTags must contain at most 16 entries");
+  }
+  const tags = [];
+  const seen = new Set();
+  for (const [index, raw] of value.entries()) {
+    const tag = text(raw, `${file}:searchTags[${index}]`, 48);
+    const key = tag.toLocaleLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tags.push(tag);
+  }
+  return tags;
+}
+
 /**
  * Default maintenance line for a version. Calendar versions such as
  * `2026.12.2` share the `2026.12` line; everything else uses the major number.
@@ -670,6 +688,7 @@ function commonListing(value, file, kind) {
     description,
     release,
     categories: normalizedCategories,
+    searchTags: searchTags(value.searchTags, file),
     permissions: normalizedPermissions,
     featured: boolean(value.featured, `${file}:featured`),
     fullAccess: boolean(value.fullAccess, `${file}:fullAccess`),
@@ -1156,6 +1175,7 @@ async function loadShowcase(root, rawBaseUrl) {
       sourceUrl,
       packageUrl: sourceUrl,
       categories,
+      searchTags: searchTags(value.searchTags, file),
       permissions,
       featured: boolean(value.featured, `${file}:apps[${index}].featured`),
       fullAccess: boolean(value.fullAccess, `${file}:apps[${index}].fullAccess`),
@@ -1215,6 +1235,7 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     })),
     sourceUrl: app.source || null,
     categories: app.categories,
+    searchTags: app.searchTags,
     rating: app.rating,
     downloads: app.downloads,
     featured: app.featured,

@@ -150,7 +150,7 @@
       "version": "1.47.0",
       "summary": "Save, tag and find your bookmarks on your own server.",
       "description": "Keep bookmarks in one searchable library across browsers. Add notes or tags, mark links to read later and import an existing HTML bookmark export. A browser extension or bookmarklet lets you save a page without switching to the web app first.",
-      "publisher": "Sascha Ißbrücker",
+      "publisher": "Sascha I\u00dfbr\u00fccker",
       "sourceUrl": "https://linkding.link/",
       "categories": [
         "Productivity",
@@ -169,7 +169,7 @@
       ],
       "submittedBy": "rumahl",
       "status": "public",
-      "developer": "Sascha Ißbrücker",
+      "developer": "Sascha I\u00dfbr\u00fccker",
       "signed": false,
       "curatedBy": "rumahl",
       "availableAt": null,
@@ -233,6 +233,42 @@
       "curatedBy": "rumahl",
       "availableAt": null,
       "availabilityNote": "Release date to be announced"
+    },
+    {
+      "id": "com.rumahl.linux-runtime",
+      "title": "rumahl Linux Runtime",
+      "version": "1.0.0",
+      "summary": "The system runtime that runs container apps with native windows, audio and input.",
+      "description": "The rumahl Linux Runtime is the system layer behind container apps. It starts isolated app sessions and connects them to the shell. The rumahl Display Engine, our Selkies fork, streams display, audio and input; clipboard, file transfer, microphone, camera and printing start disabled.",
+      "publisher": "rumahl",
+      "sourceUrl": "https://github.com/rumahl/rumahl",
+      "categories": [
+        "System"
+      ],
+      "searchTags": [
+        "Runtime",
+        "Linux",
+        "Container Runtime",
+        "Display Engine",
+        "Streaming",
+        "System"
+      ],
+      "icon": "showcase/rumahl-linux-runtime/icon.png",
+      "featured": false,
+      "runtime": "native",
+      "lifecycle": "always-on",
+      "releaseNotes": "In development. The runtime is not published as a signed system app yet.",
+      "permissions": [],
+      "fullAccess": false,
+      "screenshots": [],
+      "submittedBy": "rumahl",
+      "status": "in-development",
+      "developer": "rumahl",
+      "developerGithub": "rumahl",
+      "signed": false,
+      "curatedBy": "rumahl",
+      "availableAt": null,
+      "availabilityNote": "In development"
     }
   ]
 }

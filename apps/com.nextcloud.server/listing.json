@@ -52,5 +52,12 @@
       "status": "lts",
       "until": "2027-06-30"
     }
-  }
+  },
+  "searchTags": [
+    "Files",
+    "Sync",
+    "Calendar",
+    "Contacts",
+    "Collaboration"
+  ]
 }
