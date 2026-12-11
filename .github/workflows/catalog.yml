@@ -93,21 +93,26 @@ jobs:
             exit 0
           fi
           git commit -m "chore(catalog): regenerate [skip catalog]"
-          # A pull request merge can land while the catalog is building. Rebase
-          # and rebuild before retrying instead of failing the run.
+          # Another commit can land while the catalog is building. Replay the
+          # generated files on the latest main, rebuild and sign before every
+          # push instead of failing on a generated-file conflict.
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then
-              echo "### Catalog" >> "$GITHUB_STEP_SUMMARY"
-              echo "Regenerated and committed." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase -X ours origin/main; then
+              git rebase --abort || true
+              echo "::error::Could not replay the catalog on main." >&2
+              exit 1
+            fi
             node scripts/build.mjs
             node scripts/sign-catalog.mjs --key "$RUNNER_TEMP/catalog.pem" --key-id rumahl-catalog-2026-1
             git add store.json store.sig.json packages theme-packages
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
+            fi
+            if git push origin HEAD:main; then
+              echo "### Catalog" >> "$GITHUB_STEP_SUMMARY"
+              echo "Regenerated and committed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
             fi
             sleep 5
           done
