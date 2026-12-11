@@ -4703,6 +4703,499 @@
       "screenshots": []
     },
     {
+      "id": "service.redis",
+      "title": "Redis",
+      "version": "8.12.2",
+      "summary": "Shared in-memory cache and queue for self-hosted apps.",
+      "description": "Redis is an in-memory key/value store used as a cache, queue and short-lived application state by many self-hosted apps. Install it once as a shared service and let apps that support sharing use their own keyspace inside it.\n\nApps that need Redis modules, a custom build or a dedicated cache container keep their own private cache and are marked as dedicated in the Store. Valkey is available as a fully open-source alternative with the same protocol.",
+      "releaseNotes": "Redis 8.12 is the recommended line. Redis 7.4 remains available as the long-term line for apps that have not moved yet.",
+      "publisher": "rumahl",
+      "developer": "Redis Ltd.",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.12.2.package.json",
+      "versionHistory": [
+        {
+          "version": "8.12.2",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "Redis 8.12 is the recommended line. Redis 7.4 remains available as the long-term line for apps that have not moved yet.",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.12.2.package.json"
+        },
+        {
+          "version": "8.12.1",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.12.1.package.json"
+        },
+        {
+          "version": "8.12.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.12.0.package.json"
+        },
+        {
+          "version": "8.10.5",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.10.5.package.json"
+        },
+        {
+          "version": "8.10.4",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.10.4.package.json"
+        },
+        {
+          "version": "8.10.3",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.10.3.package.json"
+        },
+        {
+          "version": "8.10.2",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.10.2.package.json"
+        },
+        {
+          "version": "8.10.1",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.10.1.package.json"
+        },
+        {
+          "version": "8.10.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.10.0.package.json"
+        },
+        {
+          "version": "8.8.6",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.6.package.json"
+        },
+        {
+          "version": "8.8.5",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.5.package.json"
+        },
+        {
+          "version": "8.8.4",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.4.package.json"
+        },
+        {
+          "version": "8.8.3",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.3.package.json"
+        },
+        {
+          "version": "8.8.2",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.2.package.json"
+        },
+        {
+          "version": "8.8.1",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.1.package.json"
+        },
+        {
+          "version": "8.8.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.8.0.package.json"
+        },
+        {
+          "version": "8.6.10",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.10.package.json"
+        },
+        {
+          "version": "8.6.9",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.9.package.json"
+        },
+        {
+          "version": "8.6.8",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.8.package.json"
+        },
+        {
+          "version": "8.6.7",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.7.package.json"
+        },
+        {
+          "version": "8.6.6",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.6.package.json"
+        },
+        {
+          "version": "8.6.5",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.5.package.json"
+        },
+        {
+          "version": "8.6.4",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.4.package.json"
+        },
+        {
+          "version": "8.6.3",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.3.package.json"
+        },
+        {
+          "version": "8.6.2",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.6.2.package.json"
+        },
+        {
+          "version": "8.4.10",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.10.package.json"
+        },
+        {
+          "version": "8.4.9",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.9.package.json"
+        },
+        {
+          "version": "8.4.8",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.8.package.json"
+        },
+        {
+          "version": "8.4.7",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.7.package.json"
+        },
+        {
+          "version": "8.4.6",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.6.package.json"
+        },
+        {
+          "version": "8.4.5",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.5.package.json"
+        },
+        {
+          "version": "8.4.4",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.4.package.json"
+        },
+        {
+          "version": "8.4.3",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.3.package.json"
+        },
+        {
+          "version": "8.4.2",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.4.2.package.json"
+        },
+        {
+          "version": "8.2.13",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.13.package.json"
+        },
+        {
+          "version": "8.2.12",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.12.package.json"
+        },
+        {
+          "version": "8.2.11",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.11.package.json"
+        },
+        {
+          "version": "8.2.10",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.10.package.json"
+        },
+        {
+          "version": "8.2.9",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.9.package.json"
+        },
+        {
+          "version": "8.2.8",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.8.package.json"
+        },
+        {
+          "version": "8.2.7",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.7.package.json"
+        },
+        {
+          "version": "8.2.6",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.6.package.json"
+        },
+        {
+          "version": "8.2.5",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.2.5.package.json"
+        },
+        {
+          "version": "8.0.6",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.0.6.package.json"
+        },
+        {
+          "version": "7.4.12",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.12.package.json"
+        },
+        {
+          "version": "7.4.11",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.11.package.json"
+        },
+        {
+          "version": "7.4.10",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.10.package.json"
+        },
+        {
+          "version": "7.4.9",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.9.package.json"
+        },
+        {
+          "version": "7.4.8",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.8.package.json"
+        },
+        {
+          "version": "7.2.17",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.2.17.package.json"
+        },
+        {
+          "version": "7.2.16",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.2.16.package.json"
+        },
+        {
+          "version": "7.2.15",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.2.15.package.json"
+        },
+        {
+          "version": "7.2.14",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.2.14.package.json"
+        }
+      ],
+      "releaseLines": [
+        {
+          "id": "8",
+          "label": "Redis 8",
+          "channel": "stable",
+          "version": "8.12.2",
+          "status": "active",
+          "maintained": true,
+          "recommended": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/8.12.2.package.json"
+        },
+        {
+          "id": "7",
+          "label": "Redis 7.4 LTS",
+          "channel": "stable",
+          "version": "7.4.12",
+          "status": "lts",
+          "maintained": true,
+          "recommended": false,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.12.package.json"
+        }
+      ],
+      "sourceUrl": "https://redis.io/",
+      "categories": [
+        "Services"
+      ],
+      "searchTags": [],
+      "securityAdvisories": [],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "system": "service",
+      "services": [
+        {
+          "id": "cache",
+          "image": "docker.io/library/redis@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+          "kind": "redis",
+          "shareable": true
+        }
+      ],
+      "service": {
+        "kind": "redis",
+        "isolation": "keyspace"
+      },
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.redis/assets/icon.png",
+      "screenshots": []
+    },
+    {
       "id": "service.valkey",
       "title": "Valkey",
       "version": "9.2.2",
@@ -6172,7 +6665,7 @@
       }
     ]
   },
-  "catalogVersion": 99,
-  "expires": "2027-01-10T13:52:50Z",
+  "catalogVersion": 100,
+  "expires": "2027-01-10T13:53:09Z",
   "trustVersion": 3
 }
