@@ -329,7 +329,8 @@ database, or `keyspace` for a cache that gives each app its own namespace.
 Service apps have no HTTP entrypoint, are always on and appear in the Store as
 regular, installable listings. Their files live under `apps/service.<kind>/`
 and follow the same release, signature and version-history rules as other
-apps. The catalog exposes the provider block as `service` and the per-service
+apps. Add them to `upstream.json` like any app; the default configuration
+tracks PostgreSQL on its current major and Valkey releases automatically. The catalog exposes the provider block as `service` and the per-service
 kind/shareability as `kind` and `shareable`, so the storefront can show which
 containers can be shared.
 
