@@ -3162,9 +3162,10 @@
           "version": "9.2.1",
           "line": "9",
           "channel": "stable",
-          "releaseNotes": "",
+          "releaseNotes": "Valkey 9.2.1  -  Released Wed 25 November 2026\n----------------------------------------------\n\nUpgrade urgency MODERATE: Program an upgrade of the server, but it's not urgent.\n\n### Bug Fixes\n* Restore pre-9.2 TLS loading so the server no longer refuses to start or apply TLS configuration when a loaded certificate, such as an expired root left in a `tls-ca-cert-file` bundle, is outside its validity period by @madolson (#5550)\n* Fix a server crash when `PHGET` reads a large path hash while a forkless save is running by @madolson (#5112)\n* Fix a double mutex unlock, which is undefined behavior, when reducing the number of IO threads at runtime by @sarthakaggarwal97 (#5366)\n* Fix dual-channel replication so a replica aborts and resyncs when the primary link breaks while it applies its local buffer, instead of reporting a successful sync on a dead link by @shohamazon (#5417)\n* Fix IO threads resending already-written data to a client that is being closed, which could make a replica dropped for exceeding `client-output-buffer-limit` fail with a protocol error by @dgershko (#5468)\n* Fix `COMMAND GETKEYS EXEC` returning wrong keys and possibly crashing the server when given more than 256 conditions by @madolson (#4712)\n* Fix an uninitialized memory read in `ValkeyModule_CloseKey` when a module changes the type of an open key through `ValkeyModule_Call` by @Baraa-Hasheesh (#5358)\n* Fix a use-after-free that could crash a cluster node receiving a cluster bus forgotten-node extension in which the sender names itself by @roshkhatri (#4675)\n* Fix cluster nodes adopting stale replica claims that form a replication cycle in their cluster view, which could trigger an assertion crash in builds with debug assertions by @Baraa-Hasheesh (#5452)\n* Fix a possible assertion crash with IO threads when more data arrives for a client that has a partially received command and is pending close by @aradz44 (#3245)\n\n**Full Changelog**: https://github.com/valkey-io/valkey/compare/9.2.0...9.2.1",
           "signed": true,
           "publishedAt": "2026-12-05",
+          "releaseNotesUrl": "https://github.com/valkey-io/valkey/releases/tag/9.2.1",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/9.2.1.package.json"
         },
         {
@@ -3732,7 +3733,7 @@
       }
     ]
   },
-  "catalogVersion": 74,
-  "expires": "2027-01-10T10:27:18Z",
+  "catalogVersion": 76,
+  "expires": "2027-01-10T10:29:01Z",
   "trustVersion": 3
 }
