@@ -1,0 +1,146 @@
+name: Security advisories
+
+# Keeps advisory ranges in sync with the upstream repositories. A corrected
+# range (for example narrowing CVE-2026-125941 to 8.1.0) lands without waiting
+# for a new app release. The catalog is rebuilt and signed in the same run.
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'Only this app id (optional)'
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: security-advisories
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APP: ${{ github.event.inputs.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Mint the bot identity
+        id: bot
+        uses: ./.github/actions/bot-token
+        with:
+          app-id: ${{ vars.CATALOG_BOT_APP_ID || secrets.CATALOG_BOT_APP_ID || vars.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.CATALOG_BOT_PRIVATE_KEY || secrets.RELEASE_BOT_PRIVATE_KEY }}
+          owner: rumahl
+          repositories: apps
+
+      - name: Use the bot identity
+        env:
+          TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ steps.bot.outputs.login }}
+          EMAIL: ${{ steps.bot.outputs.email }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "$LOGIN"
+          git config user.email "$EMAIL"
+          git remote set-url origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sync advisory ranges from GitHub
+        env:
+          GITHUB_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "${APP:-}" ]; then
+            node scripts/sync-security-advisories.mjs --app "$APP"
+          else
+            node scripts/sync-security-advisories.mjs
+          fi
+
+      - name: Stop when nothing changed
+        id: changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- apps)" ]; then
+            echo "No advisory changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Write the catalog signing key
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CATALOG_SIGNING_KEY" ]; then
+            echo "::error::CATALOG_SIGNING_KEY is required."
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$CATALOG_SIGNING_KEY" > "$RUNNER_TEMP/catalog.pem"
+
+      - name: Rebuild and sign the catalog
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        env:
+          RUMAHL_CATALOG_SIGNING_KEY: ${{ runner.temp }}/catalog.pem
+          RUMAHL_CATALOG_SIGNING_KEY_ID: rumahl-catalog-2026-1
+        run: |
+          set -euo pipefail
+          node scripts/validate.mjs
+          node scripts/build.mjs
+          node scripts/sign-catalog.mjs --key "$RUMAHL_CATALOG_SIGNING_KEY" --key-id "$RUMAHL_CATALOG_SIGNING_KEY_ID"
+          node scripts/validate.mjs
+          node scripts/verify-catalog.mjs
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        env:
+          RUMAHL_CATALOG_SIGNING_KEY: ${{ runner.temp }}/catalog.pem
+          RUMAHL_CATALOG_SIGNING_KEY_ID: rumahl-catalog-2026-1
+        run: |
+          set -euo pipefail
+          git add apps store.json store.sig.json packages theme-packages
+          git commit -m "chore(security): sync advisory ranges [skip catalog]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase -X ours origin/main; then
+              git rebase --abort || true
+              echo "::error::Could not replay the advisory sync on main."
+              exit 1
+            fi
+            node scripts/build.mjs
+            node scripts/sign-catalog.mjs --key "$RUMAHL_CATALOG_SIGNING_KEY" --key-id "$RUMAHL_CATALOG_SIGNING_KEY_ID"
+            node scripts/validate.mjs
+            git add apps store.json store.sig.json packages theme-packages
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Pushing the advisory sync failed after three attempts."
+          exit 1
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/catalog.pem"

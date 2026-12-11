@@ -70,5 +70,199 @@
     "3.2.4": "https://github.com/immich-app/immich/releases/tag/v3.2.4",
     "3.2.2": "https://github.com/immich-app/immich/releases/tag/v3.2.2",
     "3.2.0": "https://github.com/immich-app/immich/releases/tag/v3.2.0"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "GHSA-6jjx-fxr3-8vf2",
+      "severity": "medium",
+      "summary": "Cross-owner metadata write via POST /duplicates/resolve",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-6jjx-fxr3-8vf2"
+    },
+    {
+      "id": "GHSA-7j23-rprg-3g5q",
+      "severity": "high",
+      "summary": "Attacker-chosen OAuth `state` cookie allows forced account linking and takeover of any account (bypasses the CVE-2025-43856 fix)",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-7j23-rprg-3g5q"
+    },
+    {
+      "id": "GHSA-9g87-8gwq-4xqp",
+      "severity": "medium",
+      "summary": "Shared-link upload runs as the link owner, so the livePhotoVideoId owner check can never fail",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-9g87-8gwq-4xqp"
+    },
+    {
+      "id": "GHSA-c9h4-ccvj-j2h2",
+      "severity": "medium",
+      "summary": "Unbounded motion-photo offset causes memory and disk exhaustion",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-c9h4-ccvj-j2h2"
+    },
+    {
+      "id": "GHSA-gjj9-fvfp-jw63",
+      "severity": "medium",
+      "summary": "Shared link \"Show metadata\" is not applied to POST /search/metadata, leaking EXIF and GPS",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-gjj9-fvfp-jw63"
+    },
+    {
+      "id": "GHSA-j722-3hvf-c9vr",
+      "severity": "medium",
+      "summary": "Immich partner reads archived timeline metadata",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-j722-3hvf-c9vr"
+    },
+    {
+      "id": "GHSA-jrj8-j4f9-9v85",
+      "severity": "medium",
+      "summary": "Album Owner Information Disclosure via Shared Links",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-jrj8-j4f9-9v85"
+    },
+    {
+      "id": "GHSA-qcp2-7vph-gq64",
+      "severity": "medium",
+      "summary": "Read-scoped API keys can reset cluster-group people data",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-qcp2-7vph-gq64"
+    },
+    {
+      "id": "GHSA-rq4j-mp2m-85qp",
+      "severity": "medium",
+      "summary": "Shared-link archive downloads can bypass edited-asset enforcement and include original files",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-rq4j-mp2m-85qp"
+    },
+    {
+      "id": "GHSA-v7v2-63g5-gwf7",
+      "severity": "medium",
+      "summary": "Partner can read the sharer's Locked Folder metadata when a search request omits visibility",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-v7v2-63g5-gwf7"
+    },
+    {
+      "id": "GHSA-v94m-9pp2-pm59",
+      "severity": "medium",
+      "summary": "Email HTML injection",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-v94m-9pp2-pm59"
+    },
+    {
+      "id": "GHSA-wjrq-m9hw-r4vq",
+      "severity": "low",
+      "summary": "Stored XSS via SVG Asset",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-wjrq-m9hw-r4vq"
+    },
+    {
+      "id": "GHSA-wp5v-5wj6-j2fh",
+      "severity": "medium",
+      "summary": "Arbitrary File Read via Symlink Following in External Library Import",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-wp5v-5wj6-j2fh"
+    },
+    {
+      "id": "GHSA-wwfq-95jq-3m3c",
+      "severity": "medium",
+      "summary": "Path Traversal via Improper Prefix Check in Storage Template Engine (unsanitized EXIF Make/Model/LensModel)",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-wwfq-95jq-3m3c"
+    },
+    {
+      "id": "GHSA-xm8q-2hq2-gpxg",
+      "severity": "low",
+      "summary": "A share link with uploads disabled can test whether the owner has a given file",
+      "introduced": "0.0.0",
+      "fixed": "3.4.0",
+      "vulnerableRanges": [
+        "<= v3.3.6"
+      ],
+      "publishedAt": "2026-11-10",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-xm8q-2hq2-gpxg"
+    },
+    {
+      "id": "CVE-2026-105764",
+      "severity": "high",
+      "summary": "Authenticated SVG upload reaches ImageMagick coders and enables RCE",
+      "introduced": "0.0.0",
+      "fixed": "3.2.4",
+      "vulnerableRanges": [
+        "v3.2.2"
+      ],
+      "publishedAt": "2026-09-28",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-q89f-h332-8q2h"
+    }
+  ]
 }

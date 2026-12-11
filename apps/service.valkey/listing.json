@@ -108,9 +108,12 @@
     {
       "id": "CVE-2026-125939",
       "severity": "high",
-      "summary": "Script debugger use-after-free when the enabling client disconnects.",
-      "introduced": "0.0.0",
+      "summary": "Use-after-free of a freed client connection in the script debugger",
+      "introduced": "7.2.4",
       "fixed": "7.2.17",
+      "vulnerableRanges": [
+        ">= 7.2.4, <= 9.2.0-rc2"
+      ],
       "fixedIn": [
         "8.0.14",
         "8.1.13",
@@ -118,106 +121,193 @@
         "9.1.5",
         "9.2.2"
       ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125939"
-    },
-    {
-      "id": "CVE-2026-125944",
-      "severity": "high",
-      "summary": "Sentinel hello messages disclose the primary password and can redirect monitoring to an attacker address.",
-      "introduced": "0.0.0",
-      "fixed": "7.2.17",
-      "fixedIn": [
-        "8.0.14",
-        "8.1.13",
-        "9.0.9",
-        "9.1.5",
-        "9.2.2"
-      ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125944"
-    },
-    {
-      "id": "CVE-2026-125945",
-      "severity": "high",
-      "summary": "Sentinel configuration injection through a newline in a hello hostname.",
-      "introduced": "0.0.0",
-      "fixed": "7.2.17",
-      "fixedIn": [
-        "8.0.14",
-        "8.1.13",
-        "9.0.9",
-        "9.1.5",
-        "9.2.2"
-      ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125945"
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-p238-8569-w725"
     },
     {
       "id": "CVE-2026-125940",
       "severity": "high",
-      "summary": "Use-after-free when RESTORE loads a hash with a duplicate expired field.",
+      "summary": "Use-after-free via RESTORE of a hash with a duplicate expired field",
       "introduced": "9.0.0",
-      "fixed": "9.2.2",
-      "fixedIn": [
-        "9.0.9",
-        "9.1.5"
+      "fixed": "9.0.9",
+      "vulnerableRanges": [
+        ">= 9.0.0, <= 9.2.0-rc2"
       ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125940"
+      "fixedIn": [
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-v7j2-rvg8-x4j5"
     },
     {
       "id": "CVE-2026-125941",
-      "severity": "critical",
-      "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
+      "severity": "high",
+      "summary": "Heap buffer overflow in the argument splitter on tokens over 4 GiB, reachable through FUNCTION RESTORE",
       "introduced": "8.1.0",
-      "fixed": "9.2.2",
-      "fixedIn": [
-        "8.1.13",
-        "9.0.9",
-        "9.1.5"
+      "fixed": "8.1.13",
+      "vulnerableRanges": [
+        ">= 8.1.0, <= 9.2.0-rc2"
       ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
+      "fixedIn": [
+        "9.0.9",
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-7vjv-4h8c-pg64"
     },
     {
       "id": "CVE-2026-125943",
-      "severity": "critical",
-      "summary": "Heap buffer overflow in the script debugger print command after a failed eval.",
-      "introduced": "9.0.0",
-      "fixed": "9.2.2",
-      "fixedIn": [
-        "9.0.9",
-        "9.1.5"
+      "severity": "high",
+      "summary": "Heap buffer overflow in the script debugger's print command after failed eval",
+      "introduced": "9.1.0",
+      "fixed": "9.1.5",
+      "vulnerableRanges": [
+        ">= 9.1.0, <= 9.2.0-rc2"
       ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125943"
+      "fixedIn": [
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-wf58-8gqv-r8gc"
+    },
+    {
+      "id": "CVE-2026-125944",
+      "severity": "high",
+      "summary": "Sentinel hello message discloses the primary's password and redirects monitoring to an attacker address",
+      "introduced": "7.2.4",
+      "fixed": "7.2.17",
+      "vulnerableRanges": [
+        ">= 7.2.4, <= 9.2.0-rc2"
+      ],
+      "fixedIn": [
+        "8.0.14",
+        "8.1.13",
+        "9.0.9",
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-qmf5-f772-56r5"
+    },
+    {
+      "id": "CVE-2026-125945",
+      "severity": "high",
+      "summary": "Sentinel configuration injection through a newline in the hello hostname",
+      "introduced": "7.2.4",
+      "fixed": "7.2.17",
+      "vulnerableRanges": [
+        ">= 7.2.4, <= 9.2.0-rc2"
+      ],
+      "fixedIn": [
+        "8.0.14",
+        "8.1.13",
+        "9.0.9",
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-3w5p-w7w2-4553"
     },
     {
       "id": "CVE-2026-125946",
-      "severity": "critical",
-      "summary": "Integer overflow in the HSETEX field count leaks memory and corrupts the propagation vector.",
-      "introduced": "9.0.0",
-      "fixed": "9.2.2",
-      "fixedIn": [
-        "9.0.9",
-        "9.1.5"
+      "severity": "high",
+      "summary": "Integer overflow in the HSETEX field count leaks memory and corrupts the propagation vector",
+      "introduced": "9.0.2",
+      "fixed": "9.0.9",
+      "vulnerableRanges": [
+        ">= 9.0.2, <= 9.2.0-rc2"
       ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125946"
+      "fixedIn": [
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-5743-mfmx-4p8g"
     },
     {
       "id": "CVE-2026-125947",
       "severity": "high",
-      "summary": "Use-after-free of the running Lua state when a function calls CLUSTER REPLICATE NO ONE.",
+      "summary": "Use-after-free of the running Lua state when a function calls CLUSTER REPLICATE NO ONE",
       "introduced": "9.0.0",
-      "fixed": "9.2.2",
-      "fixedIn": [
-        "9.0.9",
-        "9.1.5"
+      "fixed": "9.0.9",
+      "vulnerableRanges": [
+        ">= 9.0.0, <= 9.2.0-rc2"
       ],
-      "publishedAt": "2026-12-09",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125947"
+      "fixedIn": [
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-08",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-3cf8-frp8-89wv"
+    },
+    {
+      "id": "CVE-2026-130822",
+      "severity": "high",
+      "summary": "Use-after-free when client eviction frees the client whose command is still executing",
+      "introduced": "0.0.0",
+      "fixed": "7.2.16",
+      "vulnerableRanges": [
+        "<= 9.2.0-rc2, <= 9.1.3, <= 9.0.7, <= 8.1.11, <= 8.0.12, <= 7.2.15"
+      ],
+      "fixedIn": [
+        "8.0.13",
+        "8.1.12",
+        "9.0.8",
+        "9.1.4",
+        "9.2.0"
+      ],
+      "publishedAt": "2026-11-19",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-3885-pq5f-788j"
+    },
+    {
+      "id": "CVE-2026-136156",
+      "severity": "high",
+      "summary": "Integer truncation in Valkey cluster publish message construction causes a heap buffer overflow",
+      "introduced": "0.0.0",
+      "fixed": "7.2.15",
+      "vulnerableRanges": [
+        "<= 9.2.0-rc1, <= 9.1.2, <= 9.0.6, <= 8.1.10, <= 8.0.11, <= 7.2.14"
+      ],
+      "fixedIn": [
+        "8.0.12",
+        "8.1.11",
+        "9.0.7",
+        "9.1.3",
+        "9.2.0"
+      ],
+      "publishedAt": "2026-10-26",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-f4q9-j22m-xqq9"
+    },
+    {
+      "id": "CVE-2026-136155",
+      "severity": "high",
+      "summary": "Unauthenticated use-after-free of the Lua interpreter state in Valkey (script debugger command cache)",
+      "introduced": "0.0.0",
+      "fixed": "9.1.2",
+      "vulnerableRanges": [
+        "<=9.1.1"
+      ],
+      "publishedAt": "2026-08-31",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-fq2f-crmw-q97r"
+    },
+    {
+      "id": "CVE-2026-136157",
+      "severity": "high",
+      "summary": "Use-after-free in the RDMA pending-data handler when a client",
+      "introduced": "0.0.0",
+      "fixed": "8.0.11",
+      "vulnerableRanges": [
+        "<= 9.1.1, <= 9.0.5, <= 8.1.9, <= 8.0.10"
+      ],
+      "fixedIn": [
+        "8.1.10",
+        "9.0.6",
+        "9.1.2"
+      ],
+      "publishedAt": "2026-08-31",
+      "url": "https://github.com/valkey-io/valkey/security/advisories/GHSA-jcj7-v34w-v9vv"
     }
   ]
 }

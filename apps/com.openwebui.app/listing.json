@@ -85,5 +85,259 @@
     "0.11.3": "https://github.com/open-webui/open-webui/releases/tag/v0.11.3",
     "0.11.2": "https://github.com/open-webui/open-webui/releases/tag/v0.11.2",
     "0.11.1": "https://github.com/open-webui/open-webui/releases/tag/v0.11.1"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-140117",
+      "severity": "medium",
+      "summary": "Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
+      "introduced": "0.1.124",
+      "fixed": "0.12.0",
+      "vulnerableRanges": [
+        ">= 0.1.124, < 0.12.0"
+      ],
+      "publishedAt": "2026-12-01",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vmv4-587g-282m"
+    },
+    {
+      "id": "GHSA-3vvh-g22g-jq6r",
+      "severity": "medium",
+      "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
+      "introduced": "0.7.0",
+      "fixed": "0.12.2",
+      "vulnerableRanges": [
+        ">= 0.7.0, < 0.12.2"
+      ],
+      "publishedAt": "2026-10-18",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
+    },
+    {
+      "id": "CVE-2026-109572",
+      "severity": "high",
+      "summary": "Terminal users can manage Terminals policies and other users' terminals via the terminal proxy",
+      "introduced": "0.8.6",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.8.6, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-28",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-q46m-r89w-j74p"
+    },
+    {
+      "id": "CVE-2026-109283",
+      "severity": "medium",
+      "summary": "Revoked users keep signing in via token exchange when roles are only in the ID token",
+      "introduced": "0.11.1",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.1, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2rr4-q6pg-m5g3"
+    },
+    {
+      "id": "CVE-2026-109284",
+      "severity": "medium",
+      "summary": "Read-only shared folder members can still add chats to the folder by forking",
+      "introduced": "0.11.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-6fjc-5cg3-mgvh"
+    },
+    {
+      "id": "CVE-2026-109285",
+      "severity": "medium",
+      "summary": "Knowledge base collaborators keep read and delete access to removed files via stale file metadata",
+      "introduced": "0.6.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.6.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9cxp-636w-4997"
+    },
+    {
+      "id": "CVE-2026-109286",
+      "severity": "high",
+      "summary": "Any website can steal a signed-in user's session token via the community stats message handler",
+      "introduced": "0.7.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.7.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vpq8-f445-hcq7"
+    },
+    {
+      "id": "CVE-2026-109287",
+      "severity": "medium",
+      "summary": "Directory structure of inaccessible knowledge bases disclosed via an unscoped directory id",
+      "introduced": "0.9.6",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.9.6, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jx3w-3pqq-7f3w"
+    },
+    {
+      "id": "CVE-2026-109288",
+      "severity": "medium",
+      "summary": "Viewer session token theft via javascript: URLs in chat message links",
+      "introduced": "0.0.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        "< 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wf9m-46cp-c6h6"
+    },
+    {
+      "id": "CVE-2026-109289",
+      "severity": "medium",
+      "summary": "Deactivated users keep terminal command execution via an already open terminal WebSocket",
+      "introduced": "0.8.8",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.8.8, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-6g45-8g27-fh8q"
+    },
+    {
+      "id": "CVE-2026-109290",
+      "severity": "high",
+      "summary": "Any authenticated user can steal another user's session token via script embedded in a DOCX preview",
+      "introduced": "0.11.1",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.1, <= 0.11.3"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-f9xp-mfmq-x6cg"
+    },
+    {
+      "id": "CVE-2026-109291",
+      "severity": "high",
+      "summary": "Viewer session token theft via a script link in a shared chat's citation",
+      "introduced": "0.6.33",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.6.33, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qpqv-xwg8-cqpj"
+    },
+    {
+      "id": "CVE-2026-109292",
+      "severity": "medium",
+      "summary": "Other users' session tokens disclosed via OAuth-mode connections, tool servers and terminals",
+      "introduced": "0.6.27",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.6.27, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-gqfh-jxvw-74rp"
+    },
+    {
+      "id": "CVE-2026-109293",
+      "severity": "medium",
+      "summary": "Tool source code disclosed to read-only users via the tool export endpoint",
+      "introduced": "0.11.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2h26-836q-4jh2"
+    },
+    {
+      "id": "CVE-2026-109294",
+      "severity": "medium",
+      "summary": "Any authenticated user can exhaust server memory via a compressed remote image in a chat message",
+      "introduced": "0.6.42",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.6.42, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-w8j8-jv6j-3m47"
+    },
+    {
+      "id": "CVE-2026-109295",
+      "severity": "medium",
+      "summary": "Any authenticated user can repeatedly stall a worker via file-search regex on the event loop",
+      "introduced": "0.11.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-gfjp-5hc9-852r"
+    },
+    {
+      "id": "CVE-2026-109296",
+      "severity": "medium",
+      "summary": "Any authenticated user can reach disabled model provider backends via an explicit backend index",
+      "introduced": "0.0.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        "< 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hm62-64q2-6gxw"
+    },
+    {
+      "id": "CVE-2026-109297",
+      "severity": "medium",
+      "summary": "Instance-wide stall via automation recurrence rules that evade sub-daily frequency detection",
+      "introduced": "0.11.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-whgc-vpjx-m3qh"
+    },
+    {
+      "id": "CVE-2026-109298",
+      "severity": "medium",
+      "summary": "Any authenticated user can exhaust worker memory via a nested-repetition knowledge-search pattern",
+      "introduced": "0.11.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.11.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-gww9-mhgj-pfqh"
+    },
+    {
+      "id": "CVE-2026-109299",
+      "severity": "medium",
+      "summary": "Instance-wide stall via recurrence rules with no possible occurrence",
+      "introduced": "0.9.0",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.9.0, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5w58-mwmh-vf2m"
+    },
+    {
+      "id": "CVE-2026-109300",
+      "severity": "medium",
+      "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
+      "introduced": "0.6.31",
+      "fixed": "0.11.4",
+      "vulnerableRanges": [
+        ">= 0.6.31, < 0.11.4"
+      ],
+      "publishedAt": "2026-09-27",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
+    }
+  ]
 }

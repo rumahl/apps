@@ -50,5 +50,31 @@
     "26.9.0": "https://github.com/actualbudget/actual/releases/tag/v26.9.0",
     "26.8.1": "https://github.com/actualbudget/actual/releases/tag/v26.8.1",
     "26.8.0": "https://github.com/actualbudget/actual/releases/tag/v26.8.0"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "GHSA-hfxx-qc34-gqcw",
+      "severity": "low",
+      "summary": "EnableBanking /configure: any authenticated user overwrites instance-global bank credentials (no admin/owner check)",
+      "introduced": "0.0.0",
+      "fixed": "26.11.0",
+      "vulnerableRanges": [
+        "< 26.11.0"
+      ],
+      "publishedAt": "2026-12-05",
+      "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-hfxx-qc34-gqcw"
+    },
+    {
+      "id": "GHSA-p7p2-pm6f-rg6x",
+      "severity": "medium",
+      "summary": "Electron enableNodeOptionsEnvironmentVariable fuse re-enabled allows NODE_OPTIONS code injection",
+      "introduced": "26.5.1",
+      "fixed": "26.11.0",
+      "vulnerableRanges": [
+        ">= 26.5.1, <= 26.10.0"
+      ],
+      "publishedAt": "2026-11-02",
+      "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p7p2-pm6f-rg6x"
+    }
+  ]
 }

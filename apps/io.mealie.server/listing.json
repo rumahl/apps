@@ -69,5 +69,319 @@
     "3.24.0": "https://github.com/mealie-recipes/mealie/releases/tag/v3.24.0",
     "3.23.1": "https://github.com/mealie-recipes/mealie/releases/tag/v3.23.1",
     "3.23.0": "https://github.com/mealie-recipes/mealie/releases/tag/v3.23.0"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "GHSA-2hj2-4g8p-5gvc",
+      "severity": "high",
+      "summary": "Missing authorization on comment creation allows cross-group injection on private recipes",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-2hj2-4g8p-5gvc"
+    },
+    {
+      "id": "GHSA-2vhx-h58r-jc35",
+      "severity": "medium",
+      "summary": "Mealie: cross-household tampering and deletion of recipe timeline events via unauthorized secondary API surface",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-2vhx-h58r-jc35"
+    },
+    {
+      "id": "GHSA-478x-7v3h-xrc9",
+      "severity": "medium",
+      "summary": "Improper Authorization Allows Recipe Editors to Reassign Ownership and Gain Delete Permissions in Mealie v3.27.0",
+      "introduced": "0.0.0",
+      "fixed": "3.29.0",
+      "vulnerableRanges": [
+        "< 3.29.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-478x-7v3h-xrc9"
+    },
+    {
+      "id": "GHSA-8865-m66j-f2g9",
+      "severity": "medium",
+      "summary": "Unauthenticated Disclosure of Private Recipes via Filter Injection",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-8865-m66j-f2g9"
+    },
+    {
+      "id": "GHSA-8qwv-mgm9-ffv8",
+      "severity": "medium",
+      "summary": "Authorization Bypass in Bulk Recipe Actions (Tag/Categorize/Settings) Allows Modification of Locked Recipes",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-8qwv-mgm9-ffv8"
+    },
+    {
+      "id": "GHSA-94q2-x34w-85qw",
+      "severity": "low",
+      "summary": "Forgot-password inline SMTP send enables timing-based user enumeration",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-94q2-x34w-85qw"
+    },
+    {
+      "id": "GHSA-c272-v6vq-3624",
+      "severity": "medium",
+      "summary": "Client-controlled userId in POST /api/recipes/timeline/events lets any group member forge timeline events attributed to other users",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-c272-v6vq-3624"
+    },
+    {
+      "id": "GHSA-c9jm-jggv-cj45",
+      "severity": "medium",
+      "summary": "Mealplan update trusts client-supplied user_id/group_id (cross-household write)",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-c9jm-jggv-cj45"
+    },
+    {
+      "id": "GHSA-f345-q3vp-rxmr",
+      "severity": "medium",
+      "summary": "Expired recipe share tokens disclose recipe metadata through the SPA route",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-f345-q3vp-rxmr"
+    },
+    {
+      "id": "GHSA-f3gj-65x4-cx2m",
+      "severity": "medium",
+      "summary": "Event notifiers did not require the Manage household permission",
+      "introduced": "0.0.0",
+      "fixed": "3.30.0",
+      "vulnerableRanges": [
+        "< 3.30.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-f3gj-65x4-cx2m"
+    },
+    {
+      "id": "GHSA-g8p4-w9f8-6cc6",
+      "severity": "medium",
+      "summary": "Paprika migration unzips gzipped recipes with no size limit, which gets around the 5 GiB archive cap",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-g8p4-w9f8-6cc6"
+    },
+    {
+      "id": "GHSA-h73g-85mv-f42f",
+      "severity": "medium",
+      "summary": "Stored HTML Injection in Multiple Recipe Fields in the Latest Version of Mealie",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-h73g-85mv-f42f"
+    },
+    {
+      "id": "GHSA-hprp-p75x-793q",
+      "severity": "high",
+      "summary": "Missing can_manage check on PUT /api/groups/preferences lets any group member change the group's private_group flag (group-privacy authorization bypass)",
+      "introduced": "0.0.0",
+      "fixed": "3.26.0",
+      "vulnerableRanges": [
+        "< 3.26.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-hprp-p75x-793q"
+    },
+    {
+      "id": "GHSA-hq9r-8gpq-x76v",
+      "severity": "medium",
+      "summary": "Recipe zip import has no extracted-size cap (zip bomb DoS) (CWE-409)",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-hq9r-8gpq-x76v"
+    },
+    {
+      "id": "GHSA-j54r-vc8f-xvx6",
+      "severity": "medium",
+      "summary": "Authenticated user can move a cookbook into another group and household",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-j54r-vc8f-xvx6"
+    },
+    {
+      "id": "GHSA-j67c-p28v-3372",
+      "severity": "medium",
+      "summary": "Share link to a large recipe stalls the whole instance: the share-token loader builds a cartesian-product query",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-j67c-p28v-3372"
+    },
+    {
+      "id": "GHSA-j9x8-cw6m-x8q8",
+      "severity": "medium",
+      "summary": "Mealie v3.29.0 — Cross-group recipe disclosure via PATCH `referencedRecipe` (incomplete GHSA-99wf fix)",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-j9x8-cw6m-x8q8"
+    },
+    {
+      "id": "GHSA-jrr6-jr45-3x76",
+      "severity": "medium",
+      "summary": "Cross-group recipe disclosure via unvalidated recipeId in meal-plan entries (IDOR)",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-jrr6-jr45-3x76"
+    },
+    {
+      "id": "GHSA-m6c7-4hc4-2gfq",
+      "severity": "medium",
+      "summary": "Password-reset token has no expiry check at validation time",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-m6c7-4hc4-2gfq"
+    },
+    {
+      "id": "GHSA-q8vh-w9gq-3v96",
+      "severity": "medium",
+      "summary": "HTML injection in invitation emails inserts attacker-controlled links",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-q8vh-w9gq-3v96"
+    },
+    {
+      "id": "GHSA-qf5h-rvv9-mq7h",
+      "severity": "medium",
+      "summary": "Missing household privacy check in SPA metadata route exposes private recipe contents to unauthenticated users",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-qf5h-rvv9-mq7h"
+    },
+    {
+      "id": "GHSA-qwhr-6537-wj7f",
+      "severity": "medium",
+      "summary": "Cross-group/household event exfiltration: a notifier can be reassigned to another tenant via mass assignment of group_id/household_id on update",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-qwhr-6537-wj7f"
+    },
+    {
+      "id": "GHSA-qxhj-xxq3-m4w2",
+      "severity": "high",
+      "summary": "Cross-tenant object creation in shopping-list items and recipe comments",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-qxhj-xxq3-m4w2"
+    },
+    {
+      "id": "GHSA-r278-7hwx-c6cr",
+      "severity": "medium",
+      "summary": "Bulk URL recipe import lets a user take over another group's categories and tags (unpatched sibling of GHSA-99wf-32rc-2767)",
+      "introduced": "0.0.0",
+      "fixed": "3.31.0",
+      "vulnerableRanges": [
+        "< 3.31.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-r278-7hwx-c6cr"
+    },
+    {
+      "id": "GHSA-vfrg-4mv4-26c3",
+      "severity": "medium",
+      "summary": "Missing can_organize authorization on Units and Tools mutation endpoints (broken function-level authorization / vertical privesc)",
+      "introduced": "0.0.0",
+      "fixed": "3.30.0",
+      "vulnerableRanges": [
+        "< 3.30.0"
+      ],
+      "publishedAt": "2026-11-13",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-vfrg-4mv4-26c3"
+    },
+    {
+      "id": "GHSA-99wf-32rc-2767",
+      "severity": "medium",
+      "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
+      "introduced": "0.0.0",
+      "fixed": "3.29.0",
+      "vulnerableRanges": [
+        "<= 3.28.0"
+      ],
+      "publishedAt": "2026-10-17",
+      "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+    }
+  ]
 }

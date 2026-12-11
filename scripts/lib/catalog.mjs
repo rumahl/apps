@@ -19,6 +19,7 @@ import {
 } from "./util.mjs";
 import {loadTrustStore, validAppId, validPublisherId, verifyWithTrust} from "./trust.mjs";
 import {compareVersions} from "./release.mjs";
+import {affectsRelease} from "./security-advisories.mjs";
 
 const MAX_FILES = 2048;
 const MAX_FILE_BYTES = 64 * 1024 * 1024;
@@ -551,6 +552,9 @@ function minorLine(version) {
 // A release is only fixed when the same maintenance line carries a fix. A
 // backport to 8.1 does not protect a server that still runs 8.0.
 function advisoryAffects(advisory, version) {
+  if (Array.isArray(advisory.vulnerableRanges) && advisory.vulnerableRanges.length) {
+    return affectsRelease(version, advisory);
+  }
   if (compareVersions(version, advisory.introduced) < 0) return false;
   return !advisoryFixedVersions(advisory).some((fixed) =>
     minorLine(fixed) === minorLine(version) && compareVersions(version, fixed) >= 0);
@@ -588,6 +592,15 @@ function securityAdvisories(value, file) {
     if (compareVersions(introduced, fixed) >= 0) {
       throw new ValidationError(`${field}.fixed`, "must be newer than introduced");
     }
+    const vulnerableRanges = [];
+    if (raw.vulnerableRanges !== undefined) {
+      if (!Array.isArray(raw.vulnerableRanges) || raw.vulnerableRanges.length > 32) {
+        throw new ValidationError(`${field}.vulnerableRanges`, "must contain at most 32 ranges");
+      }
+      for (const [offset, range] of raw.vulnerableRanges.entries()) {
+        vulnerableRanges.push(text(range, `${field}.vulnerableRanges[${offset}]`, 200));
+      }
+    }
     const fixedIn = [];
     if (raw.fixedIn !== undefined) {
       if (!Array.isArray(raw.fixedIn) || raw.fixedIn.length > 32) {
@@ -611,6 +624,7 @@ function securityAdvisories(value, file) {
       introduced,
       fixed,
       ...(fixedIn.length ? {fixedIn} : {}),
+      ...(vulnerableRanges.length ? {vulnerableRanges} : {}),
       summary: text(raw.summary, `${field}.summary`, 500, {optional: true}),
       publishedAt,
       url: httpsUrl(raw.url, `${field}.url`),

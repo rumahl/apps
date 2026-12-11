@@ -88,5 +88,19 @@
     "3.1.1": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.1.1",
     "3.1.0": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.1.0",
     "3.0.5": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.0.5"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "GHSA-2jhj-xqrq-rmrq",
+      "severity": "low",
+      "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
+      "introduced": "0.0.0",
+      "fixed": "3.1.2",
+      "vulnerableRanges": [
+        "<= 3.1.1"
+      ],
+      "publishedAt": "2026-09-01",
+      "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
+    }
+  ]
 }
