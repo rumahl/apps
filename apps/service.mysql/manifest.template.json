@@ -12,7 +12,7 @@
           "id": "database",
           "serviceKind": "mysql",
           "sharing": "optional",
-          "image": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "image": "docker.io/library/mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb",
           "environment": [
             {
               "name": "MYSQL_ROOT_PASSWORD",

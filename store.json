@@ -4089,6 +4089,435 @@
       "screenshots": []
     },
     {
+      "id": "service.mysql",
+      "title": "MySQL",
+      "version": "9.7.4",
+      "summary": "Shared relational database for self-hosted apps.",
+      "description": "MySQL is the relational database many self-hosted apps expect by default. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MySQL build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
+      "releaseNotes": "MySQL 9.7 is the recommended innovation line. MySQL 8.4 remains available as the long-term line for apps that need it.",
+      "publisher": "rumahl",
+      "developer": "Oracle",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.4.package.json",
+      "versionHistory": [
+        {
+          "version": "9.7.4",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "MySQL 9.7 is the recommended innovation line. MySQL 8.4 remains available as the long-term line for apps that need it.",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.4.package.json"
+        },
+        {
+          "version": "9.7.2",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.2.package.json"
+        },
+        {
+          "version": "9.7.1",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.1.package.json"
+        },
+        {
+          "version": "9.7.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.0.package.json"
+        },
+        {
+          "version": "9.6.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.6.0.package.json"
+        },
+        {
+          "version": "9.5.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.5.0.package.json"
+        },
+        {
+          "version": "9.4.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.4.0.package.json"
+        },
+        {
+          "version": "9.3.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.3.0.package.json"
+        },
+        {
+          "version": "9.2.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.2.0.package.json"
+        },
+        {
+          "version": "9.1.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.1.0.package.json"
+        },
+        {
+          "version": "9.0.1",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.0.1.package.json"
+        },
+        {
+          "version": "9.0.0",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.0.0.package.json"
+        },
+        {
+          "version": "8.4.13",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.13.package.json"
+        },
+        {
+          "version": "8.4.11",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.11.package.json"
+        },
+        {
+          "version": "8.4.10",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.10.package.json"
+        },
+        {
+          "version": "8.4.9",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.9.package.json"
+        },
+        {
+          "version": "8.4.8",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.8.package.json"
+        },
+        {
+          "version": "8.4.7",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.7.package.json"
+        },
+        {
+          "version": "8.4.6",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.6.package.json"
+        },
+        {
+          "version": "8.4.5",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.5.package.json"
+        },
+        {
+          "version": "8.4.4",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.4.package.json"
+        },
+        {
+          "version": "8.4.3",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.3.package.json"
+        },
+        {
+          "version": "8.4.2",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.2.package.json"
+        },
+        {
+          "version": "8.4.1",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.1.package.json"
+        },
+        {
+          "version": "8.4.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.0.package.json"
+        },
+        {
+          "version": "8.3.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.3.0.package.json"
+        },
+        {
+          "version": "8.2.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.2.0.package.json"
+        },
+        {
+          "version": "8.1.0",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.1.0.package.json"
+        },
+        {
+          "version": "8.0.46",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.46.package.json"
+        },
+        {
+          "version": "8.0.45",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.45.package.json"
+        },
+        {
+          "version": "8.0.44",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.44.package.json"
+        },
+        {
+          "version": "8.0.43",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.43.package.json"
+        },
+        {
+          "version": "8.0.42",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.42.package.json"
+        },
+        {
+          "version": "8.0.41",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.41.package.json"
+        },
+        {
+          "version": "8.0.40",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.40.package.json"
+        },
+        {
+          "version": "8.0.39",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.39.package.json"
+        },
+        {
+          "version": "8.0.38",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.38.package.json"
+        },
+        {
+          "version": "8.0.37",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.37.package.json"
+        },
+        {
+          "version": "8.0.36",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.36.package.json"
+        },
+        {
+          "version": "8.0.35",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.35.package.json"
+        },
+        {
+          "version": "8.0.34",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.34.package.json"
+        },
+        {
+          "version": "8.0.33",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.33.package.json"
+        },
+        {
+          "version": "8.0.32",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.32.package.json"
+        },
+        {
+          "version": "8.0.31",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.31.package.json"
+        },
+        {
+          "version": "8.0.30",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.0.30.package.json"
+        }
+      ],
+      "releaseLines": [
+        {
+          "id": "9",
+          "label": "MySQL 9",
+          "channel": "stable",
+          "version": "9.7.4",
+          "status": "active",
+          "maintained": true,
+          "recommended": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.4.package.json"
+        },
+        {
+          "id": "8",
+          "label": "MySQL 8.4 LTS",
+          "channel": "stable",
+          "version": "8.4.13",
+          "status": "lts",
+          "maintained": true,
+          "recommended": false,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/8.4.13.package.json"
+        }
+      ],
+      "sourceUrl": "https://www.mysql.com/",
+      "categories": [
+        "Services"
+      ],
+      "searchTags": [],
+      "securityAdvisories": [],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "system": "service",
+      "services": [
+        {
+          "id": "database",
+          "image": "docker.io/library/mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb",
+          "kind": "mysql",
+          "shareable": true
+        }
+      ],
+      "service": {
+        "kind": "mysql",
+        "isolation": "database"
+      },
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.mysql/assets/icon.png",
+      "screenshots": []
+    },
+    {
       "id": "service.postgresql",
       "title": "PostgreSQL",
       "version": "19.0.0",
@@ -5743,7 +6172,7 @@
       }
     ]
   },
-  "catalogVersion": 98,
-  "expires": "2027-01-10T13:52:35Z",
+  "catalogVersion": 99,
+  "expires": "2027-01-10T13:52:50Z",
   "trustVersion": 3
 }
