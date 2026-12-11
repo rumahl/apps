@@ -189,6 +189,18 @@ function validateContainerServices(runtime, file) {
       }
       validateSharingEnvironment(service.sharingEnv, `${field}.sharingEnv`);
     }
+    if (service.minVersion !== undefined && service.fixedVersion !== undefined) {
+      throw new ValidationError(field, "minVersion and fixedVersion are mutually exclusive");
+    }
+    if (service.minVersion !== undefined || service.fixedVersion !== undefined) {
+      if (service.serviceKind === undefined && serviceKindFor(service) === null) {
+        throw new ValidationError(`${field}.serviceKind`, "is required when a service version is required");
+      }
+      validateVersion(
+        service.minVersion ?? service.fixedVersion,
+        `${field}.${service.minVersion !== undefined ? "minVersion" : "fixedVersion"}`,
+      );
+    }
 
     const environment = service.environment === undefined ? [] : service.environment;
     if (!Array.isArray(environment) || environment.length > MAX_SERVICE_ENVIRONMENT) {
@@ -1291,6 +1303,8 @@ export async function buildCatalog(root, {rawBaseUrl}) {
             image: service.image,
             ...(kind ? {kind, shareable: service.sharing !== "unsupported"} : {}),
             ...(service.sharingEnv ? {sharingEnv: service.sharingEnv} : {}),
+            ...(service.minVersion ? {minVersion: service.minVersion} : {}),
+            ...(service.fixedVersion ? {fixedVersion: service.fixedVersion} : {}),
             ...(Array.isArray(service.dependsOn) && service.dependsOn.length
               ? {dependsOn: service.dependsOn}
               : {}),

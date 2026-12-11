@@ -330,7 +330,24 @@ Service apps have no HTTP entrypoint, are always on and appear in the Store as
 regular, installable listings. Their files live under `apps/service.<kind>/`
 and follow the same release, signature and version-history rules as other
 apps. Add them to `upstream.json` like any app; the default configuration
-tracks PostgreSQL on its current major and Valkey releases automatically. The catalog exposes the provider block as `service` and the per-service
+tracks PostgreSQL on its current major and Valkey releases automatically.
+
+A consumer service can constrain the provider version:
+
+```json
+{
+  "id": "database",
+  "image": "docker.io/library/postgres@sha256:...",
+  "serviceKind": "postgresql",
+  "minVersion": "17.0.0"
+}
+```
+
+`fixedVersion` requires exactly that release; `minVersion` accepts it or a newer
+one. The two fields are mutually exclusive. Service providers may be installed
+in several versions next to each other. Without a constraint the OS prefers a
+compatible running provider, then the newest installed provider, and the Store
+offers the newest release when none is installed. The catalog exposes the provider block as `service` and the per-service
 kind/shareability as `kind` and `shareable`, so the storefront can show which
 containers can be shared.
 
