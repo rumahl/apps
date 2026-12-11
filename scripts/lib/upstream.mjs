@@ -70,11 +70,12 @@ function matches(pattern, value) {
 }
 
 /**
- * Selects the newest stable GitHub release. The caller supplies the raw
- * releases API response; no network access happens here.
+ * Selects every stable GitHub release, newest first. The caller supplies the
+ * raw releases API response; no network access happens here.
  */
-export function selectLatestGithubRelease(releases, {tagPattern = "", versionSuffix = ""} = {}) {
+export function selectGithubReleases(releases, {tagPattern = "", versionSuffix = ""} = {}) {
   if (!Array.isArray(releases)) throw new UpstreamError("GitHub releases response is invalid");
+  const seen = new Set();
   const candidates = [];
   for (const release of releases) {
     if (!release || typeof release !== "object") continue;
@@ -88,6 +89,8 @@ export function selectLatestGithubRelease(releases, {tagPattern = "", versionSuf
       continue;
     }
     if (version.includes("-")) continue;
+    if (seen.has(version)) continue;
+    seen.add(version);
     candidates.push({
       tag,
       version,
@@ -96,12 +99,18 @@ export function selectLatestGithubRelease(releases, {tagPattern = "", versionSuf
     });
   }
   candidates.sort((left, right) => compareVersions(right.version, left.version));
-  return candidates[0] ?? null;
+  return candidates;
 }
 
-/** Selects the newest stable Docker Hub tag. */
-export function selectLatestDockerTag(tags, {tagPattern = "", versionSuffix = ""} = {}) {
+/** Selects the newest stable GitHub release. */
+export function selectLatestGithubRelease(releases, options = {}) {
+  return selectGithubReleases(releases, options)[0] ?? null;
+}
+
+/** Selects every stable Docker Hub tag, newest first. */
+export function selectDockerTags(tags, {tagPattern = "", versionSuffix = ""} = {}) {
   if (!Array.isArray(tags)) throw new UpstreamError("Docker tags response is invalid");
+  const seen = new Set();
   const candidates = [];
   for (const entry of tags) {
     const tag = typeof entry === "string" ? entry : entry?.name;
@@ -113,10 +122,17 @@ export function selectLatestDockerTag(tags, {tagPattern = "", versionSuffix = ""
       continue;
     }
     if (version.includes("-")) continue;
+    if (seen.has(version)) continue;
+    seen.add(version);
     candidates.push({tag, version, notes: "", publishedAt: ""});
   }
   candidates.sort((left, right) => compareVersions(right.version, left.version));
-  return candidates[0] ?? null;
+  return candidates;
+}
+
+/** Selects the newest stable Docker Hub tag. */
+export function selectLatestDockerTag(tags, options = {}) {
+  return selectDockerTags(tags, options)[0] ?? null;
 }
 
 /** Returns the numeric major version, used for opt-in major upgrades. */

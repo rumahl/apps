@@ -5,6 +5,8 @@ import {
   normalizeTagVersion,
   parseImageRepository,
   pinnedImage,
+  selectDockerTags,
+  selectGithubReleases,
   selectLatestDockerTag,
   selectLatestGithubRelease,
   UpstreamError,
@@ -50,6 +52,25 @@ test("selects the newest stable Docker tag", () => {
     tagPattern: "^v?\\d+\\.\\d+\\.\\d+$",
   });
   assert.equal(latest.version, "1.48.0");
+});
+
+test("lists every stable release once, newest first", () => {
+  const releases = selectGithubReleases([
+    {tag_name: "2026.11.3", draft: false, prerelease: false},
+    {tag_name: "2026.12.0", draft: false, prerelease: false},
+    {tag_name: "2026.12.0", draft: false, prerelease: false},
+    {tag_name: "2026.12.0b1", draft: false, prerelease: false},
+    {tag_name: "2026.13.0", draft: true, prerelease: false},
+    {tag_name: "2026.10.1", draft: false, prerelease: true},
+  ], {tagPattern: "^\\d{4}\\.\\d+\\.\\d+$"});
+  assert.deepEqual(releases.map((release) => release.version), ["2026.12.0", "2026.11.3"]);
+});
+
+test("lists every stable Docker tag once, newest first", () => {
+  const releases = selectDockerTags(["1.47.0", "latest", "1.46.2", "v1.48.0", "1.47.0"], {
+    tagPattern: "^v?\\d+\\.\\d+\\.\\d+$",
+  });
+  assert.deepEqual(releases.map((release) => release.version), ["1.48.0", "1.47.0", "1.46.2"]);
 });
 
 test("splits Docker Hub and GHCR image names", () => {

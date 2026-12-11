@@ -10,7 +10,12 @@
  * Usage:
  *   node scripts/auto-update.mjs --check
  *   node scripts/auto-update.mjs --app io.home-assistant.app
+ *   node scripts/auto-update.mjs --app io.home-assistant.app --history
  *   node scripts/auto-update.mjs --publish
+ *
+ * `--history` publishes every stable upstream release since the configured
+ * cutoff (`historySince` in upstream.json, 2026-08-01 by default) that has no
+ * signed package yet. Without it only the latest release is considered.
  *
  * Required for writes:
  *   RUMAHL_APP_SIGNING_KEY=/path/to/rumahl-curated.pem
@@ -34,8 +39,8 @@ import {
   normalizeTagVersion,
   parseImageRepository,
   pinnedImage,
-  selectLatestDockerTag,
-  selectLatestGithubRelease,
+  selectDockerTags,
+  selectGithubReleases,
   UpstreamError,
   validateUpstreamApp,
 } from "./lib/upstream.mjs";
@@ -50,6 +55,8 @@ const appFilter = (() => {
 const check = args.has("--check");
 const publish = args.has("--publish");
 const dispatch = args.has("--dispatch");
+const history = args.has("--history");
+const backfill = args.has("--backfill");
 const skipCompatibility = args.has("--skip-compatibility");
 const requiredPlatforms = (process.env.RUMAHL_REQUIRED_PLATFORMS || "linux/amd64,linux/arm64")
   .split(",").map((entry) => entry.trim()).filter(Boolean);
@@ -141,14 +148,27 @@ async function dockerTags(repository) {
   return tags;
 }
 
-async function latestUpstream(source) {
+async function upstreamReleases(source) {
   if (source.type === "github-release") {
-    return selectLatestGithubRelease(await githubReleases(source.repository), source);
+    return selectGithubReleases(await githubReleases(source.repository), source);
   }
   if (source.type === "docker-tag") {
-    return selectLatestDockerTag(await dockerTags(source.repository), source);
+    return selectDockerTags(await dockerTags(source.repository), source);
   }
   throw new UpstreamError(`unsupported source type: ${source.type}`);
+}
+
+function publishedDate(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : "";
+}
+
+async function releaseExists(appId, version) {
+  try {
+    await fs.access(currentManifestPath(appId, version));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function resolveDigest(repository, tag) {
@@ -197,34 +217,16 @@ function currentManifestPath(appId, version) {
   return path.join(root, "apps", appId, "releases", version, "package.json");
 }
 
-async function planApp(appId, entry) {
-  const listingPath = path.join(root, "apps", appId, "listing.json");
-  const listing = await readJson(listingPath);
-  const currentVersion = listing.release;
-  const currentManifest = await readJson(currentManifestPath(appId, currentVersion));
-  const latest = await latestUpstream(entry.source);
-  if (!latest) return {appId, currentVersion, skipped: "no stable upstream release found"};
-  if (compareVersions(latest.version, currentVersion) <= 0) {
-    return {appId, currentVersion, latestVersion: latest.version, skipped: "already current"};
-  }
-  if (entry.allowMajor === false && majorVersion(latest.version) !== majorVersion(currentVersion)) {
-    return {
-      appId,
-      currentVersion,
-      latestVersion: latest.version,
-      skipped: `major upgrade ${currentVersion} -> ${latest.version} needs review`,
-    };
-  }
-
-  const manifest = structuredClone(currentManifest);
+async function planRelease(appId, entry, template, release) {
+  const manifest = structuredClone(template);
   delete manifest.files;
-  manifest.app.version = latest.version;
+  manifest.app.version = release.version;
   const changes = [];
   const services = manifest.app.runtime?.services ?? [];
   for (const service of services) {
     const image = entry.images[service.id];
     if (!image) continue;
-    const tag = expandTag(image.tag, latest.version);
+    const tag = expandTag(image.tag, release.version);
     const digest = await resolveDigest(image.repository, tag);
     changes.push({
       service: service.id,
@@ -241,50 +243,110 @@ async function planApp(appId, entry) {
   if (missing.length) {
     throw new UpstreamError(`${appId}: manifest has no service ${missing.join(", ")}`);
   }
+  return {version: release.version, notes: release.notes, publishedAt: release.publishedAt, manifest, changes};
+}
 
-  const publishedAt = typeof latest.publishedAt === "string" && /^\d{4}-\d{2}-\d{2}/.test(latest.publishedAt)
-    ? latest.publishedAt.slice(0, 10)
-    : "";
+async function planApp(appId, entry, {history = false, since = ""} = {}) {
+  const listingPath = path.join(root, "apps", appId, "listing.json");
+  const listing = await readJson(listingPath);
+  const currentVersion = listing.release;
+  const currentManifest = await readJson(currentManifestPath(appId, currentVersion));
+  const available = await upstreamReleases(entry.source);
+  const latest = available[0] ?? null;
+  if (!latest) return {appId, currentVersion, skipped: "no stable upstream release found"};
+
+  const isMajorUpgrade = compareVersions(latest.version, currentVersion) > 0
+    && entry.allowMajor === false
+    && majorVersion(latest.version) !== majorVersion(currentVersion);
+  if (isMajorUpgrade && !history) {
+    return {
+      appId,
+      currentVersion,
+      latestVersion: latest.version,
+      skipped: `major upgrade ${currentVersion} -> ${latest.version} needs review`,
+    };
+  }
+
+  let candidates;
+  if (history) {
+    // Publish every stable upstream version since the cutoff that has no
+    // signed package yet. Oldest first so release dates accumulate in order.
+    candidates = [];
+    for (const release of available) {
+      const published = publishedDate(release.publishedAt);
+      if (since && published && published < since) continue;
+      if (entry.allowMajor === false && majorVersion(release.version) !== majorVersion(currentVersion)) continue;
+      if (await releaseExists(appId, release.version)) continue;
+      candidates.push(release);
+    }
+    candidates.sort((left, right) => compareVersions(left.version, right.version));
+  } else {
+    if (compareVersions(latest.version, currentVersion) <= 0) {
+      return {appId, currentVersion, latestVersion: latest.version, skipped: "already current"};
+    }
+    candidates = [latest];
+  }
+  if (candidates.length === 0) {
+    return {appId, currentVersion, latestVersion: latest.version, skipped: "already current"};
+  }
+
+  const targets = [];
+  for (const release of candidates) {
+    targets.push(await planRelease(appId, entry, currentManifest, release));
+  }
+  // Backfilled history may end below the already published version. The
+  // listing must stay on the newest catalog version, not on the newest file
+  // this run happened to add.
+  const newestVersion = [currentVersion, ...targets.map((target) => target.version)]
+    .sort((left, right) => compareVersions(left, right))
+    .at(-1);
+  const newest = targets.find((target) => target.version === newestVersion) ?? null;
   const releaseDates = {
     ...(listing.releaseDates && typeof listing.releaseDates === "object" ? listing.releaseDates : {}),
-    ...(publishedAt ? {[latest.version]: publishedAt} : {}),
   };
+  for (const target of targets) {
+    const published = publishedDate(target.publishedAt);
+    if (published) releaseDates[target.version] = published;
+  }
   const nextListing = {
     ...listing,
-    release: latest.version,
-    ...(releaseNotes(latest.notes) ? {releaseNotes: releaseNotes(latest.notes)} : {}),
+    release: newestVersion,
+    ...(newest && releaseNotes(newest.notes) ? {releaseNotes: releaseNotes(newest.notes)} : {}),
     ...(Object.keys(releaseDates).length ? {releaseDates} : {}),
   };
   return {
     appId,
     currentVersion,
-    latestVersion: latest.version,
-    manifest,
+    latestVersion: newestVersion,
+    manifest: newest?.manifest ?? currentManifest,
     listing: nextListing,
-    changes,
+    targets,
     skipped: "",
   };
 }
 
 async function applyPlan(plan, appKey) {
-  const releaseRoot = path.join(root, "apps", plan.appId, "releases", plan.latestVersion);
-  try {
-    await fs.access(releaseRoot);
-    throw new UpdaterError(`${plan.appId} ${plan.latestVersion} already exists; review the release manually`);
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+  let written = 0;
+  for (const target of plan.targets) {
+    const releaseRoot = path.join(root, "apps", plan.appId, "releases", target.version);
+    if (await releaseExists(plan.appId, target.version)) {
+      console.log(`- ${plan.appId} ${target.version}: already exists; skipped`);
+      continue;
+    }
+    await fs.mkdir(releaseRoot, {recursive: true});
+    const manifestBytes = Buffer.from(JSON.stringify({...target.manifest, files: []}), "utf8");
+    validateManifest(JSON.parse(manifestBytes.toString("utf8")), path.join(releaseRoot, "package.json"));
+    const envelope = signManifest(manifestBytes, appKey, appKeyId);
+    await writeBytes(path.join(releaseRoot, "package.json"), manifestBytes);
+    await writeJson(path.join(releaseRoot, "package.sig.json"), envelope);
+    written += 1;
   }
-  await fs.mkdir(releaseRoot, {recursive: true});
-  const manifestBytes = Buffer.from(JSON.stringify({...plan.manifest, files: []}), "utf8");
-  validateManifest(JSON.parse(manifestBytes.toString("utf8")), path.join(releaseRoot, "package.json"));
-  const envelope = signManifest(manifestBytes, appKey, appKeyId);
   await writeJson(path.join(root, "apps", plan.appId, "manifest.template.json"), plan.manifest);
-  await writeBytes(path.join(releaseRoot, "package.json"), manifestBytes);
-  await writeJson(path.join(releaseRoot, "package.sig.json"), envelope);
   await writeJson(path.join(root, "apps", plan.appId, "listing.json"), plan.listing);
+  return written;
 }
 
-async function dispatchUpdate(plan) {
+async function dispatchUpdate(plan, {history = false} = {}) {
   if (!dispatchToken) {
     throw new UpdaterError("RUMAHL_DISPATCH_TOKEN is required for --dispatch");
   }
@@ -299,7 +361,7 @@ async function dispatchUpdate(plan) {
     },
     body: JSON.stringify({
       event_type: "upstream-release",
-      client_payload: {app: plan.appId, version: plan.latestVersion},
+      client_payload: {app: plan.appId, version: plan.latestVersion, ...(history ? {history: true} : {})},
     }),
     signal: AbortSignal.timeout(30_000),
   });
@@ -318,19 +380,31 @@ function printPlan(plan) {
     }
     return;
   }
-  console.log(`- ${plan.appId}: ${plan.currentVersion} -> ${plan.latestVersion}`);
-  for (const change of plan.changes) {
-    console.log(`    ${change.service}: ${change.repository}:${change.tag} -> ${change.digest}`);
+  const versions = plan.targets?.map((target) => target.version) ?? [];
+  const upgrade = compareVersions(plan.latestVersion, plan.currentVersion) > 0;
+  const range = upgrade
+    ? versions.length === 1
+      ? `${plan.currentVersion} -> ${plan.latestVersion}`
+      : `${plan.currentVersion} -> ${plan.latestVersion} (${versions.length} releases: ${versions.join(", ")})`
+    : `backfill ${versions.length} release(s) before ${plan.currentVersion}: ${versions.join(", ")}`;
+  console.log(`- ${plan.appId}: ${range}`);
+  if (versions.length === 1) {
+    for (const change of plan.targets?.[0]?.changes ?? []) {
+      console.log(`    ${change.service}: ${change.repository}:${change.tag} -> ${change.digest}`);
+    }
   }
 }
 
 async function main() {
   if (dispatch && publish) fail("choose --dispatch or --publish, not both");
   if (dispatch && check) fail("choose --check or --dispatch, not both");
+  if (backfill && (check || publish)) fail("--backfill only dispatches; do not combine it with --check or --publish");
   if (publish && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required with --publish");
   if (publish && !catalogKeyPath) fail("RUMAHL_CATALOG_SIGNING_KEY is required with --publish");
-  if (!check && !dispatch && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
-  if (!check && dispatch && !dispatchToken) fail("RUMAHL_DISPATCH_TOKEN is required with --dispatch");
+  if (!check && !dispatch && !backfill && !appKeyPath) fail("RUMAHL_APP_SIGNING_KEY is required to write releases");
+  if ((!check && dispatch) || backfill) {
+    if (!dispatchToken) fail("RUMAHL_DISPATCH_TOKEN is required with --dispatch and --backfill");
+  }
   if (publish && !check) {
     const dirty = git(["status", "--porcelain", "--untracked-files=no"]).trim();
     if (dirty) fail("tracked files are modified; commit or stash them before --publish");
@@ -342,11 +416,46 @@ async function main() {
   if (!config.apps || typeof config.apps !== "object" || Array.isArray(config.apps)) {
     fail("upstream.json:apps must be an object");
   }
+  const since = process.env.RUMAHL_HISTORY_SINCE || config.historySince || "2026-08-01";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(since)) fail(`history cutoff must be YYYY-MM-DD: ${since}`);
   const appKey = appKeyPath ? await fs.readFile(path.resolve(appKeyPath), "utf8") : "";
   const entries = Object.entries(config.apps)
     .filter(([appId]) => !appFilter || appId === appFilter)
     .sort(([left], [right]) => left.localeCompare(right));
   if (appFilter && entries.length === 0) fail(`unknown app: ${appFilter}`);
+
+  if (backfill) {
+    // One-off catch-up: dispatch every app whose signed history is missing a
+    // stable release since the cutoff. The workflow resolves digests, signs
+    // and publishes; this pass stays cheap and never downloads images.
+    let dispatched = 0;
+    for (const [appId, rawEntry] of entries) {
+      const entry = validateUpstreamApp(appId, rawEntry);
+      if (!entry) {
+        console.log(`- ${appId}: disabled in upstream.json`);
+        continue;
+      }
+      const listing = await readJson(path.join(root, "apps", appId, "listing.json"));
+      const available = await upstreamReleases(entry.source);
+      const missing = [];
+      for (const release of available) {
+        const published = publishedDate(release.publishedAt);
+        if (since && published && published < since) continue;
+        if (await releaseExists(appId, release.version)) continue;
+        missing.push(release.version);
+      }
+      missing.sort(compareVersions);
+      if (missing.length === 0) {
+        console.log(`- ${appId}: history complete at ${listing.release}`);
+        continue;
+      }
+      await dispatchUpdate({appId, latestVersion: listing.release}, {history: true});
+      console.log(`    ${missing.length} missing release(s) since ${since}: ${missing.join(", ")}`);
+      dispatched += 1;
+    }
+    console.log(`Dispatched ${dispatched} app(s) for history backfill.`);
+    return;
+  }
 
   const plans = [];
   for (const [appId, rawEntry] of entries) {
@@ -355,7 +464,7 @@ async function main() {
       console.log(`- ${appId}: disabled in upstream.json`);
       continue;
     }
-    const plan = await planApp(appId, entry);
+    const plan = await planApp(appId, entry, {history, since});
     printPlan(plan);
     if (!plan.skipped) plans.push(plan);
   }
@@ -415,8 +524,8 @@ async function main() {
   }
 
   for (const plan of accepted) {
-    await applyPlan(plan, appKey);
-    console.log(`Signed ${plan.appId} ${plan.latestVersion} with ${appKeyId}.`);
+    const written = await applyPlan(plan, appKey);
+    console.log(`Signed ${plan.appId} ${written} release(s) up to ${plan.latestVersion} with ${appKeyId}.`);
   }
   if (rejected.length) process.exitCode = 1;
 
@@ -445,7 +554,10 @@ async function main() {
     console.log("Nothing to commit.");
     return;
   }
-  const summary = accepted.map((plan) => `${plan.appId} ${plan.latestVersion}`).join(", ");
+  const summary = accepted.map((plan) => {
+    const versions = plan.targets?.map((target) => target.version) ?? [plan.latestVersion];
+    return `${plan.appId} ${versions.join(", ")}`;
+  }).join("; ");
   run("git", ["commit", "-m", `chore(apps): update ${summary} [skip catalog]`]);
   run("git", ["push", "origin", "HEAD:main"]);
   console.log(`Published ${accepted.length} update(s).`);

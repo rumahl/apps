@@ -1,5 +1,6 @@
 {
   "formatVersion": 1,
+  "historySince": "2026-08-01",
   "apps": {
     "app.immich.server": {
       "source": {

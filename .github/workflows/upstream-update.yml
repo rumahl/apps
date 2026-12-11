@@ -99,7 +99,7 @@ jobs:
           RUMAHL_REQUIRED_PLATFORMS: linux/amd64,linux/arm64
         run: |
           set -euo pipefail
-          node scripts/auto-update.mjs --app "$APP"
+          node scripts/auto-update.mjs --app "$APP" --history
 
       - name: Commit and push
         shell: bash
