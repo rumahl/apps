@@ -878,6 +878,111 @@
           "signed": true,
           "publishedAt": "2026-11-25",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json"
+        },
+        {
+          "version": "0.13.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-17",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.4.package.json"
+        },
+        {
+          "version": "0.13.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-08",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.3.package.json"
+        },
+        {
+          "version": "0.13.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-08",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.2.package.json"
+        },
+        {
+          "version": "0.13.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-08",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.1.package.json"
+        },
+        {
+          "version": "0.13.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-03",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.0.package.json"
+        },
+        {
+          "version": "0.12.5",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-29",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.5.package.json"
+        },
+        {
+          "version": "0.12.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-25",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.4.package.json"
+        },
+        {
+          "version": "0.12.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-16",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.3.package.json"
+        },
+        {
+          "version": "0.12.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.2.package.json"
+        },
+        {
+          "version": "0.12.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.1.package.json"
+        },
+        {
+          "version": "0.12.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.0.package.json"
+        },
+        {
+          "version": "0.11.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.4.package.json"
+        },
+        {
+          "version": "0.11.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-31",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.3.package.json"
+        },
+        {
+          "version": "0.11.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-31",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.2.package.json"
+        },
+        {
+          "version": "0.11.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-25",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.1.package.json"
         }
       ],
       "sourceUrl": "https://openwebui.com/",
@@ -1766,7 +1871,7 @@
       }
     ]
   },
-  "catalogVersion": 48,
-  "expires": "2027-01-10T08:58:25Z",
+  "catalogVersion": 49,
+  "expires": "2027-01-10T08:58:46Z",
   "trustVersion": 3
 }
