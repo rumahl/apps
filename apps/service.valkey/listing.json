@@ -170,7 +170,7 @@
       "id": "CVE-2026-125941",
       "severity": "critical",
       "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
-      "introduced": "8.0.0",
+      "introduced": "8.1.0",
       "fixed": "9.2.2",
       "fixedIn": [
         "8.1.13",
