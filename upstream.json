@@ -60,7 +60,7 @@
       "source": {
         "type": "github-release",
         "repository": "NousResearch/hermes-agent",
-        "tagPattern": "^v0\\.\\d+\\.\\d+$"
+        "tagPattern": "^v\\d{1,2}\\.\\d+\\.\\d+$"
       },
       "images": {
         "main": {
