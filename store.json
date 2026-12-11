@@ -3321,6 +3321,349 @@
       ]
     },
     {
+      "id": "service.mongodb",
+      "title": "MongoDB",
+      "version": "9.0.9",
+      "summary": "Shared document database for self-hosted apps.",
+      "description": "MongoDB is a document database used by apps that store flexible, nested records instead of fixed tables. Install it once as a shared service and let compatible apps create their own database and credentials inside it.\n\nApps that need a specific MongoDB build, extra tooling or a pinned replica set keep their own private database container and are marked as dedicated in the Store.",
+      "releaseNotes": "MongoDB 9.0 is the newest major line. MongoDB 8.0 and 7.0 remain available as maintained lines for apps that have not moved yet.",
+      "publisher": "rumahl",
+      "developer": "MongoDB Inc.",
+      "developerGithub": "",
+      "developerOrg": "",
+      "developerVerified": null,
+      "publisherId": "com.rumahl",
+      "signed": true,
+      "submittedBy": "rumahl",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/9.0.9.package.json",
+      "versionHistory": [
+        {
+          "version": "9.0.9",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "MongoDB 9.0 is the newest major line. MongoDB 8.0 and 7.0 remain available as maintained lines for apps that have not moved yet.",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/9.0.9.package.json"
+        },
+        {
+          "version": "9.0.8",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/9.0.8.package.json"
+        },
+        {
+          "version": "9.0.4",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/9.0.4.package.json"
+        },
+        {
+          "version": "9.0.2",
+          "line": "9",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/9.0.2.package.json"
+        },
+        {
+          "version": "8.3.18",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.18.package.json"
+        },
+        {
+          "version": "8.3.17",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.17.package.json"
+        },
+        {
+          "version": "8.3.13",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.13.package.json"
+        },
+        {
+          "version": "8.3.11",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.11.package.json"
+        },
+        {
+          "version": "8.3.9",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.9.package.json"
+        },
+        {
+          "version": "8.3.8",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.8.package.json"
+        },
+        {
+          "version": "8.3.7",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.7.package.json"
+        },
+        {
+          "version": "8.3.4",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.4.package.json"
+        },
+        {
+          "version": "8.3.3",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.3.package.json"
+        },
+        {
+          "version": "8.2.12",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.2.12.package.json"
+        },
+        {
+          "version": "8.2.11",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.2.11.package.json"
+        },
+        {
+          "version": "8.2.10",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.2.10.package.json"
+        },
+        {
+          "version": "8.0.40",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.40.package.json"
+        },
+        {
+          "version": "8.0.38",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.38.package.json"
+        },
+        {
+          "version": "8.0.34",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.34.package.json"
+        },
+        {
+          "version": "8.0.32",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.32.package.json"
+        },
+        {
+          "version": "8.0.30",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.30.package.json"
+        },
+        {
+          "version": "8.0.29",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.29.package.json"
+        },
+        {
+          "version": "8.0.28",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.28.package.json"
+        },
+        {
+          "version": "8.0.26",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.26.package.json"
+        },
+        {
+          "version": "8.0.24",
+          "line": "8",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.0.24.package.json"
+        },
+        {
+          "version": "7.0.50",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.50.package.json"
+        },
+        {
+          "version": "7.0.48",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.48.package.json"
+        },
+        {
+          "version": "7.0.45",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.45.package.json"
+        },
+        {
+          "version": "7.0.43",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.43.package.json"
+        },
+        {
+          "version": "7.0.41",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.41.package.json"
+        },
+        {
+          "version": "7.0.40",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.40.package.json"
+        },
+        {
+          "version": "7.0.39",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.39.package.json"
+        },
+        {
+          "version": "7.0.37",
+          "line": "7",
+          "channel": "stable",
+          "releaseNotes": "",
+          "signed": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.37.package.json"
+        }
+      ],
+      "releaseLines": [
+        {
+          "id": "9",
+          "label": "MongoDB 9",
+          "channel": "stable",
+          "version": "9.0.9",
+          "status": "active",
+          "maintained": true,
+          "recommended": true,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/9.0.9.package.json"
+        },
+        {
+          "id": "8",
+          "label": "MongoDB 8",
+          "channel": "stable",
+          "version": "8.3.18",
+          "status": "lts",
+          "maintained": true,
+          "recommended": false,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/8.3.18.package.json"
+        },
+        {
+          "id": "7",
+          "label": "MongoDB 7",
+          "channel": "stable",
+          "version": "7.0.50",
+          "status": "lts",
+          "maintained": true,
+          "recommended": false,
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mongodb/7.0.50.package.json"
+        }
+      ],
+      "sourceUrl": "https://www.mongodb.com/",
+      "categories": [
+        "Services"
+      ],
+      "searchTags": [],
+      "securityAdvisories": [],
+      "rating": null,
+      "downloads": null,
+      "featured": false,
+      "permissions": [],
+      "fullAccess": false,
+      "runtime": "container",
+      "lifecycle": "always-on",
+      "system": "service",
+      "services": [
+        {
+          "id": "database",
+          "image": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
+          "kind": "mongodb",
+          "shareable": true
+        }
+      ],
+      "service": {
+        "kind": "mongodb",
+        "isolation": "database"
+      },
+      "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.mongodb/assets/icon.png",
+      "screenshots": []
+    },
+    {
       "id": "service.postgresql",
       "title": "PostgreSQL",
       "version": "19.0.0",
@@ -4975,7 +5318,7 @@
       }
     ]
   },
-  "catalogVersion": 96,
-  "expires": "2027-01-10T13:51:59Z",
+  "catalogVersion": 97,
+  "expires": "2027-01-10T13:52:16Z",
   "trustVersion": 3
 }

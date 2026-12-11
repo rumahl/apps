@@ -12,7 +12,7 @@
           "id": "database",
           "serviceKind": "mongodb",
           "sharing": "optional",
-          "image": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "image": "docker.io/library/mongo@sha256:798193aa1672bb8afd04afd2d1cca5db88e9f2f4a269215e984fbb9ecebcdee5",
           "environment": [
             {
               "name": "MONGO_INITDB_ROOT_USERNAME",
