@@ -854,10 +854,7 @@ export async function loadApps(root, trust) {
     }
     const notesFor = (release) => {
       const notes = listing.releaseNotesByVersion[release.version] || "";
-      if (release.version === listing.release) return listing.releaseNotes || notes;
-      // Historical notes stay short in the catalog; the release URL carries
-      // the full text.
-      return notes.slice(0, 2000);
+      return release.version === listing.release ? listing.releaseNotes || notes : notes;
     };
     // Releases without explicit metadata follow the longest declared line that
     // prefixes their version (0.13.4 belongs to the declared 0.13 line), then
