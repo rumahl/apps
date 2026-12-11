@@ -206,6 +206,35 @@
         }
       },
       "allowMajor": false
+    },
+    "service.postgresql": {
+      "source": {
+        "type": "docker-tag",
+        "repository": "docker.io/library/postgres",
+        "tagPattern": "^\\d+\\.\\d+$",
+        "versionSuffix": ".0"
+      },
+      "images": {
+        "postgres": {
+          "repository": "docker.io/library/postgres",
+          "tag": "{major}.{minor}"
+        }
+      },
+      "allowMajor": false
+    },
+    "service.valkey": {
+      "source": {
+        "type": "github-release",
+        "repository": "valkey-io/valkey",
+        "tagPattern": "^\\d+\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "cache": {
+          "repository": "docker.io/valkey/valkey",
+          "tag": "{version}"
+        }
+      },
+      "allowMajor": false
     }
   }
 }

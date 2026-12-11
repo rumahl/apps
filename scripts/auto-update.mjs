@@ -261,19 +261,34 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   const currentVersion = listing.release;
   const currentManifest = await readJson(currentManifestPath(appId, currentVersion));
   const available = await upstreamReleases(entry.source);
-  const latest = available[0] ?? null;
-  if (!latest) return {appId, currentVersion, skipped: "no stable upstream release found"};
+  if (available.length === 0) return {appId, currentVersion, skipped: "no stable upstream release found"};
+  const latestOverall = available[0];
+  const currentMajor = majorVersion(currentVersion);
+  const sameMajor = entry.allowMajor === false
+    ? available.filter((release) => majorVersion(release.version) === currentMajor)
+    : available;
+  const latest = sameMajor[0] ?? null;
 
-  const isMajorUpgrade = compareVersions(latest.version, currentVersion) > 0
-    && entry.allowMajor === false
-    && majorVersion(latest.version) !== majorVersion(currentVersion);
-  if (isMajorUpgrade && !history) {
-    return {
-      appId,
-      currentVersion,
-      latestVersion: latest.version,
-      skipped: `major upgrade ${currentVersion} -> ${latest.version} needs review`,
-    };
+  if (!history && entry.allowMajor === false) {
+    if (!latest) {
+      return {
+        appId,
+        currentVersion,
+        latestVersion: latestOverall.version,
+        skipped: `no stable ${currentMajor}.x release; major upgrade ${currentVersion} -> ${latestOverall.version} needs review`,
+      };
+    }
+    if (compareVersions(latest.version, currentVersion) <= 0) {
+      const newerMajor = majorVersion(latestOverall.version) !== currentMajor ? latestOverall : null;
+      return {
+        appId,
+        currentVersion,
+        latestVersion: newerMajor ? newerMajor.version : latest.version,
+        skipped: newerMajor
+          ? `major upgrade ${currentVersion} -> ${newerMajor.version} needs review`
+          : "already current",
+      };
+    }
   }
 
   let candidates;
@@ -289,13 +304,21 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     }
     candidates.sort((left, right) => compareVersions(left.version, right.version));
   } else {
+    if (!latest) {
+      return {appId, currentVersion, latestVersion: latestOverall.version, skipped: "no stable release in the current major"};
+    }
     if (compareVersions(latest.version, currentVersion) <= 0) {
       return {appId, currentVersion, latestVersion: latest.version, skipped: "already current"};
     }
     candidates = [latest];
   }
   if (candidates.length === 0) {
-    return {appId, currentVersion, latestVersion: latest.version, skipped: "already current"};
+    return {
+      appId,
+      currentVersion,
+      latestVersion: latest?.version ?? latestOverall.version,
+      skipped: "already current",
+    };
   }
 
   const targets = [];
@@ -304,6 +327,7 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
       targets.push(await planRelease(appId, entry, currentManifest, release));
     } catch (error) {
       const mustResolve = history
+        && latest
         && release.version === latest.version
         && compareVersions(latest.version, currentVersion) > 0;
       if (mustResolve) throw error;
@@ -311,7 +335,12 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     }
   }
   if (targets.length === 0) {
-    return {appId, currentVersion, latestVersion: latest.version, skipped: "no resolvable upstream release"};
+    return {
+      appId,
+      currentVersion,
+      latestVersion: latest?.version ?? latestOverall.version,
+      skipped: "no resolvable upstream release",
+    };
   }
   // Backfilled history may end below the already published version, and an app
   // without automatic major upgrades may add a newer line without promoting
