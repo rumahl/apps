@@ -103,5 +103,121 @@
       "label": "Valkey 9",
       "status": "active"
     }
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-125939",
+      "severity": "high",
+      "summary": "Script debugger use-after-free when the enabling client disconnects.",
+      "introduced": "0.0.0",
+      "fixed": "7.2.17",
+      "fixedIn": [
+        "8.0.14",
+        "8.1.13",
+        "9.0.9",
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125939"
+    },
+    {
+      "id": "CVE-2026-125944",
+      "severity": "high",
+      "summary": "Sentinel hello messages disclose the primary password and can redirect monitoring to an attacker address.",
+      "introduced": "0.0.0",
+      "fixed": "7.2.17",
+      "fixedIn": [
+        "8.0.14",
+        "8.1.13",
+        "9.0.9",
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125944"
+    },
+    {
+      "id": "CVE-2026-125945",
+      "severity": "high",
+      "summary": "Sentinel configuration injection through a newline in a hello hostname.",
+      "introduced": "0.0.0",
+      "fixed": "7.2.17",
+      "fixedIn": [
+        "8.0.14",
+        "8.1.13",
+        "9.0.9",
+        "9.1.5",
+        "9.2.2"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125945"
+    },
+    {
+      "id": "CVE-2026-125940",
+      "severity": "high",
+      "summary": "Use-after-free when RESTORE loads a hash with a duplicate expired field.",
+      "introduced": "9.0.0",
+      "fixed": "9.2.2",
+      "fixedIn": [
+        "9.0.9",
+        "9.1.5"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125940"
+    },
+    {
+      "id": "CVE-2026-125941",
+      "severity": "critical",
+      "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
+      "introduced": "8.0.0",
+      "fixed": "9.2.2",
+      "fixedIn": [
+        "8.1.13",
+        "9.0.9",
+        "9.1.5"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
+    },
+    {
+      "id": "CVE-2026-125943",
+      "severity": "critical",
+      "summary": "Heap buffer overflow in the script debugger print command after a failed eval.",
+      "introduced": "9.0.0",
+      "fixed": "9.2.2",
+      "fixedIn": [
+        "9.0.9",
+        "9.1.5"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125943"
+    },
+    {
+      "id": "CVE-2026-125946",
+      "severity": "critical",
+      "summary": "Integer overflow in the HSETEX field count leaks memory and corrupts the propagation vector.",
+      "introduced": "9.0.0",
+      "fixed": "9.2.2",
+      "fixedIn": [
+        "9.0.9",
+        "9.1.5"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125946"
+    },
+    {
+      "id": "CVE-2026-125947",
+      "severity": "high",
+      "summary": "Use-after-free of the running Lua state when a function calls CLUSTER REPLICATE NO ONE.",
+      "introduced": "9.0.0",
+      "fixed": "9.2.2",
+      "fixedIn": [
+        "9.0.9",
+        "9.1.5"
+      ],
+      "publishedAt": "2026-12-09",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125947"
+    }
+  ]
 }

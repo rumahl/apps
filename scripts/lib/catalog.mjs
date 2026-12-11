@@ -537,6 +537,86 @@ const CHANNEL_ID = /^[a-z][a-z0-9-]{0,31}$/;
 const LINE_STATUS = new Set(["active", "lts", "deprecated", "eol"]);
 const SECURITY_SEVERITIES = new Set(["critical", "high", "medium", "low"]);
 
+function advisoryFixedVersions(advisory) {
+  return advisory.fixedIn ? [advisory.fixed, ...advisory.fixedIn] : [advisory.fixed];
+}
+
+function minorLine(version) {
+  const match = /^(\d+)\.(\d+)/.exec(version);
+  return match ? `${match[1]}.${match[2]}` : version;
+}
+
+// A release is only fixed when the same maintenance line carries a fix. A
+// backport to 8.1 does not protect a server that still runs 8.0.
+function advisoryAffects(advisory, version) {
+  if (compareVersions(version, advisory.introduced) < 0) return false;
+  return !advisoryFixedVersions(advisory).some((fixed) =>
+    minorLine(fixed) === minorLine(version) && compareVersions(version, fixed) >= 0);
+}
+
+function advisoryNearestFix(advisory, version) {
+  const candidates = advisoryFixedVersions(advisory)
+    .filter((fixed) => compareVersions(fixed, version) > 0)
+    .sort(compareVersions);
+  const major = version.split(".")[0];
+  return candidates.find((fixed) => fixed.split(".")[0] === major)
+    ?? candidates[0]
+    ?? advisory.fixed;
+}
+
+function securityAdvisories(value, file) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 128) {
+    throw new ValidationError(file, "securityAdvisories must contain at most 128 entries");
+  }
+  const advisories = [];
+  const ids = new Set();
+  for (const [index, raw] of value.entries()) {
+    const field = `${file}:securityAdvisories[${index}]`;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new ValidationError(field, "must be an object");
+    const id = text(raw.id, `${field}.id`, 128);
+    if (ids.has(id)) throw new ValidationError(field, `duplicate advisory ${id}`);
+    ids.add(id);
+    const severity = text(raw.severity, `${field}.severity`, 16);
+    if (!SECURITY_SEVERITIES.has(severity)) {
+      throw new ValidationError(`${field}.severity`, "must be critical, high, medium or low");
+    }
+    const introduced = raw.introduced === undefined ? "0.0.0" : validateVersion(raw.introduced, `${field}.introduced`);
+    const fixed = validateVersion(raw.fixed, `${field}.fixed`);
+    if (compareVersions(introduced, fixed) >= 0) {
+      throw new ValidationError(`${field}.fixed`, "must be newer than introduced");
+    }
+    const fixedIn = [];
+    if (raw.fixedIn !== undefined) {
+      if (!Array.isArray(raw.fixedIn) || raw.fixedIn.length > 32) {
+        throw new ValidationError(`${field}.fixedIn`, "must contain at most 32 versions");
+      }
+      for (const [offset, entry] of raw.fixedIn.entries()) {
+        const version = validateVersion(entry, `${field}.fixedIn[${offset}]`);
+        if (compareVersions(version, introduced) <= 0) {
+          throw new ValidationError(`${field}.fixedIn[${offset}]`, "must be newer than introduced");
+        }
+        if (version !== fixed && !fixedIn.includes(version)) fixedIn.push(version);
+      }
+    }
+    const publishedAt = text(raw.publishedAt, `${field}.publishedAt`, 10, {optional: true});
+    if (publishedAt && (!/^\d{4}-\d{2}-\d{2}$/.test(publishedAt) || Number.isNaN(Date.parse(publishedAt)))) {
+      throw new ValidationError(`${field}.publishedAt`, "must be a YYYY-MM-DD date");
+    }
+    advisories.push({
+      id,
+      severity,
+      introduced,
+      fixed,
+      ...(fixedIn.length ? {fixedIn} : {}),
+      summary: text(raw.summary, `${field}.summary`, 500, {optional: true}),
+      publishedAt,
+      url: httpsUrl(raw.url, `${field}.url`),
+    });
+  }
+  return advisories;
+}
+
 function releaseNotesByVersion(value, file) {
   const notes = {};
   if (value === undefined) return notes;
@@ -758,6 +838,7 @@ function commonListing(value, file, kind) {
     releaseNotesByVersion: releaseNotesByVersion(value.releaseNotesByVersion, file),
     releaseUrls: releaseUrls(value.releaseUrls, file),
     securityReleases: securityReleases(value.securityReleases, file),
+    securityAdvisories: securityAdvisories(value.securityAdvisories, file),
     releaseMeta: releaseMeta(value.releaseMeta, file),
     lineInfo: lineInfo(value.lineInfo, file),
   };
@@ -894,6 +975,18 @@ export async function loadApps(root, trust) {
     };
     const releaseSummary = releases.map((release) => {
       const meta = metaFor(release.version);
+      const advisories = listing.securityAdvisories.filter((advisory) => advisoryAffects(advisory, release.version));
+      const fixedAdvisory = listing.securityAdvisories.find((advisory) =>
+        advisoryFixedVersions(advisory).includes(release.version));
+      const security = listing.securityReleases[release.version]
+        ?? (fixedAdvisory
+          ? {
+              advisory: fixedAdvisory.id,
+              severity: fixedAdvisory.severity,
+              ...(fixedAdvisory.summary ? {summary: fixedAdvisory.summary} : {}),
+              ...(fixedAdvisory.url ? {url: fixedAdvisory.url} : {}),
+            }
+          : undefined);
       return {
         version: release.version,
         line: meta.line,
@@ -902,7 +995,19 @@ export async function loadApps(root, trust) {
         signed: release.signed,
         ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
         ...(listing.releaseUrls[release.version] ? {releaseNotesUrl: listing.releaseUrls[release.version]} : {}),
-        ...(listing.securityReleases[release.version] ? {security: listing.securityReleases[release.version]} : {}),
+        ...(security ? {security} : {}),
+        ...(advisories.length
+          ? {
+              vulnerable: true,
+              advisories: advisories.map((advisory) => ({
+                id: advisory.id,
+                severity: advisory.severity,
+                fixed: advisoryNearestFix(advisory, release.version),
+                ...(advisory.summary ? {summary: advisory.summary} : {}),
+                ...(advisory.url ? {url: advisory.url} : {}),
+              })),
+            }
+          : {}),
       };
     });
     // A line is one maintenance branch and channel. Its head is the newest
@@ -1287,6 +1392,7 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     sourceUrl: app.source || null,
     categories: app.categories,
     searchTags: app.searchTags,
+    securityAdvisories: app.securityAdvisories,
     rating: app.rating,
     downloads: app.downloads,
     featured: app.featured,
