@@ -520,7 +520,77 @@ function developerVerification(value, field) {
   return {method, user, org: org || null, checkedAt};
 }
 
+const LINE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const CHANNEL_ID = /^[a-z][a-z0-9-]{0,31}$/;
+const LINE_STATUS = new Set(["active", "lts", "deprecated", "eol"]);
 const SECURITY_SEVERITIES = new Set(["critical", "high", "medium", "low"]);
+
+/**
+ * Default maintenance line for a version. Calendar versions such as
+ * `2026.12.2` share the `2026.12` line; everything else uses the major number.
+ */
+export function defaultLine(version) {
+  const core = String(version).split(/[+-]/, 1)[0];
+  const parts = core.split(".").map((part) => Number.parseInt(part, 10) || 0);
+  if (parts.length >= 2 && parts[0] >= 2000) return `${parts[0]}.${parts[1]}`;
+  return String(parts[0] ?? 0);
+}
+
+function releaseMeta(value, file) {
+  const meta = {};
+  if (value === undefined) return meta;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(file, "releaseMeta must be an object");
+  }
+  const entries = Object.entries(value);
+  if (entries.length > 512) throw new ValidationError(file, "releaseMeta must contain at most 512 entries");
+  for (const [version, raw] of entries) {
+    validateVersion(version, `${file}:releaseMeta.${version}`);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new ValidationError(`${file}:releaseMeta.${version}`, "must be an object");
+    }
+    const line = text(raw.line, `${file}:releaseMeta.${version}:line`, 64, {optional: true}) || defaultLine(version);
+    if (!LINE_ID.test(line)) throw new ValidationError(`${file}:releaseMeta.${version}:line`, "is invalid");
+    const channel = text(raw.channel, `${file}:releaseMeta.${version}:channel`, 32, {optional: true}) || "stable";
+    if (!CHANNEL_ID.test(channel)) throw new ValidationError(`${file}:releaseMeta.${version}:channel`, "is invalid");
+    meta[version] = {line, channel};
+  }
+  return meta;
+}
+
+function lineInfo(value, file) {
+  const info = {};
+  if (value === undefined) return info;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ValidationError(file, "lineInfo must be an object");
+  }
+  const entries = Object.entries(value);
+  if (entries.length > 64) throw new ValidationError(file, "lineInfo must contain at most 64 entries");
+  for (const [line, raw] of entries) {
+    if (!LINE_ID.test(line)) throw new ValidationError(`${file}:lineInfo.${line}`, "is invalid");
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new ValidationError(`${file}:lineInfo.${line}`, "must be an object");
+    }
+    const label = text(raw.label, `${file}:lineInfo.${line}:label`, 64, {optional: true});
+    const status = text(raw.status, `${file}:lineInfo.${line}:status`, 16, {optional: true}) || "active";
+    if (!LINE_STATUS.has(status)) {
+      throw new ValidationError(`${file}:lineInfo.${line}:status`, "must be active, lts, deprecated or eol");
+    }
+    let until;
+    if (raw.until !== undefined) {
+      until = text(raw.until, `${file}:lineInfo.${line}:until`, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Number.isNaN(Date.parse(until))) {
+        throw new ValidationError(`${file}:lineInfo.${line}:until`, "must be a YYYY-MM-DD date");
+      }
+    }
+    info[line] = {
+      label: label || line,
+      status,
+      ...(until ? {until} : {}),
+    };
+  }
+  return info;
+}
 
 function securityReleases(value, file) {
   const releases = {};
@@ -621,6 +691,8 @@ function commonListing(value, file, kind) {
     screenshotAspect: value.screenshotAspect === "portrait" ? "portrait" : undefined,
     releaseDates,
     securityReleases: securityReleases(value.securityReleases, file),
+    releaseMeta: releaseMeta(value.releaseMeta, file),
+    lineInfo: lineInfo(value.lineInfo, file),
   };
 }
 
@@ -728,13 +800,77 @@ export async function loadApps(root, trust) {
     const releaseNotesFor = (release) => release.version === listing.release
       ? listing.releaseNotes || ""
       : "";
-    const releaseSummary = releases.map((release) => ({
-      version: release.version,
-      releaseNotes: releaseNotesFor(release),
-      signed: release.signed,
-      ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
-      ...(listing.securityReleases[release.version] ? {security: listing.securityReleases[release.version]} : {}),
-    }));
+    // Releases without explicit metadata follow the longest declared line that
+    // prefixes their version (0.13.4 belongs to the declared 0.13 line), then
+    // fall back to the major or calendar line.
+    const declaredLines = [...new Set([
+      ...Object.keys(listing.lineInfo),
+      ...Object.values(listing.releaseMeta).map((meta) => meta.line),
+    ])];
+    const declaredChannels = new Map();
+    for (const meta of Object.values(listing.releaseMeta)) {
+      if (!declaredChannels.has(meta.line)) declaredChannels.set(meta.line, meta.channel);
+    }
+    const metaFor = (version) => {
+      const explicit = listing.releaseMeta[version];
+      if (explicit) return explicit;
+      let line = "";
+      for (const candidate of declaredLines) {
+        if ((version === candidate || version.startsWith(`${candidate}.`)) && candidate.length > line.length) {
+          line = candidate;
+        }
+      }
+      return line
+        ? {line, channel: declaredChannels.get(line) ?? "stable"}
+        : {line: defaultLine(version), channel: "stable"};
+    };
+    const releaseSummary = releases.map((release) => {
+      const meta = metaFor(release.version);
+      return {
+        version: release.version,
+        line: meta.line,
+        channel: meta.channel,
+        releaseNotes: releaseNotesFor(release),
+        signed: release.signed,
+        ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
+        ...(listing.securityReleases[release.version] ? {security: listing.securityReleases[release.version]} : {}),
+      };
+    });
+    // A line is one maintenance branch and channel. Its head is the newest
+    // signed release in that branch, which is what an installed device follows.
+    const lineHeads = new Map();
+    for (const release of releases) {
+      const meta = metaFor(release.version);
+      const key = `${meta.line}\u0000${meta.channel}`;
+      const head = lineHeads.get(key);
+      if (!head || compareVersions(release.version, head.version) > 0) lineHeads.set(key, release);
+    }
+    const recommendedMeta = metaFor(listing.release);
+    const recommendedHead = lineHeads.get(`${recommendedMeta.line}\u0000${recommendedMeta.channel}`);
+    if (recommendedHead && compareVersions(recommendedHead.version, listing.release) > 0) {
+      console.warn(
+        `App ${listing.id}: release ${listing.release} is behind ${recommendedHead.version} in its line; the store offers ${recommendedHead.version}.`,
+      );
+    }
+    const releaseLines = [...lineHeads.entries()]
+      .map(([, release]) => {
+        const meta = metaFor(release.version);
+        const info = listing.lineInfo[meta.line];
+        const recommended = meta.line === recommendedMeta.line && meta.channel === recommendedMeta.channel;
+        return {
+          id: meta.line,
+          label: info?.label ?? meta.line,
+          channel: meta.channel,
+          version: release.version,
+          status: info?.status ?? "active",
+          maintained: recommended || Boolean(info),
+          ...(info?.until ? {until: info.until} : {}),
+          recommended,
+          ...(listing.releaseDates[release.version] ? {publishedAt: listing.releaseDates[release.version]} : {}),
+          ...(listing.securityReleases[release.version] ? {security: listing.securityReleases[release.version]} : {}),
+        };
+      })
+      .sort((left, right) => compareVersions(right.version, left.version));
     const derivedPermissions = Array.isArray(current.manifest.app.permissions)
       ? current.manifest.app.permissions.map((request) => request?.id).filter((value) => typeof value === "string")
       : [];
@@ -749,6 +885,7 @@ export async function loadApps(root, trust) {
       appRoot,
       releases,
       versionHistory: releaseSummary,
+      releaseLines,
     });
   }
   return entries;
@@ -1071,6 +1208,10 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     versionHistory: app.versionHistory.map((release) => ({
       ...release,
       packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(release.version)}.package.json`,
+    })),
+    releaseLines: app.releaseLines.map((line) => ({
+      ...line,
+      packageUrl: `${rawBaseUrl}/packages/${encodeURIComponent(app.id)}/${encodeURIComponent(line.version)}.package.json`,
     })),
     sourceUrl: app.source || null,
     categories: app.categories,
