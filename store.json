@@ -1520,6 +1520,83 @@
           "signed": true,
           "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json"
+        },
+        {
+          "version": "3.31.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-11-13",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.31.0.package.json"
+        },
+        {
+          "version": "3.30.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-31",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.30.0.package.json"
+        },
+        {
+          "version": "3.29.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-17",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.29.0.package.json"
+        },
+        {
+          "version": "3.28.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.28.0.package.json"
+        },
+        {
+          "version": "3.27.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-17",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.27.0.package.json"
+        },
+        {
+          "version": "3.26.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-14",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.26.0.package.json"
+        },
+        {
+          "version": "3.25.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-04",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.25.1.package.json"
+        },
+        {
+          "version": "3.25.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-02",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.25.0.package.json"
+        },
+        {
+          "version": "3.24.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.24.0.package.json"
+        },
+        {
+          "version": "3.23.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-18",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.23.1.package.json"
+        },
+        {
+          "version": "3.23.0",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-18",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.23.0.package.json"
         }
       ],
       "sourceUrl": "https://docs.mealie.io/",
@@ -2165,7 +2242,7 @@
       }
     ]
   },
-  "catalogVersion": 52,
-  "expires": "2027-01-10T08:59:38Z",
+  "catalogVersion": 53,
+  "expires": "2027-01-10T08:59:54Z",
   "trustVersion": 3
 }

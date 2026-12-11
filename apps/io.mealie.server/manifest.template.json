@@ -114,5 +114,6 @@
         "reason": "Connect to the services and devices this app manages."
       }
     ]
-  }
+  },
+  "files": []
 }
