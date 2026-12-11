@@ -73,7 +73,6 @@ jobs:
           fi
 
       - name: Write signing keys
-        if: ${{ github.event.action != 'security-advisory' }}
         shell: bash
         env:
           CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
