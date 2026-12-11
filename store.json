@@ -6149,16 +6149,6 @@
             "summary": "Script debugger use-after-free when the enabling client disconnects.",
             "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125939"
           },
-          "vulnerable": true,
-          "advisories": [
-            {
-              "id": "CVE-2026-125941",
-              "severity": "critical",
-              "fixed": "8.1.13",
-              "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
-            }
-          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/8.0.14.package.json"
         },
         {
@@ -6191,13 +6181,6 @@
               "fixed": "8.0.14",
               "summary": "Sentinel configuration injection through a newline in a hello hostname.",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125945"
-            },
-            {
-              "id": "CVE-2026-125941",
-              "severity": "critical",
-              "fixed": "8.1.13",
-              "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/8.0.13.package.json"
@@ -6232,13 +6215,6 @@
               "fixed": "8.0.14",
               "summary": "Sentinel configuration injection through a newline in a hello hostname.",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125945"
-            },
-            {
-              "id": "CVE-2026-125941",
-              "severity": "critical",
-              "fixed": "8.1.13",
-              "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/8.0.12.package.json"
@@ -6273,13 +6249,6 @@
               "fixed": "8.0.14",
               "summary": "Sentinel configuration injection through a newline in a hello hostname.",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125945"
-            },
-            {
-              "id": "CVE-2026-125941",
-              "severity": "critical",
-              "fixed": "8.1.13",
-              "summary": "Heap buffer overflow in the argument splitter for arguments over 4 GiB, reachable through FUNCTION RESTORE.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125941"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.valkey/8.0.11.package.json"
@@ -6474,7 +6443,7 @@
         {
           "id": "CVE-2026-125941",
           "severity": "critical",
-          "introduced": "8.0.0",
+          "introduced": "8.1.0",
           "fixed": "9.2.2",
           "fixedIn": [
             "8.1.13",
@@ -6849,7 +6818,7 @@
       }
     ]
   },
-  "catalogVersion": 104,
-  "expires": "2027-01-10T14:05:41Z",
+  "catalogVersion": 106,
+  "expires": "2027-01-10T14:17:35Z",
   "trustVersion": 3
 }
