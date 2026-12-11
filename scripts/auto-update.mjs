@@ -144,7 +144,12 @@ async function dockerTags(repository) {
     );
     const results = data?.results;
     if (!Array.isArray(results)) throw new UpstreamError(`Docker tags for ${repository} are invalid`);
-    tags.push(...results.map((entry) => entry?.name).filter((name) => typeof name === "string"));
+    tags.push(...results
+      .filter((entry) => typeof entry?.name === "string")
+      .map((entry) => ({
+        name: entry.name,
+        ...(typeof entry.last_updated === "string" ? {last_updated: entry.last_updated} : {}),
+      })));
     if (!data.next) break;
   }
   return tags;

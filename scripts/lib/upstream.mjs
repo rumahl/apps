@@ -116,6 +116,9 @@ export function selectDockerTags(tags, {tagPattern = "", versionSuffix = ""} = {
   for (const entry of tags) {
     const tag = typeof entry === "string" ? entry : entry?.name;
     if (typeof tag !== "string" || !tag || !matches(tagPattern, tag)) continue;
+    const publishedAt = typeof entry === "object" && typeof entry?.last_updated === "string"
+      ? entry.last_updated
+      : "";
     let version;
     try {
       version = normalizeTagVersion(tag, versionSuffix);
@@ -125,7 +128,7 @@ export function selectDockerTags(tags, {tagPattern = "", versionSuffix = ""} = {
     if (version.includes("-")) continue;
     if (seen.has(version)) continue;
     seen.add(version);
-    candidates.push({tag, version, notes: "", publishedAt: ""});
+    candidates.push({tag, version, notes: "", publishedAt});
   }
   candidates.sort((left, right) => compareVersions(right.version, left.version));
   return candidates;
