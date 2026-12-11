@@ -1216,11 +1216,67 @@
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.4.package.json"
         },
         {
+          "version": "1.106.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-12-02",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.3.package.json"
+        },
+        {
           "version": "1.104.7",
           "releaseNotes": "",
           "signed": true,
           "publishedAt": "2026-11-12",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.7.package.json"
+        },
+        {
+          "version": "1.104.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-28",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.4.package.json"
+        },
+        {
+          "version": "1.104.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.2.package.json"
+        },
+        {
+          "version": "1.104.1",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-10-07",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.104.1.package.json"
+        },
+        {
+          "version": "1.102.5",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-29",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.102.5.package.json"
+        },
+        {
+          "version": "1.102.4",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-09-10",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.102.4.package.json"
+        },
+        {
+          "version": "1.102.3",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-20",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.102.3.package.json"
+        },
+        {
+          "version": "1.102.2",
+          "releaseNotes": "",
+          "signed": true,
+          "publishedAt": "2026-08-04",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.102.2.package.json"
         }
       ],
       "sourceUrl": "https://tailscale.com/",
@@ -1983,7 +2039,7 @@
       }
     ]
   },
-  "catalogVersion": 50,
-  "expires": "2027-01-10T08:59:06Z",
+  "catalogVersion": 51,
+  "expires": "2027-01-10T08:59:20Z",
   "trustVersion": 3
 }
