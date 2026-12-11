@@ -268,7 +268,8 @@
       "signed": false,
       "curatedBy": "rumahl",
       "availableAt": null,
-      "availabilityNote": "In development"
+      "availabilityNote": "In development",
+      "system": "service"
     }
   ]
 }

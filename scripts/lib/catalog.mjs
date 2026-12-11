@@ -1168,6 +1168,7 @@ async function loadShowcase(root, rawBaseUrl) {
       developerOrg: githubLogin(value.developerOrg, `${file}:apps[${index}].developerOrg`),
       developerVerified: developerVerification(value.developerVerified, `${file}:apps[${index}].developerVerified`),
       signed: false,
+      ...(value.system === "app" || value.system === "service" ? {system: value.system} : {}),
       publisherId: value.publisherId === undefined
         ? ""
         : validatePublisherId(value.publisherId, `${file}:apps[${index}].publisherId`),
@@ -1243,6 +1244,7 @@ export async function buildCatalog(root, {rawBaseUrl}) {
     fullAccess: app.fullAccess,
     runtime: app.manifest.app.runtime.kind,
     lifecycle: app.manifest.app.lifecycle ?? "on-demand",
+    ...(app.manifest.app.service ? {system: "service"} : {}),
     services: Array.isArray(app.manifest.app.runtime.services)
       ? app.manifest.app.runtime.services.slice(0, MAX_SERVICES).map((service) => {
           const kind = serviceKindFor(service);
