@@ -5361,10 +5361,10 @@
     {
       "id": "io.mealie.server",
       "title": "Mealie",
-      "version": "3.32.0",
+      "version": "3.33.0",
       "summary": "Keep recipes, meal plans and shopping lists together.",
       "description": "Import a recipe from a supported website or write one in the editor. Organise recipes with tags and categories, plan meals for the week and add ingredients to a shopping list. The web interface lets a household use the same recipe collection from multiple devices.",
-      "releaseNotes": "",
+      "releaseNotes": "# 🍴🍴🍴🍴🍴🍴\r\n\r\n⚠️⚠️⚠️ IMPORTANT SECURITY UPDATE ⚠️⚠️⚠️\r\n\r\nRecently [several critical vulnerabilities have been published in `orjson`](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson). This PR replaces `orjson` with `meteorjson`, which is a fork of `orjson` with the vulnerabilities patched (thanks @giampierobono for the PR).\r\n\r\nWe recommend you update to this version of Mealie as soon as you can to resolve these security vulnerabilities.\r\n\r\nIn addition to the security update, this version comes with a few new features and a ton of other bug fixes, so grab it while it's hot!\r\n\r\n## ✨ New features\r\n\r\n- feat: use On Hand foods in the Recipe Finder when you select no food or tool @savor160 (#8952)\r\n- feat: add slice, stalk, sheet, and drop to seeded units @111chap (#8991)\r\n- feat: manually edit or clear last made date @michael-genson (#9403)\r\n\r\n## 🐛 Bug fixes\r\n\r\n- fix: skip TikTok post audio track in video transcription @Tanmai1808 (#9121)\r\n- fix: apply newly-added aliases to later ingredients in the parser dialog @wrobelda (#9024)\r\n- fix: ignore outdated responses in the recipe finder @Syogo-Suganoya (#9350)\r\n- fix: keep recipe images when importing a migration twice @Syogo-Suganoya (#9349)\r\n- fix: ignore outdated responses in the recipe list @michael-genson (#9352)\r\n- fix: keep a stable order for tied rows across pages @Syogo-Suganoya (#9368)\r\n- fix: convert recipe quantities when shopping list items merge units @SahilArate (#9371)\r\n- fix: keep recipe references when an item update omits them @SahilArate (#9370)\r\n- fix: sort cookbooks by position on the editor @frecklehead (#9398)\r\n- fix: don't create \"I made this\" from meal plan if a manual entry exists @michael-genson (#9402)\r\n- fix: invalid iCal file (empty line at end of file) @subNiels (#9125)\r\n- fix(deps): replace orjson with meteorjson to fix orjson 3.13.0 advisories @giampierobono (#9439)\r\n\r\n## 🧰 Maintenance\r\n\r\n<details>\r\n<summary>10 changes</summary>\r\n\r\n- chore(l10n): New Crowdin updates @hay-kot (#9341)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9347)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9357)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9364)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9375)\r\n- chore(l10n): Crowdin locale sync @[mealie-actions[bot]](https://github.com/apps/mealie-actions) (#9377)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9384)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9417)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9419)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9445)\r\n</details>\r\n\r\n## 📚 Documentation\r\n\r\n- docs: update ingredient parser guide for the NLP parser @Teaz7 (#9272)\r\n\r\n## ⬆️ Dependency updates\r\n\r\n<details>\r\n<summary>48 changes</summary>\r\n\r\n- chore(deps): update dependency zensical to v0.1.4 @[renovate[bot]](https://github.com/apps/renovate) (#9338)\r\n- fix(deps): update dependency httpx-curl-cffi to v0.1.7 @[renovate[bot]](https://github.com/apps/renovate) (#9340)\r\n- chore(deps): update dependency lxml-html-clean to v0.4.7 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9342)\r\n- fix(deps): update dependency uvicorn to v0.55.0 @[renovate[bot]](https://github.com/apps/renovate) (#9346)\r\n- chore(deps): update mise to v2026.11.15 @[renovate[bot]](https://github.com/apps/renovate) (#9354)\r\n- fix(deps): update dependency lxml to v6.2.1 @[renovate[bot]](https://github.com/apps/renovate) (#9355)\r\n- chore(deps): update dependency dompurify to v3.5.0 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9358)\r\n- chore(deps): update dependency pylint to v4.1.5 @[renovate[bot]](https://github.com/apps/renovate) (#9359)\r\n- chore(deps): update dependency filelock to v4.3.0 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9360)\r\n- chore(deps): update dependency vue-i18n to v11.4.22 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9361)\r\n- chore(deps): update dependency coverage to v7.18.0 @[renovate[bot]](https://github.com/apps/renovate) (#9362)\r\n- chore(deps): update dependency pnpm to v12.25.1 @[renovate[bot]](https://github.com/apps/renovate) (#9363)\r\n- chore(deps): update mise to v2026.11.16 @[renovate[bot]](https://github.com/apps/renovate) (#9369)\r\n- chore(deps): update dependency httpx2 to v2.17.0 @[renovate[bot]](https://github.com/apps/renovate) (#9372)\r\n- fix(deps): update dependency openai to v3.61.0 @[renovate[bot]](https://github.com/apps/renovate) (#9376)\r\n- chore(deps): update mise to v2026.12.0 @[renovate[bot]](https://github.com/apps/renovate) (#9378)\r\n- chore(deps): update dependency uv to v0.13.11 @[renovate[bot]](https://github.com/apps/renovate) (#9383)\r\n- chore(deps): update jdx/mise-action digest to 7e2b3c3 @[renovate[bot]](https://github.com/apps/renovate) (#9382)\r\n- chore(deps): update dependency uv to v0.13.12 @[renovate[bot]](https://github.com/apps/renovate) (#9385)\r\n- fix(deps): update dependency rapidfuzz to v3.14.7 @[renovate[bot]](https://github.com/apps/renovate) (#9386)\r\n- chore(deps): update dependency pnpm to v12.26.0 @[renovate[bot]](https://github.com/apps/renovate) (#9388)\r\n- fix(deps): update dependency bcrypt to v5.1.0 @[renovate[bot]](https://github.com/apps/renovate) (#9389)\r\n- fix(deps): update dependency openai to v3.62.2 @[renovate[bot]](https://github.com/apps/renovate) (#9391)\r\n- chore(deps): update mise to v2026.12.1 @[renovate[bot]](https://github.com/apps/renovate) (#9394)\r\n- fix(deps): update dependency authlib to v1.9.11 @[renovate[bot]](https://github.com/apps/renovate) (#9396)\r\n- chore(deps): update dependency zensical to v0.1.5 @[renovate[bot]](https://github.com/apps/renovate) (#9401)\r\n- chore(deps): update dependency pipx:semgrep to v1.188.0 @[renovate[bot]](https://github.com/apps/renovate) (#9406)\r\n- fix(deps): update dependency pydantic-settings to v2.16.4 @[renovate[bot]](https://github.com/apps/renovate) (#9408)\r\n- chore(deps): update mise to v2026.12.2 @[renovate[bot]](https://github.com/apps/renovate) (#9407)\r\n- fix(dep",
       "publisher": "rumahl",
       "developer": "Mealie contributors",
       "developerGithub": "",
@@ -5373,8 +5373,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.33.0.package.json",
       "versionHistory": [
+        {
+          "version": "3.33.0",
+          "line": "3",
+          "channel": "stable",
+          "releaseNotes": "# 🍴🍴🍴🍴🍴🍴\r\n\r\n⚠️⚠️⚠️ IMPORTANT SECURITY UPDATE ⚠️⚠️⚠️\r\n\r\nRecently [several critical vulnerabilities have been published in `orjson`](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson). This PR replaces `orjson` with `meteorjson`, which is a fork of `orjson` with the vulnerabilities patched (thanks @giampierobono for the PR).\r\n\r\nWe recommend you update to this version of Mealie as soon as you can to resolve these security vulnerabilities.\r\n\r\nIn addition to the security update, this version comes with a few new features and a ton of other bug fixes, so grab it while it's hot!\r\n\r\n## ✨ New features\r\n\r\n- feat: use On Hand foods in the Recipe Finder when you select no food or tool @savor160 (#8952)\r\n- feat: add slice, stalk, sheet, and drop to seeded units @111chap (#8991)\r\n- feat: manually edit or clear last made date @michael-genson (#9403)\r\n\r\n## 🐛 Bug fixes\r\n\r\n- fix: skip TikTok post audio track in video transcription @Tanmai1808 (#9121)\r\n- fix: apply newly-added aliases to later ingredients in the parser dialog @wrobelda (#9024)\r\n- fix: ignore outdated responses in the recipe finder @Syogo-Suganoya (#9350)\r\n- fix: keep recipe images when importing a migration twice @Syogo-Suganoya (#9349)\r\n- fix: ignore outdated responses in the recipe list @michael-genson (#9352)\r\n- fix: keep a stable order for tied rows across pages @Syogo-Suganoya (#9368)\r\n- fix: convert recipe quantities when shopping list items merge units @SahilArate (#9371)\r\n- fix: keep recipe references when an item update omits them @SahilArate (#9370)\r\n- fix: sort cookbooks by position on the editor @frecklehead (#9398)\r\n- fix: don't create \"I made this\" from meal plan if a manual entry exists @michael-genson (#9402)\r\n- fix: invalid iCal file (empty line at end of file) @subNiels (#9125)\r\n- fix(deps): replace orjson with meteorjson to fix orjson 3.13.0 advisories @giampierobono (#9439)\r\n\r\n## 🧰 Maintenance\r\n\r\n<details>\r\n<summary>10 changes</summary>\r\n\r\n- chore(l10n): New Crowdin updates @hay-kot (#9341)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9347)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9357)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9364)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9375)\r\n- chore(l10n): Crowdin locale sync @[mealie-actions[bot]](https://github.com/apps/mealie-actions) (#9377)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9384)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9417)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9419)\r\n- chore(l10n): New Crowdin updates @hay-kot (#9445)\r\n</details>\r\n\r\n## 📚 Documentation\r\n\r\n- docs: update ingredient parser guide for the NLP parser @Teaz7 (#9272)\r\n\r\n## ⬆️ Dependency updates\r\n\r\n<details>\r\n<summary>48 changes</summary>\r\n\r\n- chore(deps): update dependency zensical to v0.1.4 @[renovate[bot]](https://github.com/apps/renovate) (#9338)\r\n- fix(deps): update dependency httpx-curl-cffi to v0.1.7 @[renovate[bot]](https://github.com/apps/renovate) (#9340)\r\n- chore(deps): update dependency lxml-html-clean to v0.4.7 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9342)\r\n- fix(deps): update dependency uvicorn to v0.55.0 @[renovate[bot]](https://github.com/apps/renovate) (#9346)\r\n- chore(deps): update mise to v2026.11.15 @[renovate[bot]](https://github.com/apps/renovate) (#9354)\r\n- fix(deps): update dependency lxml to v6.2.1 @[renovate[bot]](https://github.com/apps/renovate) (#9355)\r\n- chore(deps): update dependency dompurify to v3.5.0 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9358)\r\n- chore(deps): update dependency pylint to v4.1.5 @[renovate[bot]](https://github.com/apps/renovate) (#9359)\r\n- chore(deps): update dependency filelock to v4.3.0 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9360)\r\n- chore(deps): update dependency vue-i18n to v11.4.22 [security] @[renovate[bot]](https://github.com/apps/renovate) (#9361)\r\n- chore(deps): update dependency coverage to v7.18.0 @[renovate[bot]](https://github.com/apps/renovate) (#9362)\r\n- chore(deps): update dependency pnpm to v12.25.1 @[renovate[bot]](https://github.com/apps/renovate) (#9363)\r\n- chore(deps): update mise to v2026.11.16 @[renovate[bot]](https://github.com/apps/renovate) (#9369)\r\n- chore(deps): update dependency httpx2 to v2.17.0 @[renovate[bot]](https://github.com/apps/renovate) (#9372)\r\n- fix(deps): update dependency openai to v3.61.0 @[renovate[bot]](https://github.com/apps/renovate) (#9376)\r\n- chore(deps): update mise to v2026.12.0 @[renovate[bot]](https://github.com/apps/renovate) (#9378)\r\n- chore(deps): update dependency uv to v0.13.11 @[renovate[bot]](https://github.com/apps/renovate) (#9383)\r\n- chore(deps): update jdx/mise-action digest to 7e2b3c3 @[renovate[bot]](https://github.com/apps/renovate) (#9382)\r\n- chore(deps): update dependency uv to v0.13.12 @[renovate[bot]](https://github.com/apps/renovate) (#9385)\r\n- fix(deps): update dependency rapidfuzz to v3.14.7 @[renovate[bot]](https://github.com/apps/renovate) (#9386)\r\n- chore(deps): update dependency pnpm to v12.26.0 @[renovate[bot]](https://github.com/apps/renovate) (#9388)\r\n- fix(deps): update dependency bcrypt to v5.1.0 @[renovate[bot]](https://github.com/apps/renovate) (#9389)\r\n- fix(deps): update dependency openai to v3.62.2 @[renovate[bot]](https://github.com/apps/renovate) (#9391)\r\n- chore(deps): update mise to v2026.12.1 @[renovate[bot]](https://github.com/apps/renovate) (#9394)\r\n- fix(deps): update dependency authlib to v1.9.11 @[renovate[bot]](https://github.com/apps/renovate) (#9396)\r\n- chore(deps): update dependency zensical to v0.1.5 @[renovate[bot]](https://github.com/apps/renovate) (#9401)\r\n- chore(deps): update dependency pipx:semgrep to v1.188.0 @[renovate[bot]](https://github.com/apps/renovate) (#9406)\r\n- fix(deps): update dependency pydantic-settings to v2.16.4 @[renovate[bot]](https://github.com/apps/renovate) (#9408)\r\n- chore(deps): update mise to v2026.12.2 @[renovate[bot]](https://github.com/apps/renovate) (#9407)\r\n- fix(dep",
+          "signed": true,
+          "publishedAt": "2026-12-12",
+          "releaseNotesUrl": "https://github.com/mealie-recipes/mealie/releases/tag/v3.33.0",
+          "security": {
+            "advisory": "CVE-2026-137199",
+            "severity": "critical",
+            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.33.0.package.json"
+        },
         {
           "version": "3.32.0",
           "line": "3",
@@ -5383,6 +5398,16 @@
           "signed": true,
           "publishedAt": "2026-12-02",
           "releaseNotesUrl": "https://github.com/mealie-recipes/mealie/releases/tag/v3.32.0",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json"
         },
         {
@@ -5399,6 +5424,16 @@
             "summary": "Missing authorization on comment creation allows cross-group injection on private recipes",
             "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-2hj2-4g8p-5gvc"
           },
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.31.0.package.json"
         },
         {
@@ -5563,6 +5598,13 @@
               "fixed": "3.31.0",
               "summary": "Bulk URL recipe import lets a user take over another group's categories and tags (unpatched sibling of GHSA-99wf-32rc-2767)",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-r278-7hwx-c6cr"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.30.0.package.json"
@@ -5743,6 +5785,13 @@
               "fixed": "3.30.0",
               "summary": "Missing can_organize authorization on Units and Tools mutation endpoints (broken function-level authorization / vertical privesc)",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-vfrg-4mv4-26c3"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.29.0.package.json"
@@ -5931,6 +5980,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.28.0.package.json"
@@ -6119,6 +6175,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.27.0.package.json"
@@ -6313,6 +6376,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.26.0.package.json"
@@ -6508,6 +6578,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.25.1.package.json"
@@ -6703,6 +6780,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.25.0.package.json"
@@ -6898,6 +6982,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.24.0.package.json"
@@ -7093,6 +7184,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.23.1.package.json"
@@ -7288,6 +7386,13 @@
               "fixed": "3.29.0",
               "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
               "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.33.0",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.23.0.package.json"
@@ -7298,12 +7403,17 @@
           "id": "3",
           "label": "3",
           "channel": "stable",
-          "version": "3.32.0",
+          "version": "3.33.0",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-02",
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.32.0.package.json"
+          "publishedAt": "2026-12-12",
+          "security": {
+            "advisory": "CVE-2026-137199",
+            "severity": "critical",
+            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/io.mealie.server/3.33.0.package.json"
         }
       ],
       "sourceUrl": "https://docs.mealie.io/",
@@ -7629,6 +7739,15 @@
           "summary": "Recipe zip import lets a user take over another group's tools and read another group's recipes",
           "publishedAt": "2026-10-17",
           "url": "https://github.com/mealie-recipes/mealie/security/advisories/GHSA-99wf-32rc-2767"
+        },
+        {
+          "id": "CVE-2026-137199",
+          "severity": "critical",
+          "introduced": "0.0.0",
+          "fixed": "3.33.0",
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+          "publishedAt": "2026-12-12",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
         }
       ],
       "rating": null,
@@ -7643,7 +7762,7 @@
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/mealie-recipes/mealie@sha256:fcf6e2da559d9cc5f8409218c735a5d95d41ba3dfb1796013807acea8258a112",
+          "image": "ghcr.io/mealie-recipes/mealie@sha256:43e341f29ce3929e90ba3492e6f72046793bb18833d81138b0b0149903882392",
           "dependsOn": [
             "database"
           ]
@@ -7652,7 +7771,8 @@
           "id": "database",
           "image": "docker.io/library/postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
           "kind": "postgresql",
-          "shareable": true
+          "shareable": true,
+          "minVersion": "13.0.0"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.mealie.server/assets/icon.png",
@@ -16699,7 +16819,7 @@
       }
     ]
   },
-  "catalogVersion": 118,
-  "expires": "2027-01-10T23:36:07Z",
+  "catalogVersion": 120,
+  "expires": "2027-01-11T17:00:55Z",
   "trustVersion": 3
 }

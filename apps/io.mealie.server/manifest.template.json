@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "io.mealie.server",
-    "version": "3.32.0",
+    "version": "3.33.0",
     "displayName": "Mealie",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/mealie-recipes/mealie@sha256:fcf6e2da559d9cc5f8409218c735a5d95d41ba3dfb1796013807acea8258a112",
+          "image": "ghcr.io/mealie-recipes/mealie@sha256:43e341f29ce3929e90ba3492e6f72046793bb18833d81138b0b0149903882392",
           "environment": [
             {
               "name": "TZ",
@@ -116,6 +116,5 @@
         "reason": "Connect to the services and devices this app manages."
       }
     ]
-  },
-  "files": []
+  }
 }
