@@ -1886,10 +1886,10 @@
     {
       "id": "com.nousresearch.hermes.server",
       "title": "Hermes Agent",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "summary": "A self-hosted AI agent with memory and skills.",
       "description": "Hermes Agent is a self-hosted AI agent by Nous Research. It keeps memory across sessions, builds reusable skills and connects to local or hosted model providers while the workspace stays on your hardware.",
-      "releaseNotes": "# Hermes Agent v1.0.2\n\n**Release Date:** December 10, 2026\n\n> Patch release. v1.0.2 ships the desktop builds v1.0.1 left out: the macOS app (.dmg / .zip), the Windows installers (x64, arm64 and the universal bundle), the Linux AppImages (x64 and arm64), plus the Microsoft Store app, Docker and the CLI. It carries everything in v1.0.1 and the fixes merged since. Full curated notes for this window ship with v1.1.0.\n\n<!-- HERMES_BUILDS_TABLE -->\n\n## What's new since v1.0.1\n\n- **Desktop builds for every platform.** The macOS, Windows standalone and Linux desktop apps now ship at the same version as the CLI, Store and Docker. Desktop apps installed from the .dmg or .exe update themselves to v1.0.2.\n- **Desktop:** switching chats no longer flickers, unmounts the composer or jumps the scroll ([#166336](https://github.com/NousResearch/hermes-agent/pull/166336)); live dictation shows its transcript above the waveform ([#166355](https://github.com/NousResearch/hermes-agent/pull/166355)); the Portal Simple controls are reachable again ([#165125](https://github.com/NousResearch/hermes-agent/pull/165125)); a signed-out Webapp tab no longer shows the message box under its sign-in screen ([#167826](https://github.com/NousResearch/hermes-agent/pull/167826)).\n- **Backup and import:** `hermes import` restores files a memory provider keeps outside the profile only under the paths that provider declares, says when and why an import must run twice, and keeps an exact undo point for every file `--keep-host` replaces ([#167678](https://github.com/NousResearch/hermes-agent/pull/167678)).\n- **Nix:** the NixOS module routes the home through a root-owned copy of the container-mode file, so a launch's `HERMES_HOME` is judged as launched ([#167480](https://github.com/NousResearch/hermes-agent/pull/167480)).\n\n## Updating\n\n- Desktop app (.dmg / .exe / AppImage): updates itself, or download it from the table above.\n- Microsoft Store app: updates through the Store.\n- CLI: `hermes update`, or re-run the installer one-liner.\n- Docker / Hermes Cloud: `nousresearch/hermes-agent:stable` (or `:latest`).\n\n**Full Changelog**: [v1.0.1...v1.0.2](https://github.com/NousResearch/hermes-agent/compare/v1.0.1...v1.0.2)\n\n> [!NOTE]\n> Published with waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 4/6)` (expected tonight: the Webapp paging test fails on CI timing (fix merged for the next patch); the installed v1.0.0 Windows app never shows Update now to the acceptance harness (under investigation); macOS install legs timed out on slow runner network; one Windows HEAD->NEXT update leg failed once after passing 3 of 3 times on this commit, waived by @teknium1)\n> Published with waived test: `Install and update E2E / windows: installer-script+desktop -> hermes-desktop-app-update (HEAD -> NEXT) / e2e` (expected tonight: the Webapp paging test fails on CI timing (fix merged for the next patch); the installed v1.0.0 Windows app never shows Update now to the acceptance harness (under investigation); macOS install legs timed out on slow runner network; one Windows HEAD->NEXT update leg failed once after passing 3 of 3 times on this commit, waived by @teknium1)\n> Published with waived test: `macOS arm64 signed-package acceptance (arm64, https://hermes-assets.nousresearch.com/releases/tag... / macOS packaged bundle (open-app-update)` (the published-v1.0.0 to new-build update tests click the wrong buttons in v1.0.0's screens (test bug, v1.0.0's updater works; driver fix in #167971), waived by @teknium1)\n> Published with waived test: `Windows signed-package acceptance (x64, https://hermes-assets.nousresearch.com/releases/tag/rc.3-... / Windows packaged bundle (open-app-update)` (the published-v1.0.0 to new-build update tests click the wrong buttons in v1.0.0's screens (test bug, v1.0.0's updater works; driver fix in #167971), waived by @teknium1)\n> Published with waived test: `Windows signed-package acceptance (arm64, https://hermes-assets.nousresearch.com/releases/tag/rc.... / Windows packaged bundle (open-app-update)` (the published-v1.0.0 to new-build update tests click the wrong buttons in v1.0.0's screens (test bug, v1.0.0's updater works; driver fix in #167971), waived by @teknium1)",
+      "releaseNotes": "# Hermes Agent v1.0.3\n\n**Release Date:** December 12, 2026\n\n> Patch release. This tag rolls up the ~372 PRs merged since v1.0.2 into a stable release for every channel: the desktop apps (macOS .dmg/.zip, Windows installers, Linux AppImages), the Microsoft Store app, the CLI, Docker and Hermes Cloud. Full curated notes for this window ship with v1.1.0.\n\n<!-- HERMES_BUILDS_TABLE -->\n\n## Windows app on v1.0.0–v1.0.2: updating to this release\n\n> **Windows Store-style app (App Installer / Store) on v1.0.0–v1.0.2: updating to this release.** The in-app update fails while the background gateway is running (error 0x80073D02; #167580). To update: click **Update now**; when it fails, leave the **\"Update Hermes Agent?\"** window open, end the Hermes gateway (`python.exe`) in Task Manager, then click **Update**. From this release on, in-app updates drain the gateway themselves (#168133).\n\n## About this release\n\nMeasured at commit `0d1146454c`, the window since v1.0.2 contains **1,660 non-merge commits** across **2,366 changed files** (+133,324 / −28,734), **372 merged PRs** and **145 closed issues**.\n\nAlso in the window, undocumented here on purpose: Gemini Transcribe 1 as a built-in speech-to-text provider, microphone and speaker selection for CLI/TUI voice, ElevenLabs Realtime and Grok as live voice engines, GPT-Live on a ChatGPT subscription sign-in, spoken progress lines and voice-answered approvals in Voice Chat, the next compaction summary prepared ahead of time by default and reused by `/compress`, goals that re-check their blocker and resume themselves, hot-reload of an updated plugin's platform adapter, a model search box in the Desktop model sheet, a faster code highlighter and many Desktop sidebar and composer speedups, and `openai/gpt-6.3-astra` in the OpenRouter and Nous Portal pickers.\n\n**Full curated release notes for this window ship with v1.1.0**, which will document everything from v1.0.0 onward — highlights, feature areas, and complete contributor credits. Nothing in this window is skipped.\n\n## Updating\n\n- Desktop app (.dmg / .exe / AppImage): updates itself, or download it from the table above.\n- Microsoft Store app: updates through the Store.\n- CLI: `hermes update`, or re-run the installer one-liner.\n- Docker / Hermes Cloud: `nousresearch/hermes-agent:stable` (or `:latest`).\n\n**Full Changelog**: [v1.0.2...v1.0.3](https://github.com/NousResearch/hermes-agent/compare/v1.0.2...v1.0.3)\n\n> [!NOTE]\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 9/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/49016509751); accepted at publish)",
       "publisher": "rumahl",
       "developer": "Nous Research",
       "developerGithub": "",
@@ -1898,8 +1898,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.0.2.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.0.3.package.json",
       "versionHistory": [
+        {
+          "version": "1.0.3",
+          "line": "1",
+          "channel": "stable",
+          "releaseNotes": "# Hermes Agent v1.0.3\n\n**Release Date:** December 12, 2026\n\n> Patch release. This tag rolls up the ~372 PRs merged since v1.0.2 into a stable release for every channel: the desktop apps (macOS .dmg/.zip, Windows installers, Linux AppImages), the Microsoft Store app, the CLI, Docker and Hermes Cloud. Full curated notes for this window ship with v1.1.0.\n\n<!-- HERMES_BUILDS_TABLE -->\n\n## Windows app on v1.0.0–v1.0.2: updating to this release\n\n> **Windows Store-style app (App Installer / Store) on v1.0.0–v1.0.2: updating to this release.** The in-app update fails while the background gateway is running (error 0x80073D02; #167580). To update: click **Update now**; when it fails, leave the **\"Update Hermes Agent?\"** window open, end the Hermes gateway (`python.exe`) in Task Manager, then click **Update**. From this release on, in-app updates drain the gateway themselves (#168133).\n\n## About this release\n\nMeasured at commit `0d1146454c`, the window since v1.0.2 contains **1,660 non-merge commits** across **2,366 changed files** (+133,324 / −28,734), **372 merged PRs** and **145 closed issues**.\n\nAlso in the window, undocumented here on purpose: Gemini Transcribe 1 as a built-in speech-to-text provider, microphone and speaker selection for CLI/TUI voice, ElevenLabs Realtime and Grok as live voice engines, GPT-Live on a ChatGPT subscription sign-in, spoken progress lines and voice-answered approvals in Voice Chat, the next compaction summary prepared ahead of time by default and reused by `/compress`, goals that re-check their blocker and resume themselves, hot-reload of an updated plugin's platform adapter, a model search box in the Desktop model sheet, a faster code highlighter and many Desktop sidebar and composer speedups, and `openai/gpt-6.3-astra` in the OpenRouter and Nous Portal pickers.\n\n**Full curated release notes for this window ship with v1.1.0**, which will document everything from v1.0.0 onward — highlights, feature areas, and complete contributor credits. Nothing in this window is skipped.\n\n## Updating\n\n- Desktop app (.dmg / .exe / AppImage): updates itself, or download it from the table above.\n- Microsoft Store app: updates through the Store.\n- CLI: `hermes update`, or re-run the installer one-liner.\n- Docker / Hermes Cloud: `nousresearch/hermes-agent:stable` (or `:latest`).\n\n**Full Changelog**: [v1.0.2...v1.0.3](https://github.com/NousResearch/hermes-agent/compare/v1.0.2...v1.0.3)\n\n> [!NOTE]\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 9/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/49016509751); accepted at publish)",
+          "signed": true,
+          "publishedAt": "2026-12-12",
+          "releaseNotesUrl": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+          "security": {
+            "advisory": "CVE-2026-140252",
+            "severity": "high",
+            "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.0.3.package.json"
+        },
         {
           "version": "1.0.2",
           "line": "1",
@@ -1913,6 +1928,16 @@
             "severity": "high",
             "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive."
           },
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.0.2.package.json"
         },
         {
@@ -1928,8 +1953,8 @@
             {
               "id": "CVE-2026-140252",
               "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
@@ -1948,8 +1973,8 @@
             {
               "id": "CVE-2026-140252",
               "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
@@ -1968,8 +1993,8 @@
             {
               "id": "CVE-2026-140252",
               "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
@@ -1988,8 +2013,8 @@
             {
               "id": "CVE-2026-140252",
               "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
@@ -2014,8 +2039,8 @@
             {
               "id": "CVE-2026-140252",
               "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
@@ -2032,18 +2057,18 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
               "summary": "Plugin enable-gate bypass: a plugin installed with `--no-enable` executes by self-declaring an enabled plugin's name (incomplete fix of GHSA-mcfc-hp25-cjv7)",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.3.package.json"
@@ -2065,18 +2090,18 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
               "summary": "Plugin enable-gate bypass: a plugin installed with `--no-enable` executes by self-declaring an enabled plugin's name (incomplete fix of GHSA-mcfc-hp25-cjv7)",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.2.package.json"
@@ -2092,13 +2117,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2111,6 +2129,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.1.package.json"
@@ -2126,13 +2151,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2145,6 +2163,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.23.0.package.json"
@@ -2160,13 +2185,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2179,6 +2197,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.7.package.json"
@@ -2194,13 +2219,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2213,6 +2231,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.6.package.json"
@@ -2228,13 +2253,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2247,6 +2265,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.5.package.json"
@@ -2262,13 +2287,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2281,6 +2299,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.4.package.json"
@@ -2296,13 +2321,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2315,6 +2333,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.3.package.json"
@@ -2330,13 +2355,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2349,6 +2367,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.2.package.json"
@@ -2364,13 +2389,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2383,6 +2401,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.1.package.json"
@@ -2398,13 +2423,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2417,6 +2435,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.22.0.package.json"
@@ -2432,13 +2457,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-140252",
-              "severity": "high",
-              "fixed": "1.0.2",
-              "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-            },
-            {
               "id": "GHSA-rfch-f32v-386j",
               "severity": "medium",
               "fixed": "0.23.4",
@@ -2451,6 +2469,13 @@
               "fixed": "0.23.2",
               "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
               "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+            },
+            {
+              "id": "CVE-2026-140252",
+              "severity": "high",
+              "fixed": "1.0.3",
+              "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/0.21.6.package.json"
@@ -2461,17 +2486,17 @@
           "id": "1",
           "label": "1",
           "channel": "stable",
-          "version": "1.0.2",
+          "version": "1.0.3",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-11",
+          "publishedAt": "2026-12-12",
           "security": {
             "advisory": "CVE-2026-140252",
             "severity": "high",
-            "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive."
+            "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.0.2.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.0.3.package.json"
         },
         {
           "id": "0",
@@ -2498,15 +2523,6 @@
       ],
       "securityAdvisories": [
         {
-          "id": "CVE-2026-140252",
-          "severity": "high",
-          "introduced": "0.0.0",
-          "fixed": "1.0.2",
-          "summary": "node-tar UnpackSync never completes synchronous stream extraction after a failing entry, leaving extraction open to a crafted archive.",
-          "publishedAt": "2026-12-11",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
-        },
-        {
           "id": "GHSA-rfch-f32v-386j",
           "severity": "medium",
           "introduced": "0.0.0",
@@ -2529,6 +2545,15 @@
           "summary": "Bot Desktop screen env file from the terminal backend sets arbitrary environment variables for agent-machine processes",
           "publishedAt": "2026-11-19",
           "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
+        },
+        {
+          "id": "CVE-2026-140252",
+          "severity": "high",
+          "introduced": "0.0.0",
+          "fixed": "1.0.3",
+          "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+          "publishedAt": "2026-12-12",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
         }
       ],
       "rating": null,
@@ -2543,7 +2568,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/nousresearch/hermes-agent@sha256:08cb9e4a747055943ab6e7d9c3940c1a622cd032e7bf2f0c63cf9afcb080158a"
+          "image": "docker.io/nousresearch/hermes-agent@sha256:a573bcc2879965f535d2f4be4dae7165df041f162872afde5ad5d87064682761"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/icon.png",
@@ -16819,7 +16844,7 @@
       }
     ]
   },
-  "catalogVersion": 120,
-  "expires": "2027-01-11T17:00:55Z",
+  "catalogVersion": 122,
+  "expires": "2027-01-11T20:40:52Z",
   "trustVersion": 3
 }
