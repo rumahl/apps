@@ -4995,10 +4995,10 @@
     {
       "id": "com.tailscale.server",
       "title": "Tailscale",
-      "version": "1.106.5",
+      "version": "1.106.6",
       "summary": "Connect your devices securely with a zero-config mesh network.",
       "description": "Tailscale builds a private mesh network between your devices and services. It uses WireGuard, works through most home networks and keeps the address space private to your tailnet.",
-      "releaseNotes": "Please refer to the changelog available at https://tailscale.com/changelog",
+      "releaseNotes": "https://tailscale.com/changelog",
       "publisher": "rumahl",
       "developer": "Tailscale",
       "developerGithub": "",
@@ -5007,8 +5007,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.5.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.6.package.json",
       "versionHistory": [
+        {
+          "version": "1.106.6",
+          "line": "1",
+          "channel": "stable",
+          "releaseNotes": "https://tailscale.com/changelog",
+          "signed": true,
+          "publishedAt": "2026-12-15",
+          "releaseNotesUrl": "https://github.com/tailscale/tailscale/releases/tag/v1.106.6",
+          "security": {
+            "advisory": "CVE-2026-137199",
+            "severity": "critical",
+            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.6.package.json"
+        },
         {
           "version": "1.106.5",
           "line": "1",
@@ -5022,6 +5037,16 @@
             "severity": "critical",
             "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
           },
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "1.106.6",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.5.package.json"
         },
         {
@@ -5037,7 +5062,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5057,7 +5082,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5077,7 +5102,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5097,7 +5122,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5117,7 +5142,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5137,7 +5162,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5157,7 +5182,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5177,7 +5202,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5197,7 +5222,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5217,7 +5242,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "1.106.5",
+              "fixed": "1.106.6",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -5230,17 +5255,17 @@
           "id": "1",
           "label": "1",
           "channel": "stable",
-          "version": "1.106.5",
+          "version": "1.106.6",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-11",
+          "publishedAt": "2026-12-15",
           "security": {
             "advisory": "CVE-2026-137199",
             "severity": "critical",
             "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.5.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.tailscale.server/1.106.6.package.json"
         }
       ],
       "sourceUrl": "https://tailscale.com/",
@@ -5259,9 +5284,9 @@
           "id": "CVE-2026-137199",
           "severity": "critical",
           "introduced": "0.0.0",
-          "fixed": "1.106.5",
+          "fixed": "1.106.6",
           "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-          "publishedAt": "2026-12-11",
+          "publishedAt": "2026-12-15",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
         }
       ],
@@ -5277,7 +5302,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/tailscale/tailscale@sha256:9119cc18a8d35d208f30dab95072c4311516c05f2419bc58b6f380008d10b387"
+          "image": "docker.io/tailscale/tailscale@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.tailscale.server/assets/icon.png",
@@ -17070,7 +17095,7 @@
       }
     ]
   },
-  "catalogVersion": 128,
-  "expires": "2027-01-14T01:11:24Z",
+  "catalogVersion": 130,
+  "expires": "2027-01-14T04:40:53Z",
   "trustVersion": 3
 }
