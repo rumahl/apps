@@ -4491,10 +4491,10 @@
     {
       "id": "com.paperless-ngx.server",
       "title": "Paperless-ngx",
-      "version": "3.6.0",
+      "version": "3.6.1",
       "summary": "Turn scans and PDFs into a searchable document archive.",
       "description": "Bring invoices, receipts and letters into one archive by uploading files, using a watched folder or setting up email import. OCR makes the text in scans searchable, so you can find a document even when you do not remember its filename. Use tags, correspondents and document types to organise the archive, and save views for searches you run often.",
-      "releaseNotes": "## paperless-ngx 3.6.0\n\n### Features / Enhancements\n\n- Feature: Croatian translation @ivanzeljko ([#14963](https://github.com/paperless-ngx/paperless-ngx/pull/14963))\n- Enhancement: updated private tags UX @shamoon ([#14870](https://github.com/paperless-ngx/paperless-ngx/pull/14870))\n- Feature: add PAPERLESS\\_COOKIE\\_SECURE to mark session, CSRF and language cookies Secure @stumpylog ([#14886](https://github.com/paperless-ngx/paperless-ngx/pull/14886))\n- Feature: OCR Templates @shamoon ([#14507](https://github.com/paperless-ngx/paperless-ngx/pull/14507))\n- Enhancement: Answer chat questions from all retrieved chunks in one call @stumpylog ([#14851](https://github.com/paperless-ngx/paperless-ngx/pull/14851))\n- Enhancement: nested tag 'split' display @shamoon ([#14843](https://github.com/paperless-ngx/paperless-ngx/pull/14843))\n- Feature: What's new (in-app release notes) @shamoon ([#14835](https://github.com/paperless-ngx/paperless-ngx/pull/14835))\n\n### Bug Fixes\n\n- Fix: check the document's effective content for ai suggestions @woernsn ([#15008](https://github.com/paperless-ngx/paperless-ngx/pull/15008))\n- Fix: prevent inbox tag js error @shamoon ([#15002](https://github.com/paperless-ngx/paperless-ngx/pull/15002))\n- Fix: only load text preview for text docs, improve viewer error handling @shamoon ([#14997](https://github.com/paperless-ngx/paperless-ngx/pull/14997))\n- Fix: Handle consume folder filename reuse @stumpylog ([#14991](https://github.com/paperless-ngx/paperless-ngx/pull/14991))\n- Fix: correct EMAIL\\_PARSE\\_DEFAULT\\_LAYOUT setting fallback @shamoon ([#14982](https://github.com/paperless-ngx/paperless-ngx/pull/14982))\n- Fix: place confirm button popover on body @shamoon ([#14987](https://github.com/paperless-ngx/paperless-ngx/pull/14987))\n- Fix: disable suggest button before document loaded @shamoon ([#14981](https://github.com/paperless-ngx/paperless-ngx/pull/14981))\n- Fix: remove some code hints as docstrings from api schema @shamoon ([#14974](https://github.com/paperless-ngx/paperless-ngx/pull/14974))\n- Fix: allow blank mail rule action\\_parameter in the API @stumpylog ([#14966](https://github.com/paperless-ngx/paperless-ngx/pull/14966))\n- Fix: Don't let database locks and file system locks deadlock @stumpylog ([#14765](https://github.com/paperless-ngx/paperless-ngx/pull/14765))\n- Fix: sign cache entries so values planted in Redis are never unpickled @stumpylog ([#14950](https://github.com/paperless-ngx/paperless-ngx/pull/14950))\n- Fix: correct default user deletion handler key @shamoon ([#14942](https://github.com/paperless-ngx/paperless-ngx/pull/14942))\n- Fix: return a JSON 404 for unmatched API URLs and non-numeric document IDs @stumpylog ([#14917](https://github.com/paperless-ngx/paperless-ngx/pull/14917))\n- Fix: Return a 400 for a TOTP activation missing its secret or code @stumpylog ([#14920](https://github.com/paperless-ngx/paperless-ngx/pull/14920))\n- Fix: ensure tika metadata is string @shamoon ([#14925](https://github.com/paperless-ngx/paperless-ngx/pull/14925))\n- Fix: queue one consumption chord per mail so it produces a single ProcessedMail row @stumpylog ([#14915](https://github.com/paperless-ngx/paperless-ngx/pull/14915))\n- Fix: close the temp file descriptor when saving mail as eml @stumpylog ([#14893](https://github.com/paperless-ngx/paperless-ngx/pull/14893))\n- Fix: cap autocomplete limit so a huge value cannot abort the process @stumpylog ([#14905](https://github.com/paperless-ngx/paperless-ngx/pull/14905))\n- Fix: stream uploads to the scratch directory instead of reading them into memory @stumpylog ([#14895](https://github.com/paperless-ngx/paperless-ngx/pull/14895))\n- Fix: correct OCR to dateparser language map entries @stumpylog ([#14894](https://github.com/paperless-ngx/paperless-ngx/pull/14894))\n- Fix: use a temporary directory for share link bundle zips @stumpylog ([#14892](https://github.com/paperless-ngx/paperless-ngx/pull/14892))\n- Fix: close the PDF after reading its XMP metadata @stumpylog ([#14891](https://github.com/paperless-ngx/paperless-ngx/pull/14891))\n- Fix: close the output PDF even if building it fails @stumpylog ([#14887](https://github.com/paperless-ngx/paperless-ngx/pull/14887))\n- Fix: close the uploaded logo image with a context manager when sanitizing @stumpylog ([#14888](https://github.com/paperless-ngx/paperless-ngx/pull/14888))\n- Fix: detect Redis socket URLs by scheme instead of substring @stumpylog ([#14885](https://github.com/paperless-ngx/paperless-ngx/pull/14885))\n- Fix: make URI validator error messages translatable @stumpylog ([#14883](https://github.com/paperless-ngx/paperless-ngx/pull/14883))\n- Fix: flag recreated search index for reindex on next startup @stumpylog ([#14877](https://github.com/paperless-ngx/paperless-ngx/pull/14877))\n- Fix: clarify corrupted search index log tells user to run reindex @stumpylog ([#14876](https://github.com/paperless-ngx/paperless-ngx/pull/14876))\n- Fix/change: only split password list on new lines @shamoon ([#14869](https://github.com/paperless-ngx/paperless-ngx/pull/14869))\n- Fix/tweak: correct token throttling behind trusted proxies @shamoon ([#14862](https://github.com/paperless-ngx/paperless-ngx/pull/14862))\n- Fix: Stream AI chat natively async so a disconnect cancels the LLM request @stumpylog ([#14850](https://github.com/paperless-ngx/paperless-ngx/pull/14850))\n- Fix: fix password removal for non-ASCII passwords on older PDFs @shamoon ([#14856](https://github.com/paperless-ngx/paperless-ngx/pull/14856))\n- Fix/tweak: include other loopbacks in default ALLOWED\\_HOSTS @shamoon ([#14846](https://github.com/paperless-ngx/paperless-ngx/pull/14846))\n- Fix: Add socket timeout options for broker and celery during status API @stumpylog ([#14824](https://github.com/paperless-ngx/paperless-ngx/pull/14824))\n- Fix/tweak: update form inputs while typing @shamoon ([#14821](https://github.com/paperless-ngx/paperless-ngx/pull/14821))\n\n### Maintenance\n\n- Feature: Croatian translation @ivanzeljko ([#14",
+      "releaseNotes": "## paperless-ngx 3.6.1\n\n### Bug Fixes\n\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))\n- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))\n- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))\n- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n\n### Documentation\n\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Documentation: remove liblept\\* package from bare metal instructions @shamoon ([#15014](https://github.com/paperless-ngx/paperless-ngx/pull/15014))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n\n### Dependencies\n\n- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))\n\n### All App Changes\n\n<details>\n<summary>9 changes</summary>\n\n- Chore: update some npm packages @shamoon ([#15062](https://github.com/paperless-ngx/paperless-ngx/pull/15062))\n- Performance: Update zone OCR to reduce timeouts during rendering @stumpylog ([#15055](https://github.com/paperless-ngx/paperless-ngx/pull/15055))\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))\n- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))\n- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))\n- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))\n- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n</details>",
       "publisher": "rumahl",
       "developer": "Paperless-ngx",
       "developerGithub": "",
@@ -4503,8 +4503,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.1.package.json",
       "versionHistory": [
+        {
+          "version": "3.6.1",
+          "line": "3",
+          "channel": "stable",
+          "releaseNotes": "## paperless-ngx 3.6.1\n\n### Bug Fixes\n\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))\n- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))\n- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))\n- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n\n### Documentation\n\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Documentation: remove liblept\\* package from bare metal instructions @shamoon ([#15014](https://github.com/paperless-ngx/paperless-ngx/pull/15014))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n\n### Dependencies\n\n- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))\n\n### All App Changes\n\n<details>\n<summary>9 changes</summary>\n\n- Chore: update some npm packages @shamoon ([#15062](https://github.com/paperless-ngx/paperless-ngx/pull/15062))\n- Performance: Update zone OCR to reduce timeouts during rendering @stumpylog ([#15055](https://github.com/paperless-ngx/paperless-ngx/pull/15055))\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))\n- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))\n- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))\n- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))\n- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n</details>",
+          "signed": true,
+          "publishedAt": "2026-12-15",
+          "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.1",
+          "security": {
+            "advisory": "CVE-2026-137199",
+            "severity": "critical",
+            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.1.package.json"
+        },
         {
           "version": "3.6.0",
           "line": "3",
@@ -4513,6 +4528,16 @@
           "signed": true,
           "publishedAt": "2026-12-11",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.0",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.0.package.json"
         },
         {
@@ -4523,6 +4548,16 @@
           "signed": true,
           "publishedAt": "2026-11-18",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.1",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.1.package.json"
         },
         {
@@ -4533,6 +4568,16 @@
           "signed": true,
           "publishedAt": "2026-11-17",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.0",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.5.0.package.json"
         },
         {
@@ -4543,6 +4588,16 @@
           "signed": true,
           "publishedAt": "2026-11-03",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.4.2",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.4.2.package.json"
         },
         {
@@ -4553,6 +4608,16 @@
           "signed": true,
           "publishedAt": "2026-10-31",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.4.1",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.4.1.package.json"
         },
         {
@@ -4563,6 +4628,16 @@
           "signed": true,
           "publishedAt": "2026-10-29",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.4.0",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.4.0.package.json"
         },
         {
@@ -4573,6 +4648,16 @@
           "signed": true,
           "publishedAt": "2026-10-22",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.3.4",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.4.package.json"
         },
         {
@@ -4583,6 +4668,16 @@
           "signed": true,
           "publishedAt": "2026-10-19",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.3.3",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.3.package.json"
         },
         {
@@ -4593,6 +4688,16 @@
           "signed": true,
           "publishedAt": "2026-10-16",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.3.2",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.2.package.json"
         },
         {
@@ -4603,6 +4708,16 @@
           "signed": true,
           "publishedAt": "2026-10-12",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.3.1",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.1.package.json"
         },
         {
@@ -4613,6 +4728,16 @@
           "signed": true,
           "publishedAt": "2026-10-06",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.3.0",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.3.0.package.json"
         },
         {
@@ -4623,6 +4748,16 @@
           "signed": true,
           "publishedAt": "2026-09-20",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.2.1",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.2.1.package.json"
         },
         {
@@ -4633,6 +4768,16 @@
           "signed": true,
           "publishedAt": "2026-09-19",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.2.0",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.2.0.package.json"
         },
         {
@@ -4643,6 +4788,16 @@
           "signed": true,
           "publishedAt": "2026-09-04",
           "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.1.3",
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.3.package.json"
         },
         {
@@ -4659,6 +4814,16 @@
             "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
             "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
           },
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.2.package.json"
         },
         {
@@ -4677,6 +4842,13 @@
               "fixed": "3.1.2",
               "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
               "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.1.package.json"
@@ -4697,6 +4869,13 @@
               "fixed": "3.1.2",
               "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
               "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.0.package.json"
@@ -4717,6 +4896,13 @@
               "fixed": "3.1.2",
               "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
               "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "3.6.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.0.5.package.json"
@@ -4727,12 +4913,17 @@
           "id": "3",
           "label": "3",
           "channel": "stable",
-          "version": "3.6.0",
+          "version": "3.6.1",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-11",
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.0.package.json"
+          "publishedAt": "2026-12-15",
+          "security": {
+            "advisory": "CVE-2026-137199",
+            "severity": "critical",
+            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.1.package.json"
         }
       ],
       "sourceUrl": "https://docs.paperless-ngx.com/",
@@ -4758,6 +4949,15 @@
           "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
           "publishedAt": "2026-09-01",
           "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
+        },
+        {
+          "id": "CVE-2026-137199",
+          "severity": "critical",
+          "introduced": "0.0.0",
+          "fixed": "3.6.1",
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+          "publishedAt": "2026-12-15",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
         }
       ],
       "rating": null,
@@ -4772,7 +4972,7 @@
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0",
+          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:8e9c6b70613bedf4c5c9cfaf651a75707261c8d6e83f43efbe7e21bd207e6056",
           "dependsOn": [
             "cache"
           ]
@@ -4781,7 +4981,8 @@
           "id": "cache",
           "image": "docker.io/valkey/valkey@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742",
           "kind": "valkey",
-          "shareable": true
+          "shareable": true,
+          "minVersion": "7.0.0"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/icon.png",
@@ -16869,7 +17070,7 @@
       }
     ]
   },
-  "catalogVersion": 126,
-  "expires": "2027-01-13T15:06:04Z",
+  "catalogVersion": 128,
+  "expires": "2027-01-14T01:11:24Z",
   "trustVersion": 3
 }
