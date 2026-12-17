@@ -4714,10 +4714,10 @@
     {
       "id": "com.paperless-ngx.server",
       "title": "Paperless-ngx",
-      "version": "3.6.1",
+      "version": "3.6.2",
       "summary": "Turn scans and PDFs into a searchable document archive.",
       "description": "Bring invoices, receipts and letters into one archive by uploading files, using a watched folder or setting up email import. OCR makes the text in scans searchable, so you can find a document even when you do not remember its filename. Use tags, correspondents and document types to organise the archive, and save views for searches you run often.",
-      "releaseNotes": "## paperless-ngx 3.6.1\n\n### Bug Fixes\n\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))\n- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))\n- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))\n- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n\n### Documentation\n\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Documentation: remove liblept\\* package from bare metal instructions @shamoon ([#15014](https://github.com/paperless-ngx/paperless-ngx/pull/15014))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n\n### Dependencies\n\n- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))\n\n### All App Changes\n\n<details>\n<summary>9 changes</summary>\n\n- Chore: update some npm packages @shamoon ([#15062](https://github.com/paperless-ngx/paperless-ngx/pull/15062))\n- Performance: Update zone OCR to reduce timeouts during rendering @stumpylog ([#15055](https://github.com/paperless-ngx/paperless-ngx/pull/15055))\n- Fix: create a missing search index directory on disk and flag it in the status @stumpylog ([#15061](https://github.com/paperless-ngx/paperless-ngx/pull/15061))\n- Chore: bump django and filelock for security fixes @stumpylog ([#15060](https://github.com/paperless-ngx/paperless-ngx/pull/15060))\n- Fix: remove NUL characters from parsed text so documents with them can be stored @stumpylog ([#15056](https://github.com/paperless-ngx/paperless-ngx/pull/15056))\n- Fix: accept an app logo too large to hold in memory instead of failing with a server error @stumpylog ([#14953](https://github.com/paperless-ngx/paperless-ngx/pull/14953))\n- Fix: correctly request full permissions for ocr templates @shamoon ([#15028](https://github.com/paperless-ngx/paperless-ngx/pull/15028))\n- Fix: Reject a bulk selection with invalid filters instead of selecting everything @stumpylog ([#14955](https://github.com/paperless-ngx/paperless-ngx/pull/14955))\n- Fix: recheck document permissions on bundle rebuild @shamoon ([#15013](https://github.com/paperless-ngx/paperless-ngx/pull/15013))\n</details>",
+      "releaseNotes": "## paperless-ngx 3.6.2\n\n### Features / Enhancements\n\n- Tweak: clearer version numbering @shamoon ([#15081](https://github.com/paperless-ngx/paperless-ngx/pull/15081))\n\n### Bug Fixes\n\n- Fix: exclude soft-deleted custom fields during WF filters @shamoon ([#15096](https://github.com/paperless-ngx/paperless-ngx/pull/15096))\n- Fix: avoid stale notes from prefetch @shamoon ([#15094](https://github.com/paperless-ngx/paperless-ngx/pull/15094))\n- Fix: clear zone ocr date format field when changing from parse date @shamoon ([#15091](https://github.com/paperless-ngx/paperless-ngx/pull/15091))\n- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog ([#14960](https://github.com/paperless-ngx/paperless-ngx/pull/14960))\n- Fix: require global view\\_note even for document notes @shamoon ([#15077](https://github.com/paperless-ngx/paperless-ngx/pull/15077))\n- Fix: Reject malformed saved view display fields with a 400 @stumpylog ([#14954](https://github.com/paperless-ngx/paperless-ngx/pull/14954))\n- Fix: use pdf mime type for emailing archive version @shamoon ([#15085](https://github.com/paperless-ngx/paperless-ngx/pull/15085))\n- Fix: show `non_field_errors` when creating objects from doc details @shamoon ([#15084](https://github.com/paperless-ngx/paperless-ngx/pull/15084))\n- Fix: index the latest document version’s page count @shamoon ([#15071](https://github.com/paperless-ngx/paperless-ngx/pull/15071))\n- Fix: fix dashboard card open button navigation @shamoon ([#15070](https://github.com/paperless-ngx/paperless-ngx/pull/15070))\n\n### All App Changes\n\n<details>\n<summary>14 changes</summary>\n\n- Fix: exclude soft-deleted custom fields during WF filters @shamoon ([#15096](https://github.com/paperless-ngx/paperless-ngx/pull/15096))\n- Fix: avoid stale notes from prefetch @shamoon ([#15094](https://github.com/paperless-ngx/paperless-ngx/pull/15094))\n- Performance: remove per-row queries in workflow matching and custom field lookups @stumpylog ([#15087](https://github.com/paperless-ngx/paperless-ngx/pull/15087))\n- Fix: clear zone ocr date format field when changing from parse date @shamoon ([#15091](https://github.com/paperless-ngx/paperless-ngx/pull/15091))\n- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog ([#14960](https://github.com/paperless-ngx/paperless-ngx/pull/14960))\n- Tweak: clearer version numbering @shamoon ([#15081](https://github.com/paperless-ngx/paperless-ngx/pull/15081))\n- Fix: require global view\\_note even for document notes @shamoon ([#15077](https://github.com/paperless-ngx/paperless-ngx/pull/15077))\n- Fix: Reject malformed saved view display fields with a 400 @stumpylog ([#14954](https://github.com/paperless-ngx/paperless-ngx/pull/14954))\n- Fix: use pdf mime type for emailing archive version @shamoon ([#15085](https://github.com/paperless-ngx/paperless-ngx/pull/15085))\n- Fix: show `non_field_errors` when creating objects from doc details @shamoon ([#15084](https://github.com/paperless-ngx/paperless-ngx/pull/15084))\n- Tweak: show 'original' instead of 'version 1' in versions dropdown @shamoon ([#15080](https://github.com/paperless-ngx/paperless-ngx/pull/15080))\n- Fix: index the latest document version’s page count @shamoon ([#15071](https://github.com/paperless-ngx/paperless-ngx/pull/15071))\n- Fix: fix dashboard card open button navigation @shamoon ([#15070](https://github.com/paperless-ngx/paperless-ngx/pull/15070))\n- Chore/fix: remove stargazers direct link @shamoon ([#15065](https://github.com/paperless-ngx/paperless-ngx/pull/15065))\n</details>",
       "publisher": "rumahl",
       "developer": "Paperless-ngx",
       "developerGithub": "",
@@ -4726,8 +4726,18 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.1.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.2.package.json",
       "versionHistory": [
+        {
+          "version": "3.6.2",
+          "line": "3",
+          "channel": "stable",
+          "releaseNotes": "## paperless-ngx 3.6.2\n\n### Features / Enhancements\n\n- Tweak: clearer version numbering @shamoon ([#15081](https://github.com/paperless-ngx/paperless-ngx/pull/15081))\n\n### Bug Fixes\n\n- Fix: exclude soft-deleted custom fields during WF filters @shamoon ([#15096](https://github.com/paperless-ngx/paperless-ngx/pull/15096))\n- Fix: avoid stale notes from prefetch @shamoon ([#15094](https://github.com/paperless-ngx/paperless-ngx/pull/15094))\n- Fix: clear zone ocr date format field when changing from parse date @shamoon ([#15091](https://github.com/paperless-ngx/paperless-ngx/pull/15091))\n- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog ([#14960](https://github.com/paperless-ngx/paperless-ngx/pull/14960))\n- Fix: require global view\\_note even for document notes @shamoon ([#15077](https://github.com/paperless-ngx/paperless-ngx/pull/15077))\n- Fix: Reject malformed saved view display fields with a 400 @stumpylog ([#14954](https://github.com/paperless-ngx/paperless-ngx/pull/14954))\n- Fix: use pdf mime type for emailing archive version @shamoon ([#15085](https://github.com/paperless-ngx/paperless-ngx/pull/15085))\n- Fix: show `non_field_errors` when creating objects from doc details @shamoon ([#15084](https://github.com/paperless-ngx/paperless-ngx/pull/15084))\n- Fix: index the latest document version’s page count @shamoon ([#15071](https://github.com/paperless-ngx/paperless-ngx/pull/15071))\n- Fix: fix dashboard card open button navigation @shamoon ([#15070](https://github.com/paperless-ngx/paperless-ngx/pull/15070))\n\n### All App Changes\n\n<details>\n<summary>14 changes</summary>\n\n- Fix: exclude soft-deleted custom fields during WF filters @shamoon ([#15096](https://github.com/paperless-ngx/paperless-ngx/pull/15096))\n- Fix: avoid stale notes from prefetch @shamoon ([#15094](https://github.com/paperless-ngx/paperless-ngx/pull/15094))\n- Performance: remove per-row queries in workflow matching and custom field lookups @stumpylog ([#15087](https://github.com/paperless-ngx/paperless-ngx/pull/15087))\n- Fix: clear zone ocr date format field when changing from parse date @shamoon ([#15091](https://github.com/paperless-ngx/paperless-ngx/pull/15091))\n- Fix: Check name uniqueness on update when the request doesn't include the owner @stumpylog ([#14960](https://github.com/paperless-ngx/paperless-ngx/pull/14960))\n- Tweak: clearer version numbering @shamoon ([#15081](https://github.com/paperless-ngx/paperless-ngx/pull/15081))\n- Fix: require global view\\_note even for document notes @shamoon ([#15077](https://github.com/paperless-ngx/paperless-ngx/pull/15077))\n- Fix: Reject malformed saved view display fields with a 400 @stumpylog ([#14954](https://github.com/paperless-ngx/paperless-ngx/pull/14954))\n- Fix: use pdf mime type for emailing archive version @shamoon ([#15085](https://github.com/paperless-ngx/paperless-ngx/pull/15085))\n- Fix: show `non_field_errors` when creating objects from doc details @shamoon ([#15084](https://github.com/paperless-ngx/paperless-ngx/pull/15084))\n- Tweak: show 'original' instead of 'version 1' in versions dropdown @shamoon ([#15080](https://github.com/paperless-ngx/paperless-ngx/pull/15080))\n- Fix: index the latest document version’s page count @shamoon ([#15071](https://github.com/paperless-ngx/paperless-ngx/pull/15071))\n- Fix: fix dashboard card open button navigation @shamoon ([#15070](https://github.com/paperless-ngx/paperless-ngx/pull/15070))\n- Chore/fix: remove stargazers direct link @shamoon ([#15065](https://github.com/paperless-ngx/paperless-ngx/pull/15065))\n</details>",
+          "signed": true,
+          "publishedAt": "2026-12-17",
+          "releaseNotesUrl": "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.2",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.2.package.json"
+        },
         {
           "version": "3.6.1",
           "line": "3",
@@ -5060,18 +5070,18 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "GHSA-2jhj-xqrq-rmrq",
-              "severity": "low",
-              "fixed": "3.1.2",
-              "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
-              "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
-            },
-            {
               "id": "CVE-2026-137199",
               "severity": "critical",
               "fixed": "3.6.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "GHSA-2jhj-xqrq-rmrq",
+              "severity": "low",
+              "fixed": "3.1.2",
+              "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.1.package.json"
@@ -5087,18 +5097,18 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "GHSA-2jhj-xqrq-rmrq",
-              "severity": "low",
-              "fixed": "3.1.2",
-              "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
-              "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
-            },
-            {
               "id": "CVE-2026-137199",
               "severity": "critical",
               "fixed": "3.6.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "GHSA-2jhj-xqrq-rmrq",
+              "severity": "low",
+              "fixed": "3.1.2",
+              "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.1.0.package.json"
@@ -5114,18 +5124,18 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "GHSA-2jhj-xqrq-rmrq",
-              "severity": "low",
-              "fixed": "3.1.2",
-              "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
-              "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
-            },
-            {
               "id": "CVE-2026-137199",
               "severity": "critical",
               "fixed": "3.6.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "GHSA-2jhj-xqrq-rmrq",
+              "severity": "low",
+              "fixed": "3.1.2",
+              "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.0.5.package.json"
@@ -5136,17 +5146,12 @@
           "id": "3",
           "label": "3",
           "channel": "stable",
-          "version": "3.6.1",
+          "version": "3.6.2",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-15",
-          "security": {
-            "advisory": "CVE-2026-137199",
-            "severity": "critical",
-            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
-          },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.1.package.json"
+          "publishedAt": "2026-12-17",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.2.package.json"
         }
       ],
       "sourceUrl": "https://docs.paperless-ngx.com/",
@@ -5162,6 +5167,15 @@
       ],
       "securityAdvisories": [
         {
+          "id": "CVE-2026-137199",
+          "severity": "critical",
+          "introduced": "0.0.0",
+          "fixed": "3.6.1",
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+          "publishedAt": "2026-12-15",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+        },
+        {
           "id": "GHSA-2jhj-xqrq-rmrq",
           "severity": "low",
           "introduced": "0.0.0",
@@ -5172,15 +5186,6 @@
           "summary": "Path traversal in filename generation when `FILENAME_FORMAT_REMOVE_NONE` enabled",
           "publishedAt": "2026-09-01",
           "url": "https://github.com/paperless-ngx/paperless-ngx/security/advisories/GHSA-2jhj-xqrq-rmrq"
-        },
-        {
-          "id": "CVE-2026-137199",
-          "severity": "critical",
-          "introduced": "0.0.0",
-          "fixed": "3.6.1",
-          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-          "publishedAt": "2026-12-15",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
         }
       ],
       "rating": null,
@@ -5195,7 +5200,7 @@
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:8e9c6b70613bedf4c5c9cfaf651a75707261c8d6e83f43efbe7e21bd207e6056",
+          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628",
           "dependsOn": [
             "cache"
           ]
@@ -17318,7 +17323,7 @@
       }
     ]
   },
-  "catalogVersion": 138,
-  "expires": "2027-01-16T02:55:53Z",
+  "catalogVersion": 140,
+  "expires": "2027-01-16T07:01:05Z",
   "trustVersion": 3
 }
