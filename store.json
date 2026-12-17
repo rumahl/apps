@@ -3758,6 +3758,12 @@
           "signed": true,
           "publishedAt": "2026-12-07",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.14.0",
+          "security": {
+            "advisory": "CVE-2026-154673",
+            "severity": "medium",
+            "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3766,6 +3772,20 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.0.package.json"
@@ -3778,6 +3798,12 @@
           "signed": true,
           "publishedAt": "2026-11-25",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
+          "security": {
+            "advisory": "CVE-2026-154692",
+            "severity": "low",
+            "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3786,6 +3812,48 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json"
@@ -3798,6 +3866,12 @@
           "signed": true,
           "publishedAt": "2026-11-17",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.13.4",
+          "security": {
+            "advisory": "CVE-2026-154672",
+            "severity": "medium",
+            "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3806,6 +3880,90 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154717",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Use of restricted terminal templates via the terminal selection of a shared chat",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h38h-pj5p-jhg6"
+            },
+            {
+              "id": "CVE-2026-154786",
+              "severity": "critical",
+              "fixed": "0.13.5",
+              "summary": "Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.4.package.json"
@@ -3826,6 +3984,90 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154786",
+              "severity": "critical",
+              "fixed": "0.13.5",
+              "summary": "Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.3.package.json"
@@ -3846,6 +4088,90 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154786",
+              "severity": "critical",
+              "fixed": "0.13.5",
+              "summary": "Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.2.package.json"
@@ -3858,6 +4184,12 @@
           "signed": true,
           "publishedAt": "2026-11-08",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.13.1",
+          "security": {
+            "advisory": "CVE-2026-154675",
+            "severity": "low",
+            "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3866,6 +4198,90 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154786",
+              "severity": "critical",
+              "fixed": "0.13.5",
+              "summary": "Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.1.package.json"
@@ -3878,6 +4294,12 @@
           "signed": true,
           "publishedAt": "2026-11-03",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.13.0",
+          "security": {
+            "advisory": "CVE-2026-154783",
+            "severity": "medium",
+            "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3886,6 +4308,118 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154675",
+              "severity": "low",
+              "fixed": "0.13.1",
+              "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154786",
+              "severity": "critical",
+              "fixed": "0.13.5",
+              "summary": "Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.0.package.json"
@@ -3898,6 +4432,12 @@
           "signed": true,
           "publishedAt": "2026-10-29",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.5",
+          "security": {
+            "advisory": "CVE-2026-154698",
+            "severity": "medium",
+            "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3906,6 +4446,118 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.5.package.json"
@@ -3918,6 +4570,12 @@
           "signed": true,
           "publishedAt": "2026-10-25",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.4",
+          "security": {
+            "advisory": "CVE-2026-154674",
+            "severity": "medium",
+            "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+          },
           "vulnerable": true,
           "advisories": [
             {
@@ -3926,6 +4584,125 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.4.package.json"
@@ -3946,6 +4723,160 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154715",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154778",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Any signed-in user can forge messages and token usage attributed to another user via chat import",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h934-j8xc-49cx"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154782",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "A note collaborator can read the owner's private files via file ids attached to the shared note",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mcw4-43pg-rm38"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.3.package.json"
@@ -3972,6 +4903,153 @@
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154778",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Any signed-in user can forge messages and token usage attributed to another user via chat import",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h934-j8xc-49cx"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154782",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "A note collaborator can read the owner's private files via file ids attached to the shared note",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mcw4-43pg-rm38"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.2.package.json"
@@ -3987,18 +5065,165 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "GHSA-3vvh-g22g-jq6r",
-              "severity": "medium",
-              "fixed": "0.12.2",
-              "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
-              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
-            },
-            {
               "id": "CVE-2026-137199",
               "severity": "critical",
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154778",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Any signed-in user can forge messages and token usage attributed to another user via chat import",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h934-j8xc-49cx"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154782",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "A note collaborator can read the owner's private files via file ids attached to the shared note",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mcw4-43pg-rm38"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
+              "id": "GHSA-3vvh-g22g-jq6r",
+              "severity": "medium",
+              "fixed": "0.12.2",
+              "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.1.package.json"
@@ -4012,26 +5237,173 @@
           "publishedAt": "2026-10-10",
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.0",
           "security": {
-            "advisory": "CVE-2026-140117",
-            "severity": "medium",
-            "summary": "Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
-            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vmv4-587g-282m"
+            "advisory": "CVE-2026-154675",
+            "severity": "low",
+            "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+            "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
           },
           "vulnerable": true,
           "advisories": [
-            {
-              "id": "GHSA-3vvh-g22g-jq6r",
-              "severity": "medium",
-              "fixed": "0.12.2",
-              "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
-              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
-            },
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
               "fixed": "0.14.1",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154692",
+              "severity": "low",
+              "fixed": "0.13.5",
+              "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154713",
+              "severity": "low",
+              "fixed": "0.14.0",
+              "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154778",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Any signed-in user can forge messages and token usage attributed to another user via chat import",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h934-j8xc-49cx"
+            },
+            {
+              "id": "CVE-2026-154780",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+            },
+            {
+              "id": "CVE-2026-154782",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "A note collaborator can read the owner's private files via file ids attached to the shared note",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mcw4-43pg-rm38"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
+              "id": "GHSA-3vvh-g22g-jq6r",
+              "severity": "medium",
+              "fixed": "0.12.2",
+              "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.0.package.json"
@@ -4053,6 +5425,202 @@
           "vulnerable": true,
           "advisories": [
             {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154675",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+            },
+            {
+              "id": "CVE-2026-154690",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Channels feature keep receiving channel messages via new Socket.IO connections",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154696",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "A user denied the Channels feature can still post into channels via their saved automations",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7hr6-7j9h-rrpc"
+            },
+            {
+              "id": "CVE-2026-154697",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Folder write-collaborator can read the owner's other private knowledge bases via RAG",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-84m2-j8c5-mhm8"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154700",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A former calendar collaborator can still edit, cancel and delete their events via the chat tools",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8pg6-28mw-q5h7"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154777",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A user without access can copy a shared chat via a clone that races the owner revoking the share",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h8qr-3g95-54jv"
+            },
+            {
+              "id": "CVE-2026-154779",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via regex backtracking on a stored chat message",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h9jx-3mpr-8rpf"
+            },
+            {
+              "id": "CVE-2026-154781",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Notes feature can still read and edit shared notes via live collaboration",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jw8r-x6r2-38v3"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154789",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via wildcards in the custom SQLite LIKE function",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-q9fw-h4r9-jxf3"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154791",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Revoked users keep receiving channel messages and live note edits via an open connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qvx5-rxp3-x99v"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154793",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users with model-creation permission can break everyone's model list via a nested chat variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wxx5-5j27-3rp8"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
               "id": "CVE-2026-140117",
               "severity": "medium",
               "fixed": "0.12.0",
@@ -4065,13 +5633,6 @@
               "fixed": "0.12.2",
               "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
-            },
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.1",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.4.package.json"
@@ -4087,6 +5648,202 @@
           "vulnerable": true,
           "advisories": [
             {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154675",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+            },
+            {
+              "id": "CVE-2026-154690",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Channels feature keep receiving channel messages via new Socket.IO connections",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154696",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "A user denied the Channels feature can still post into channels via their saved automations",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7hr6-7j9h-rrpc"
+            },
+            {
+              "id": "CVE-2026-154697",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Folder write-collaborator can read the owner's other private knowledge bases via RAG",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-84m2-j8c5-mhm8"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154700",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A former calendar collaborator can still edit, cancel and delete their events via the chat tools",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8pg6-28mw-q5h7"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154777",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A user without access can copy a shared chat via a clone that races the owner revoking the share",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h8qr-3g95-54jv"
+            },
+            {
+              "id": "CVE-2026-154779",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via regex backtracking on a stored chat message",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h9jx-3mpr-8rpf"
+            },
+            {
+              "id": "CVE-2026-154781",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Notes feature can still read and edit shared notes via live collaboration",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jw8r-x6r2-38v3"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154789",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via wildcards in the custom SQLite LIKE function",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-q9fw-h4r9-jxf3"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154791",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Revoked users keep receiving channel messages and live note edits via an open connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qvx5-rxp3-x99v"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154793",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users with model-creation permission can break everyone's model list via a nested chat variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wxx5-5j27-3rp8"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
               "id": "CVE-2026-140117",
               "severity": "medium",
               "fixed": "0.12.0",
@@ -4232,13 +5989,6 @@
               "fixed": "0.11.4",
               "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
-            },
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.1",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.3.package.json"
@@ -4254,6 +6004,202 @@
           "vulnerable": true,
           "advisories": [
             {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154675",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+            },
+            {
+              "id": "CVE-2026-154690",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Channels feature keep receiving channel messages via new Socket.IO connections",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154696",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "A user denied the Channels feature can still post into channels via their saved automations",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7hr6-7j9h-rrpc"
+            },
+            {
+              "id": "CVE-2026-154697",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Folder write-collaborator can read the owner's other private knowledge bases via RAG",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-84m2-j8c5-mhm8"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154700",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A former calendar collaborator can still edit, cancel and delete their events via the chat tools",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8pg6-28mw-q5h7"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154777",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A user without access can copy a shared chat via a clone that races the owner revoking the share",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h8qr-3g95-54jv"
+            },
+            {
+              "id": "CVE-2026-154779",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via regex backtracking on a stored chat message",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h9jx-3mpr-8rpf"
+            },
+            {
+              "id": "CVE-2026-154781",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Notes feature can still read and edit shared notes via live collaboration",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jw8r-x6r2-38v3"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154789",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via wildcards in the custom SQLite LIKE function",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-q9fw-h4r9-jxf3"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154791",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Revoked users keep receiving channel messages and live note edits via an open connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qvx5-rxp3-x99v"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154793",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users with model-creation permission can break everyone's model list via a nested chat variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wxx5-5j27-3rp8"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
               "id": "CVE-2026-140117",
               "severity": "medium",
               "fixed": "0.12.0",
@@ -4399,13 +6345,6 @@
               "fixed": "0.11.4",
               "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
-            },
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.1",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.2.package.json"
@@ -4421,6 +6360,195 @@
           "vulnerable": true,
           "advisories": [
             {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.1",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            },
+            {
+              "id": "CVE-2026-154672",
+              "severity": "medium",
+              "fixed": "0.13.4",
+              "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+            },
+            {
+              "id": "CVE-2026-154673",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+            },
+            {
+              "id": "CVE-2026-154674",
+              "severity": "medium",
+              "fixed": "0.12.4",
+              "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+            },
+            {
+              "id": "CVE-2026-154675",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+            },
+            {
+              "id": "CVE-2026-154690",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Channels feature keep receiving channel messages via new Socket.IO connections",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8"
+            },
+            {
+              "id": "CVE-2026-154691",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+            },
+            {
+              "id": "CVE-2026-154693",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+            },
+            {
+              "id": "CVE-2026-154694",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+            },
+            {
+              "id": "CVE-2026-154696",
+              "severity": "low",
+              "fixed": "0.12.0",
+              "summary": "A user denied the Channels feature can still post into channels via their saved automations",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7hr6-7j9h-rrpc"
+            },
+            {
+              "id": "CVE-2026-154697",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Folder write-collaborator can read the owner's other private knowledge bases via RAG",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-84m2-j8c5-mhm8"
+            },
+            {
+              "id": "CVE-2026-154698",
+              "severity": "medium",
+              "fixed": "0.12.5",
+              "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+            },
+            {
+              "id": "CVE-2026-154700",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A former calendar collaborator can still edit, cancel and delete their events via the chat tools",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8pg6-28mw-q5h7"
+            },
+            {
+              "id": "CVE-2026-154714",
+              "severity": "medium",
+              "fixed": "0.13.1",
+              "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+            },
+            {
+              "id": "CVE-2026-154716",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+            },
+            {
+              "id": "CVE-2026-154777",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "A user without access can copy a shared chat via a clone that races the owner revoking the share",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h8qr-3g95-54jv"
+            },
+            {
+              "id": "CVE-2026-154779",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Any authenticated user can freeze the instance via regex backtracking on a stored chat message",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h9jx-3mpr-8rpf"
+            },
+            {
+              "id": "CVE-2026-154781",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users denied the Notes feature can still read and edit shared notes via live collaboration",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jw8r-x6r2-38v3"
+            },
+            {
+              "id": "CVE-2026-154783",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+            },
+            {
+              "id": "CVE-2026-154784",
+              "severity": "high",
+              "fixed": "0.12.4",
+              "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+            },
+            {
+              "id": "CVE-2026-154787",
+              "severity": "medium",
+              "fixed": "0.14.0",
+              "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+            },
+            {
+              "id": "CVE-2026-154788",
+              "severity": "medium",
+              "fixed": "0.13.5",
+              "summary": "Group permissions and settings readable by non-members via the group share filter",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+            },
+            {
+              "id": "CVE-2026-154790",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+            },
+            {
+              "id": "CVE-2026-154791",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Revoked users keep receiving channel messages and live note edits via an open connection",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qvx5-rxp3-x99v"
+            },
+            {
+              "id": "CVE-2026-154792",
+              "severity": "medium",
+              "fixed": "0.14.1",
+              "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-154793",
+              "severity": "medium",
+              "fixed": "0.12.0",
+              "summary": "Users with model-creation permission can break everyone's model list via a nested chat variable",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wxx5-5j27-3rp8"
+            },
+            {
+              "id": "CVE-2026-154795",
+              "severity": "medium",
+              "fixed": "0.13.0",
+              "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+              "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
               "id": "CVE-2026-140117",
               "severity": "medium",
               "fixed": "0.12.0",
@@ -4566,13 +6694,6 @@
               "fixed": "0.11.4",
               "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
-            },
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.1",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.1.package.json"
@@ -4609,6 +6730,439 @@
         "AI Assistant"
       ],
       "securityAdvisories": [
+        {
+          "id": "CVE-2026-137199",
+          "severity": "critical",
+          "introduced": "0.0.0",
+          "fixed": "0.14.1",
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+          "publishedAt": "2026-12-17",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+        },
+        {
+          "id": "CVE-2026-154672",
+          "severity": "medium",
+          "introduced": "0.8.11",
+          "fixed": "0.13.4",
+          "vulnerableRanges": [
+            ">= 0.8.11, < 0.13.4"
+          ],
+          "summary": "Terminal users can run commands in Terminals policies they were not granted via the proxy path",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h"
+        },
+        {
+          "id": "CVE-2026-154673",
+          "severity": "medium",
+          "introduced": "0.9.0",
+          "fixed": "0.14.0",
+          "vulnerableRanges": [
+            ">= 0.9.0, < 0.14.0"
+          ],
+          "summary": "Any authenticated user can stall the whole instance via a repeating calendar event",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4"
+        },
+        {
+          "id": "CVE-2026-154674",
+          "severity": "medium",
+          "introduced": "0.6.27",
+          "fixed": "0.12.4",
+          "vulnerableRanges": [
+            ">= 0.6.27, < 0.12.4"
+          ],
+          "summary": "Direct tool server receives the user's session token via Verify Connection with no authentication",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c"
+        },
+        {
+          "id": "CVE-2026-154675",
+          "severity": "low",
+          "introduced": "0.6.16",
+          "fixed": "0.12.0",
+          "fixedIn": [
+            "0.13.1"
+          ],
+          "vulnerableRanges": [
+            ">= 0.6.16, < 0.12.0",
+            ">= 0.12.5, < 0.13.1"
+          ],
+          "summary": "Anyone who knows a chat id can cancel its reply mid-generation via a collaborative document update",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-35jx-m99x-j9ww"
+        },
+        {
+          "id": "CVE-2026-154690",
+          "severity": "medium",
+          "introduced": "0.6.41",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.6.41, < 0.12.0"
+          ],
+          "summary": "Users denied the Channels feature keep receiving channel messages via new Socket.IO connections",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8"
+        },
+        {
+          "id": "CVE-2026-154691",
+          "severity": "high",
+          "introduced": "0.6.16",
+          "fixed": "0.12.4",
+          "vulnerableRanges": [
+            ">= 0.6.16, < 0.12.4"
+          ],
+          "summary": "A crafted chat link can run script in a signed-in user's session via a prompt input variable",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2"
+        },
+        {
+          "id": "CVE-2026-154692",
+          "severity": "low",
+          "introduced": "0.12.0",
+          "fixed": "0.13.5",
+          "vulnerableRanges": [
+            ">= 0.12.0, < 0.13.5"
+          ],
+          "summary": "Chat owner can rewrite a collaborator's message under the collaborator's name via message updates",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-782x-56gp-5cr2"
+        },
+        {
+          "id": "CVE-2026-154693",
+          "severity": "medium",
+          "introduced": "0.6.41",
+          "fixed": "0.14.0",
+          "vulnerableRanges": [
+            ">= 0.6.41, < 0.14.0"
+          ],
+          "summary": "Removed group-channel member can regain access via message posts that re-create membership",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43"
+        },
+        {
+          "id": "CVE-2026-154694",
+          "severity": "medium",
+          "introduced": "0.6.16",
+          "fixed": "0.13.1",
+          "vulnerableRanges": [
+            ">= 0.6.16, < 0.13.1"
+          ],
+          "summary": "Users keep reading and editing notes after Notes is disabled via live collaboration connection",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp"
+        },
+        {
+          "id": "CVE-2026-154696",
+          "severity": "low",
+          "introduced": "0.11.1",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.11.1, < 0.12.0"
+          ],
+          "summary": "A user denied the Channels feature can still post into channels via their saved automations",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-7hr6-7j9h-rrpc"
+        },
+        {
+          "id": "CVE-2026-154697",
+          "severity": "medium",
+          "introduced": "0.11.0",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.11.0, < 0.12.0"
+          ],
+          "summary": "Folder write-collaborator can read the owner's other private knowledge bases via RAG",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-84m2-j8c5-mhm8"
+        },
+        {
+          "id": "CVE-2026-154698",
+          "severity": "medium",
+          "introduced": "0.1.124",
+          "fixed": "0.12.5",
+          "vulnerableRanges": [
+            ">= 0.1.124, < 0.12.5"
+          ],
+          "summary": "Any signed-in user can exhaust server memory via a compressed web page fetched for retrieval",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8j6j-g4r7-c5hg"
+        },
+        {
+          "id": "CVE-2026-154700",
+          "severity": "medium",
+          "introduced": "0.9.3",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.9.3, < 0.12.0"
+          ],
+          "summary": "A former calendar collaborator can still edit, cancel and delete their events via the chat tools",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8pg6-28mw-q5h7"
+        },
+        {
+          "id": "CVE-2026-154713",
+          "severity": "low",
+          "introduced": "0.12.0",
+          "fixed": "0.14.0",
+          "vulnerableRanges": [
+            ">= 0.12.0, < 0.14.0"
+          ],
+          "summary": "A reader removed from a chat keeps receiving its live messages via a join that races the revocation",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-93p5-6qqr-qqm9"
+        },
+        {
+          "id": "CVE-2026-154714",
+          "severity": "medium",
+          "introduced": "0.11.1",
+          "fixed": "0.13.1",
+          "vulnerableRanges": [
+            ">= 0.11.1, < 0.13.1"
+          ],
+          "summary": "Any authenticated user can freeze the whole instance via a chat search with many words",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-cqhx-jx4r-qwmj"
+        },
+        {
+          "id": "CVE-2026-154715",
+          "severity": "medium",
+          "introduced": "0.12.3",
+          "fixed": "0.13.5",
+          "vulnerableRanges": [
+            ">= 0.12.3, < 0.13.5"
+          ],
+          "summary": "A private channel member can end other members' encrypted chat via a malformed request",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fj69-r7gr-29pp"
+        },
+        {
+          "id": "CVE-2026-154716",
+          "severity": "medium",
+          "introduced": "0.11.1",
+          "fixed": "0.13.5",
+          "vulnerableRanges": [
+            ">= 0.11.1, < 0.13.5"
+          ],
+          "summary": "Users denied the Notes feature can still use note tools via imported note chats",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-g4p6-pq2v-7mpw"
+        },
+        {
+          "id": "CVE-2026-154717",
+          "severity": "medium",
+          "introduced": "0.13.4",
+          "fixed": "0.13.5",
+          "vulnerableRanges": [
+            ">= 0.13.4, < 0.13.5"
+          ],
+          "summary": "Use of restricted terminal templates via the terminal selection of a shared chat",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h38h-pj5p-jhg6"
+        },
+        {
+          "id": "CVE-2026-154777",
+          "severity": "medium",
+          "introduced": "0.9.0",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.9.0, < 0.12.0"
+          ],
+          "summary": "A user without access can copy a shared chat via a clone that races the owner revoking the share",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h8qr-3g95-54jv"
+        },
+        {
+          "id": "CVE-2026-154778",
+          "severity": "medium",
+          "introduced": "0.12.0",
+          "fixed": "0.12.4",
+          "vulnerableRanges": [
+            ">= 0.12.0, < 0.12.4"
+          ],
+          "summary": "Any signed-in user can forge messages and token usage attributed to another user via chat import",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h934-j8xc-49cx"
+        },
+        {
+          "id": "CVE-2026-154779",
+          "severity": "medium",
+          "introduced": "0.6.11",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.6.11, < 0.12.0"
+          ],
+          "summary": "Any authenticated user can freeze the instance via regex backtracking on a stored chat message",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-h9jx-3mpr-8rpf"
+        },
+        {
+          "id": "CVE-2026-154780",
+          "severity": "medium",
+          "introduced": "0.12.0",
+          "fixed": "0.13.1",
+          "vulnerableRanges": [
+            ">= 0.12.0, < 0.13.1"
+          ],
+          "summary": "Users with prompt or skill authoring permission can stall the instance via a version history diff",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-hgqf-w7jv-vjpr"
+        },
+        {
+          "id": "CVE-2026-154781",
+          "severity": "medium",
+          "introduced": "0.6.16",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.6.16, < 0.12.0"
+          ],
+          "summary": "Users denied the Notes feature can still read and edit shared notes via live collaboration",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jw8r-x6r2-38v3"
+        },
+        {
+          "id": "CVE-2026-154782",
+          "severity": "medium",
+          "introduced": "0.12.0",
+          "fixed": "0.12.4",
+          "vulnerableRanges": [
+            ">= 0.12.0, < 0.12.4"
+          ],
+          "summary": "A note collaborator can read the owner's private files via file ids attached to the shared note",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mcw4-43pg-rm38"
+        },
+        {
+          "id": "CVE-2026-154783",
+          "severity": "medium",
+          "introduced": "0.11.1",
+          "fixed": "0.13.0",
+          "vulnerableRanges": [
+            ">= 0.11.1, < 0.13.0"
+          ],
+          "summary": "Authenticated users can exhaust server memory via a zip-based document renamed to .xls",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mqmp-w2jp-4c52"
+        },
+        {
+          "id": "CVE-2026-154784",
+          "severity": "high",
+          "introduced": "0.9.0",
+          "fixed": "0.12.4",
+          "vulnerableRanges": [
+            ">= 0.9.0, < 0.12.4"
+          ],
+          "summary": "Any verified user can inject HTML and CSS into another user's page via calendar event titles",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92"
+        },
+        {
+          "id": "CVE-2026-154786",
+          "severity": "critical",
+          "introduced": "0.13.0",
+          "fixed": "0.13.5",
+          "vulnerableRanges": [
+            ">= 0.13.0, < 0.13.5"
+          ],
+          "summary": "Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"
+        },
+        {
+          "id": "CVE-2026-154787",
+          "severity": "medium",
+          "introduced": "0.6.19",
+          "fixed": "0.14.0",
+          "vulnerableRanges": [
+            ">= 0.6.19, < 0.14.0"
+          ],
+          "summary": "Former email address of a renamed user signs in to that user's session via stale SCIM login records",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p6h7-mqq8-q966"
+        },
+        {
+          "id": "CVE-2026-154788",
+          "severity": "medium",
+          "introduced": "0.7.0",
+          "fixed": "0.13.5",
+          "vulnerableRanges": [
+            ">= 0.7.0, < 0.13.5"
+          ],
+          "summary": "Group permissions and settings readable by non-members via the group share filter",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+        },
+        {
+          "id": "CVE-2026-154789",
+          "severity": "medium",
+          "introduced": "0.11.2",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.11.2, < 0.12.0"
+          ],
+          "summary": "Any authenticated user can freeze the instance via wildcards in the custom SQLite LIKE function",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-q9fw-h4r9-jxf3"
+        },
+        {
+          "id": "CVE-2026-154790",
+          "severity": "medium",
+          "introduced": "0.11.0",
+          "fixed": "0.14.1",
+          "vulnerableRanges": [
+            ">= 0.11.0, < 0.14.1"
+          ],
+          "summary": "Users with webhook permission can stall the whole instance via notification target URLs",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qr5w-jj54-4mm9"
+        },
+        {
+          "id": "CVE-2026-154791",
+          "severity": "medium",
+          "introduced": "0.5.0",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.5.0, < 0.12.0"
+          ],
+          "summary": "Revoked users keep receiving channel messages and live note edits via an open connection",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-qvx5-rxp3-x99v"
+        },
+        {
+          "id": "CVE-2026-154792",
+          "severity": "medium",
+          "introduced": "0.9.0",
+          "fixed": "0.14.1",
+          "vulnerableRanges": [
+            ">= 0.9.0, < 0.14.1"
+          ],
+          "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+        },
+        {
+          "id": "CVE-2026-154793",
+          "severity": "medium",
+          "introduced": "0.11.0",
+          "fixed": "0.12.0",
+          "vulnerableRanges": [
+            ">= 0.11.0, < 0.12.0"
+          ],
+          "summary": "Users with model-creation permission can break everyone's model list via a nested chat variable",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wxx5-5j27-3rp8"
+        },
+        {
+          "id": "CVE-2026-154795",
+          "severity": "medium",
+          "introduced": "0.9.6",
+          "fixed": "0.13.0",
+          "vulnerableRanges": [
+            ">= 0.9.6, < 0.13.0"
+          ],
+          "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
+          "publishedAt": "2026-12-17",
+          "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+        },
         {
           "id": "CVE-2026-140117",
           "severity": "medium",
@@ -4860,15 +7414,6 @@
           "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
           "publishedAt": "2026-09-27",
           "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
-        },
-        {
-          "id": "CVE-2026-137199",
-          "severity": "critical",
-          "introduced": "0.0.0",
-          "fixed": "0.14.1",
-          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-          "publishedAt": "2026-12-17",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
         }
       ],
       "rating": null,
@@ -20764,7 +23309,7 @@
       }
     ]
   },
-  "catalogVersion": 145,
-  "expires": "2027-01-16T13:51:02Z",
+  "catalogVersion": 147,
+  "expires": "2027-01-16T22:10:14Z",
   "trustVersion": 3
 }
