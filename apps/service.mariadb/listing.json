@@ -82,6 +82,323 @@
   },
   "securityAdvisories": [
     {
+      "id": "GHSA-28pw-36rq-cwwh",
+      "severity": "medium",
+      "summary": "Local privilege escalation via symlink-following chown in debian/mariadb-server.postinst",
+      "introduced": "0.0.0",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1–10.11.19, 11.4.1–11.4.13, 11.8.1–11.8.9, 12.3.1–12.3.4"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-28pw-36rq-cwwh"
+    },
+    {
+      "id": "GHSA-5f8v-c933-4pq5",
+      "severity": "critical",
+      "summary": "Out-of-bound buffer write via RPAD() with a character-set-changing user variable",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-5f8v-c933-4pq5"
+    },
+    {
+      "id": "GHSA-6hr6-5wm7-4r37",
+      "severity": "medium",
+      "summary": "Column-level privilege bypass via HANDLER READ",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-6hr6-5wm7-4r37"
+    },
+    {
+      "id": "GHSA-9cq8-g3wg-599f",
+      "severity": "medium",
+      "summary": "Persistent server crash via CREATE EVENT with a huge interval",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-9cq8-g3wg-599f"
+    },
+    {
+      "id": "GHSA-9rr2-vrg5-h27x",
+      "severity": "medium",
+      "summary": "mysql_json plugin OOB reads via a crafted array or object header",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-9rr2-vrg5-h27x"
+    },
+    {
+      "id": "GHSA-fg5q-wxv3-qrqq",
+      "severity": "medium",
+      "summary": "Heap buffer overflow in CONNECT engine condition pushdown",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-fg5q-wxv3-qrqq"
+    },
+    {
+      "id": "GHSA-fjrw-ffhw-j2cm",
+      "severity": "medium",
+      "summary": "Stack memory disclosure via DECODE_HISTOGRAM()",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-fjrw-ffhw-j2cm"
+    },
+    {
+      "id": "GHSA-gg3h-9x4f-78gh",
+      "severity": "medium",
+      "summary": "Stack buffer overflow on INSERT into a CONNECT XML table",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-gg3h-9x4f-78gh"
+    },
+    {
+      "id": "GHSA-m8hp-wc7h-hxxj",
+      "severity": "high",
+      "summary": "Unauthorized file access via CONNECT engine file conversion UDFs",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-m8hp-wc7h-hxxj"
+    },
+    {
+      "id": "GHSA-mjwv-j74x-qch8",
+      "severity": "medium",
+      "summary": "Heap buffer overflow in filesort with a huge sort key",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-mjwv-j74x-qch8"
+    },
+    {
+      "id": "GHSA-p559-x336-88c3",
+      "severity": "medium",
+      "summary": "Stack buffer overflow in the range optimizer with a 32-part index",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-p559-x336-88c3"
+    },
+    {
+      "id": "GHSA-p7mr-79gv-wxg2",
+      "severity": "medium",
+      "summary": "Heap buffer overflow when opening a table with a corrupted frm file",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-p7mr-79gv-wxg2"
+    },
+    {
+      "id": "GHSA-qggc-xq2g-j2pj",
+      "severity": "medium",
+      "summary": "Stack buffer overflow in the backup DDL log",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-qggc-xq2g-j2pj"
+    },
+    {
+      "id": "GHSA-qw2p-h822-7gmr",
+      "severity": "medium",
+      "summary": "Out-of-bound buffer write via long CREATE/ALTER SCHEMA ... COMMENT",
+      "introduced": "0.0.0",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1–10.11.19, 11.4.1–11.4.13, 11.8.1–11.8.9, 12.3.1–12.3.4"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-qw2p-h822-7gmr"
+    },
+    {
+      "id": "GHSA-qwph-78vx-v7fc",
+      "severity": "medium",
+      "summary": "CONNECT REST tables could bypass FILE privilege via non-HTTP URLs",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-qwph-78vx-v7fc"
+    },
+    {
+      "id": "GHSA-r943-72h4-55mw",
+      "severity": "medium",
+      "summary": "Out-of-bound buffer write via a deeply nested JSON_CONTAINS_PATH()",
+      "introduced": "13.0.1",
+      "fixed": "13.1.2",
+      "vulnerableRanges": [
+        "12.3.1–12.3.3, 13.0.1-13.1.1"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-r943-72h4-55mw"
+    },
+    {
+      "id": "GHSA-vfr8-5w2p-4jmr",
+      "severity": "medium",
+      "summary": "Out-of-bound buffer read in JSON_SCHEMA_VALID() of a ucs2/utf16/utf32 string",
+      "introduced": "11.4.10",
+      "fixed": "11.4.14",
+      "vulnerableRanges": [
+        "11.4.10-11.4.13, 11.8.6-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-vfr8-5w2p-4jmr"
+    },
+    {
+      "id": "GHSA-x932-x34j-9v94",
+      "severity": "medium",
+      "summary": "Stack buffer overflow via a long multi-byte PERIOD name",
+      "introduced": "10.11.1",
+      "fixed": "10.11.20",
+      "vulnerableRanges": [
+        "10.11.1-10.11.19, 11.4.1-11.4.13, 11.8.1-11.8.9, 12.3.1-12.3.3, 13.0.1-13.1.1"
+      ],
+      "fixedIn": [
+        "11.4.14",
+        "11.8.10",
+        "12.3.4",
+        "13.1.2"
+      ],
+      "publishedAt": "2026-12-16",
+      "url": "https://github.com/MariaDB/server/security/advisories/GHSA-x932-x34j-9v94"
+    },
+    {
       "id": "GHSA-cp3h-jjxp-9pvr",
       "severity": "medium",
       "summary": "Out-of-bound buffer read in ST_NumPoints() and ST_NumGeometries() of a truncated WKB",

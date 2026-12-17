@@ -134,4 +134,10 @@ test("merges synced advisories and keeps feed-only entries", () => {
   );
   assert.deepEqual(merged.map((entry) => entry.id), ["CVE-2026-3", "CVE-2026-1", "CVE-2026-2"]);
   assert.equal(merged.find((entry) => entry.id === "CVE-2026-1").severity, "critical");
+
+  const deduped = mergeSecurityAdvisories([], [
+    {id: "CVE-2026-1", severity: "high", introduced: "1.0.0", fixed: "1.2.0"},
+    {id: "CVE-2026-1", severity: "high", introduced: "1.0.0", fixed: "1.2.0"},
+  ]);
+  assert.equal(deduped.length, 1);
 });

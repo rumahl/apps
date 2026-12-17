@@ -147,19 +147,12 @@ export function advisoryFromGithub(raw, {existing = null, publishedFixes = [], p
 
 /** Merges synced advisories with entries that only came from the security feed. */
 export function mergeSecurityAdvisories(existing, incoming) {
-  const matched = new Set();
-  for (const advisory of incoming) {
-    const current = existing.find((entry) =>
-      entry.id === advisory.id
-      || (advisory.id.startsWith("CVE-") && entry.url?.endsWith(advisory.id))
-      || (advisory.id.startsWith("GHSA-") && entry.url?.includes(advisory.id)));
-    if (current) matched.add(current.id);
+  const byId = new Map();
+  for (const advisory of incoming) byId.set(advisory.id, advisory);
+  for (const advisory of existing) {
+    if (!byId.has(advisory.id)) byId.set(advisory.id, advisory);
   }
-  const result = [
-    ...incoming,
-    ...existing.filter((entry) => !matched.has(entry.id) && !incoming.some((item) => item.id === entry.id)),
-  ];
-  return result.sort((left, right) => {
+  return [...byId.values()].sort((left, right) => {
     const byDate = (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
     return byDate || left.id.localeCompare(right.id);
   });

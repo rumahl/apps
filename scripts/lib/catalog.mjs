@@ -572,8 +572,8 @@ function advisoryNearestFix(advisory, version) {
 
 function securityAdvisories(value, file) {
   if (value === undefined) return [];
-  if (!Array.isArray(value) || value.length > 128) {
-    throw new ValidationError(file, "securityAdvisories must contain at most 128 entries");
+  if (!Array.isArray(value) || value.length > 512) {
+    throw new ValidationError(file, "securityAdvisories must contain at most 512 entries");
   }
   const advisories = [];
   const ids = new Set();
@@ -772,7 +772,7 @@ function securityReleases(value, file) {
     throw new ValidationError(file, "securityReleases must be an object");
   }
   const entries = Object.entries(value);
-  if (entries.length > 128) throw new ValidationError(file, "securityReleases must contain at most 128 entries");
+  if (entries.length > 512) throw new ValidationError(file, "securityReleases must contain at most 512 entries");
   for (const [version, raw] of entries) {
     validateVersion(version, `${file}:securityReleases.${version}`);
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
@@ -827,7 +827,7 @@ function commonListing(value, file, kind) {
       throw new ValidationError(file, "releaseDates must be an object");
     }
     const entries = Object.entries(value.releaseDates);
-    if (entries.length > 128) throw new ValidationError(file, "releaseDates must contain at most 128 entries");
+    if (entries.length > 512) throw new ValidationError(file, "releaseDates must contain at most 512 entries");
     for (const [version, date] of entries) {
       validateVersion(version, `${file}:releaseDates.${version}`);
       if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {

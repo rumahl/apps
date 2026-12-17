@@ -46,7 +46,12 @@ function sleep(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-async function githubJson(repository, page) {
+function nextLink(header) {
+  const match = /<([^>]+)>;\s*rel="next"/.exec(header ?? "");
+  return match?.[1] ?? "";
+}
+
+async function githubPage(repository, url) {
   const headers = {
     accept: "application/vnd.github+json",
     "x-github-api-version": "2022-11-28",
@@ -56,15 +61,15 @@ async function githubJson(repository, page) {
   let last = "";
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const response = await fetch(
-        `https://api.github.com/repos/${repository}/security-advisories?state=published&per_page=100&page=${page}`,
-        {headers, signal: AbortSignal.timeout(30_000)},
-      );
-      if (response.status === 404) return [];
+      const response = await fetch(url, {headers, signal: AbortSignal.timeout(30_000)});
+      if (response.status === 404) return {body: [], next: ""};
       if (response.ok) {
         const body = await response.json();
         if (!Array.isArray(body)) throw new Error("invalid advisory list");
-        return body;
+        // GitHub paginates this endpoint with a cursor in the Link header.
+        // A plain ?page= parameter is ignored and would repeat the first page.
+        const next = nextLink(response.headers.get("link"));
+        return {body, next: next.startsWith("https://api.github.com/") ? next : ""};
       }
       last = `HTTP ${response.status}`;
       if (response.status !== 403 && response.status !== 429 && response.status < 500) break;
@@ -78,10 +83,17 @@ async function githubJson(repository, page) {
 
 async function githubAdvisories(repository) {
   const advisories = [];
-  for (let page = 1; page <= 10; page += 1) {
-    const body = await githubJson(repository, page);
-    advisories.push(...body);
-    if (body.length < 100) break;
+  const seen = new Set();
+  let url = `https://api.github.com/repos/${repository}/security-advisories?state=published&per_page=100`;
+  for (let page = 1; page <= 20 && url; page += 1) {
+    const {body, next} = await githubPage(repository, url);
+    for (const advisory of body) {
+      const key = advisory?.ghsa_id || advisory?.cve_id || `${advisory?.summary ?? ""}|${advisory?.published_at ?? ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      advisories.push(advisory);
+    }
+    url = next;
   }
   return advisories;
 }
