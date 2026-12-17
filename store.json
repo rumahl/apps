@@ -6,10 +6,10 @@
     {
       "id": "app.immich.server",
       "title": "Immich",
-      "version": "3.4.2",
+      "version": "3.4.3",
       "summary": "Back up and browse your phone photos and videos on your own server.",
       "description": "Choose which albums to upload from the Immich mobile app, and optionally mirror those albums on your server. Find photos by people or by describing what you remember, and browse geotagged photos on a map. Keep a separate backup of your library and database; phone upload alone is not a full disaster-recovery backup.",
-      "releaseNotes": "",
+      "releaseNotes": "A critical CVE that allows RCE through exiftool when uploading files has been fixed. We urge people to update quickly. \r\n\r\n## What's Changed\r\n### 🐛 Bug fixes\r\n* fix: prometheus exporter listening by @danieldietzler in https://github.com/immich-app/immich/pull/33480\r\n* fix(server): ignore exiftool json tags by @jrasm91 in https://github.com/immich-app/immich/pull/34126\r\n\r\n**Full Changelog**: https://github.com/immich-app/immich/compare/v3.4.2...v3.4.3",
       "publisher": "rumahl",
       "developer": "Immich",
       "developerGithub": "",
@@ -18,8 +18,18 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.3.package.json",
       "versionHistory": [
+        {
+          "version": "3.4.3",
+          "line": "3",
+          "channel": "stable",
+          "releaseNotes": "A critical CVE that allows RCE through exiftool when uploading files has been fixed. We urge people to update quickly. \r\n\r\n## What's Changed\r\n### 🐛 Bug fixes\r\n* fix: prometheus exporter listening by @danieldietzler in https://github.com/immich-app/immich/pull/33480\r\n* fix(server): ignore exiftool json tags by @jrasm91 in https://github.com/immich-app/immich/pull/34126\r\n\r\n**Full Changelog**: https://github.com/immich-app/immich/compare/v3.4.2...v3.4.3",
+          "signed": true,
+          "publishedAt": "2026-12-16",
+          "releaseNotesUrl": "https://github.com/immich-app/immich/releases/tag/v3.4.3",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.3.package.json"
+        },
         {
           "version": "3.4.2",
           "line": "3",
@@ -1144,12 +1154,12 @@
           "id": "3",
           "label": "3",
           "channel": "stable",
-          "version": "3.4.2",
+          "version": "3.4.3",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-11-18",
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.2.package.json"
+          "publishedAt": "2026-12-16",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.3.package.json"
         }
       ],
       "sourceUrl": "https://immich.app/",
@@ -1370,7 +1380,7 @@
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/imagegenius/immich@sha256:5acac3467fb20f99c327f80148ed08d530f8ba4cc43930b2c09798bb6831cef9",
+          "image": "ghcr.io/imagegenius/immich@sha256:993e2004ccbff31d10e967119e99fbaa5a19715f8581bed5518f8e054c6444a4",
           "dependsOn": [
             "database",
             "cache"
@@ -1384,7 +1394,8 @@
           "id": "cache",
           "image": "docker.io/valkey/valkey@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742",
           "kind": "valkey",
-          "shareable": true
+          "shareable": true,
+          "minVersion": "7.0.0"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/icon.png",
@@ -17307,7 +17318,7 @@
       }
     ]
   },
-  "catalogVersion": 136,
-  "expires": "2027-01-16T01:05:54Z",
+  "catalogVersion": 138,
+  "expires": "2027-01-16T02:55:53Z",
   "trustVersion": 3
 }
