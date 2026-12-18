@@ -3771,10 +3771,10 @@
     {
       "id": "com.openwebui.app",
       "title": "Open WebUI",
-      "version": "0.14.2",
+      "version": "0.14.3",
       "summary": "A local-first chat workspace for your models.",
       "description": "Open WebUI is a local-first chat interface for Ollama and OpenAI-compatible models. Conversations, prompts and documents stay on your server, with a familiar workspace for models and tools.",
-      "releaseNotes": "### Added\n\n- **Folders connected to machines.** When you open a folder with a machine and no preset model, you can start typing while Open WebUI looks for coding agents. In a test where that lookup took 2.5 seconds, the folder and message box were ready in 130 milliseconds, down from 2,689. [#36628](https://github.com/open-webui/open-webui/pull/36628), [#36627](https://github.com/open-webui/open-webui/discussions/36627)\n- **Opening and searching Notes.** The Notes list opens faster, especially when you have long notes. In a test with 250 notes holding 40 MB of text, the median load time fell from 438 to 77 milliseconds on SQLite and from 486 to 110 on PostgreSQL. Searching the same notes on PostgreSQL took 509 milliseconds, down from 906. [#36585](https://github.com/open-webui/open-webui/pull/36585), [#36584](https://github.com/open-webui/open-webui/discussions/36584)\n- **Usage statistics.** Settings > Usage and the Usage widget on Home load faster. In a PostgreSQL 16 test with 12,000 messages and 1,500 replies that used tools, median load time fell from 720 to 263 milliseconds in Settings and from 92 to 45 milliseconds on Home. [#36660](https://github.com/open-webui/open-webui/pull/36660), [#36658](https://github.com/open-webui/open-webui/discussions/36658)\n- **Chats with tool calls.** Chats with several tool calls open faster and use less browser processing time as the reply streams. In a Chromium test with 15 completed tool calls, the chat appeared in 511 milliseconds, down from 639. [#36625](https://github.com/open-webui/open-webui/pull/36625), [#36623](https://github.com/open-webui/open-webui/discussions/36623)\n- **Replies with skills.** Models with Builtin Tools and Skills enabled can start replying sooner because Open WebUI loads skill instructions and files only as needed. In a SQLite test with 30 skills and 1.5 MB of files per skill, loading the skill list took a median of 3.7 milliseconds, down from 51. [#36659](https://github.com/open-webui/open-webui/pull/36659), [#36657](https://github.com/open-webui/open-webui/discussions/36657)\n- **Opening the sidebar.** The sidebar opens faster on accounts with many chats and folders. With 40 chats, 10 folders and 5 channels, the first opening took a median of 24 milliseconds in testing, down from 31. [#36611](https://github.com/open-webui/open-webui/pull/36611), [#36610](https://github.com/open-webui/open-webui/discussions/36610)\n- **Menus in long chats.** The server skips loading the conversation when you open a chat’s menu or pin or unpin the chat. In a SQLite test with an 800-message chat, median server time fell from 27 to 0.4 milliseconds for the menu and from 30 to 2.1 milliseconds for Pin or Unpin. [#36568](https://github.com/open-webui/open-webui/pull/36568), [#36565](https://github.com/open-webui/open-webui/discussions/36565)\n- **Links to saved chats.** When you follow a link to a saved chat, Open WebUI starts loading the conversation right away. The startup logo appears sooner, and your browser skips requests for Home activity and folders.\n- **CPU use during replies.** Servers without Redis use less CPU while streaming long replies. Reloading the chat still shows the latest text. In a local test with an 8,000-token reply, median CPU time fell from 692 to 572 milliseconds. [#36577](https://github.com/open-webui/open-webui/pull/36577), [#36576](https://github.com/open-webui/open-webui/discussions/36576)\n- **Shared notes and canvases.** The server frees memory for a shared note or canvas once the last editor leaves and any pending save finishes. [#36671](https://github.com/open-webui/open-webui/pull/36671)\n- **Shared Chats list.** Shared Chats in Settings > Data Controls loads faster when you’ve shared long conversations. In a test with 300 chats, the first page loaded in about 7 milliseconds, down from 71 on SQLite and 42 on PostgreSQL. [#36566](https://github.com/open-webui/open-webui/pull/36566), [#36567](https://github.com/open-webui/open-webui/discussions/36567)\n- **Git commits.** If your repository has a remote, choose “Commit & Push” in the Git panel or “Commit & Publish” for a branch without an upstream. If nothing is staged, committing includes all listed changes. Stage individual files first to commit just those. The panel stays open and keeps your draft commit message as you browse subfolders in the same repository. [#36651](https://github.com/open-webui/open-webui/pull/36651), [#36649](https://github.com/open-webui/open-webui/discussions/36649)\n- **Git commit identity.** On a machine running Open Terminal 0.19.4 or later, open Settings > Git accounts > Commit as to save the name and email for your commits. If you’re signed in to GitHub, you can use the suggested private GitHub email address.\n- **Git on phones.** Tap a changed file in the Git panel to review its changes, stage or unstage it, or open the file. Narrow screens show additions and deletions in one column, and you can scroll across a diff without closing the drawer. [#36634](https://github.com/open-webui/open-webui/pull/36634), [#36630](https://github.com/open-webui/open-webui/discussions/36630)\n- **Touch terminal controls.** Drag the divider to resize the terminal on a touchscreen. Tap “^C” to interrupt a command or “Paste” to insert text when your browser supports clipboard access.\n- **Mobile inbox badge.** With the sidebar closed on your phone, you can see the unread notification count on the sidebar button in chat. [#36640](https://github.com/open-webui/open-webui/pull/36640), [#36639](https://github.com/open-webui/open-webui/discussions/36639)\n- **PDF citations and downloads.** When you open a PDF from a citation, view an image in chat or download a file, the server skips loading its extracted text. In a SQLite test with a PDF containing 8 MB of extracted text, the median response time for someone viewing a shared chat fell from 47 to 12 milliseconds. [#36570](https://github.com/open-webui/open-webui/pull/36570), [#36569](https://github.com/open-webui/op",
+      "releaseNotes": "### Added\n\n- **Chat controls.** When the machine and working directory labels don’t fit beside the message box, you can find both controls in the “+” menu. Choosing a setting under Tool Permissions returns you to that menu.\n- **Large canvas edits.** The assistant can add or remove large groups of canvas elements more quickly while Open WebUI continues to handle other requests.\n- **Accessibility improvements.** Screen readers announce how long ago each sidebar chat was updated, distinguish note pages from their action buttons and identify new activity, unsaved changes and loading states. Accessibility Mode keeps group message avatars from overlapping, enlarges the Back and Expand buttons in the automation editor and improves contrast for green and yellow text in light mode.\n- **General improvements.** Various improvements were implemented across the application to enhance performance, stability, and security.\n- **Translation updates.** Updated the Latin-script Uzbek translation.\n\n### Fixed\n\n- **Security Advisory**: This release contains **security fixes**. We **strongly recommend updating** all deployments **as soon as possible** to have the latest security fixes in place. These fixes are **not listed in this changelog**; we will publish the security advisories for them immediately following CVE assignment. [Advisories](https://github.com/open-webui/open-webui/security)\n- **Streaming over HTTP.** Replies stream as they arrive when you use Open WebUI over plain HTTP with WebSockets turned off. The page also stays connected when it falls back to HTTP polling. [#36702](https://github.com/open-webui/open-webui/pull/36702), [#36701](https://github.com/open-webui/open-webui/issues/36701)\n- **Returning to a chat.** If your session expires while you have a chat open, signing back in returns you to that conversation. [#36706](https://github.com/open-webui/open-webui/pull/36706), [#36705](https://github.com/open-webui/open-webui/issues/36705)\n- **Quick page reloads.** If you interrupt a session renewal by closing or reloading a tab, you stay signed in across tabs when Open WebUI loads again within 30 seconds. [#36746](https://github.com/open-webui/open-webui/pull/36746), [#36735](https://github.com/open-webui/open-webui/issues/36735)\n- **Sign-in across tabs.** After you sign out and back in, other tabs in the same browser leave the sign-in page automatically. [#36753](https://github.com/open-webui/open-webui/pull/36753), [#36748](https://github.com/open-webui/open-webui/issues/36748)\n- **Blank pages over HTTP.** When you use plain HTTP, closing or reloading a tab during session renewal no longer leaves new tabs blank for up to 15 seconds. [#36704](https://github.com/open-webui/open-webui/pull/36704), [#36703](https://github.com/open-webui/open-webui/issues/36703)\n- **Retrying SSO confirmation.** If sign-in fails or you close the provider’s window, choose “Continue with SSO” again to confirm your identity without restarting the action. [#36758](https://github.com/open-webui/open-webui/pull/36758), [#36755](https://github.com/open-webui/open-webui/issues/36755)\n- **Markdown and code previews.** The Preview tab now renders Markdown and highlights code in files uploaded through the API with “process=false”. The Content tab still shows “No content” because text extraction was skipped. [#36731](https://github.com/open-webui/open-webui/pull/36731), [#36716](https://github.com/open-webui/open-webui/issues/36716)\n- **Qdrant strict mode.** With strict mode enabled in Qdrant, the assistant can search knowledge bases and find folder memories again. Open WebUI adds missing indexes to existing collections on the first filtered search. [#36739](https://github.com/open-webui/open-webui/pull/36739), [#36529](https://github.com/open-webui/open-webui/discussions/36529)\n- **Channel member names.** Long names in a channel’s member list now end in an ellipsis so you can see each person’s role without scrolling sideways. [#36710](https://github.com/open-webui/open-webui/pull/36710), [#36709](https://github.com/open-webui/open-webui/issues/36709)\n- **Published calendars.** Calendar apps can now check a published iCal link for updates and skip the download if nothing has changed. [#36761](https://github.com/open-webui/open-webui/pull/36761), [#36760](https://github.com/open-webui/open-webui/issues/36760)\n- **Model image filenames.** When Open WebUI copies a model image, voice avatar or animation for the model owner, the new file’s extension matches its format. [#36749](https://github.com/open-webui/open-webui/pull/36749)\n- **API client sessions.** New sign-ins from scripts and tools that receive only an access token now disappear from the active sessions list when the token expires, after 15 minutes by default. [#36738](https://github.com/open-webui/open-webui/pull/36738), [#36734](https://github.com/open-webui/open-webui/issues/36734)\n\n### Changed\n\n- **Canvas tool limits.** Open WebUI limits each canvas tool request to two seconds of processing and 5,000 new elements. For larger edits, ask the assistant to work in batches. Paths are limited to 100,000 characters and 20,000 points, and Mermaid subgraphs can nest up to 20 levels deep. [#36759](https://github.com/open-webui/open-webui/pull/36759)\n- **OAuth and MFA cookies.** Open WebUI now marks OAuth and multi-factor authentication cookies as Secure on HTTPS connections even when “WEBUI_AUTH_COOKIE_SECURE” is off. [#36728](https://github.com/open-webui/open-webui/pull/36728)",
       "publisher": "rumahl",
       "developer": "Open WebUI",
       "developerGithub": "",
@@ -3783,8 +3783,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.2.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.3.package.json",
       "versionHistory": [
+        {
+          "version": "0.14.3",
+          "line": "0",
+          "channel": "stable",
+          "releaseNotes": "### Added\n\n- **Chat controls.** When the machine and working directory labels don’t fit beside the message box, you can find both controls in the “+” menu. Choosing a setting under Tool Permissions returns you to that menu.\n- **Large canvas edits.** The assistant can add or remove large groups of canvas elements more quickly while Open WebUI continues to handle other requests.\n- **Accessibility improvements.** Screen readers announce how long ago each sidebar chat was updated, distinguish note pages from their action buttons and identify new activity, unsaved changes and loading states. Accessibility Mode keeps group message avatars from overlapping, enlarges the Back and Expand buttons in the automation editor and improves contrast for green and yellow text in light mode.\n- **General improvements.** Various improvements were implemented across the application to enhance performance, stability, and security.\n- **Translation updates.** Updated the Latin-script Uzbek translation.\n\n### Fixed\n\n- **Security Advisory**: This release contains **security fixes**. We **strongly recommend updating** all deployments **as soon as possible** to have the latest security fixes in place. These fixes are **not listed in this changelog**; we will publish the security advisories for them immediately following CVE assignment. [Advisories](https://github.com/open-webui/open-webui/security)\n- **Streaming over HTTP.** Replies stream as they arrive when you use Open WebUI over plain HTTP with WebSockets turned off. The page also stays connected when it falls back to HTTP polling. [#36702](https://github.com/open-webui/open-webui/pull/36702), [#36701](https://github.com/open-webui/open-webui/issues/36701)\n- **Returning to a chat.** If your session expires while you have a chat open, signing back in returns you to that conversation. [#36706](https://github.com/open-webui/open-webui/pull/36706), [#36705](https://github.com/open-webui/open-webui/issues/36705)\n- **Quick page reloads.** If you interrupt a session renewal by closing or reloading a tab, you stay signed in across tabs when Open WebUI loads again within 30 seconds. [#36746](https://github.com/open-webui/open-webui/pull/36746), [#36735](https://github.com/open-webui/open-webui/issues/36735)\n- **Sign-in across tabs.** After you sign out and back in, other tabs in the same browser leave the sign-in page automatically. [#36753](https://github.com/open-webui/open-webui/pull/36753), [#36748](https://github.com/open-webui/open-webui/issues/36748)\n- **Blank pages over HTTP.** When you use plain HTTP, closing or reloading a tab during session renewal no longer leaves new tabs blank for up to 15 seconds. [#36704](https://github.com/open-webui/open-webui/pull/36704), [#36703](https://github.com/open-webui/open-webui/issues/36703)\n- **Retrying SSO confirmation.** If sign-in fails or you close the provider’s window, choose “Continue with SSO” again to confirm your identity without restarting the action. [#36758](https://github.com/open-webui/open-webui/pull/36758), [#36755](https://github.com/open-webui/open-webui/issues/36755)\n- **Markdown and code previews.** The Preview tab now renders Markdown and highlights code in files uploaded through the API with “process=false”. The Content tab still shows “No content” because text extraction was skipped. [#36731](https://github.com/open-webui/open-webui/pull/36731), [#36716](https://github.com/open-webui/open-webui/issues/36716)\n- **Qdrant strict mode.** With strict mode enabled in Qdrant, the assistant can search knowledge bases and find folder memories again. Open WebUI adds missing indexes to existing collections on the first filtered search. [#36739](https://github.com/open-webui/open-webui/pull/36739), [#36529](https://github.com/open-webui/open-webui/discussions/36529)\n- **Channel member names.** Long names in a channel’s member list now end in an ellipsis so you can see each person’s role without scrolling sideways. [#36710](https://github.com/open-webui/open-webui/pull/36710), [#36709](https://github.com/open-webui/open-webui/issues/36709)\n- **Published calendars.** Calendar apps can now check a published iCal link for updates and skip the download if nothing has changed. [#36761](https://github.com/open-webui/open-webui/pull/36761), [#36760](https://github.com/open-webui/open-webui/issues/36760)\n- **Model image filenames.** When Open WebUI copies a model image, voice avatar or animation for the model owner, the new file’s extension matches its format. [#36749](https://github.com/open-webui/open-webui/pull/36749)\n- **API client sessions.** New sign-ins from scripts and tools that receive only an access token now disappear from the active sessions list when the token expires, after 15 minutes by default. [#36738](https://github.com/open-webui/open-webui/pull/36738), [#36734](https://github.com/open-webui/open-webui/issues/36734)\n\n### Changed\n\n- **Canvas tool limits.** Open WebUI limits each canvas tool request to two seconds of processing and 5,000 new elements. For larger edits, ask the assistant to work in batches. Paths are limited to 100,000 characters and 20,000 points, and Mermaid subgraphs can nest up to 20 levels deep. [#36759](https://github.com/open-webui/open-webui/pull/36759)\n- **OAuth and MFA cookies.** Open WebUI now marks OAuth and multi-factor authentication cookies as Secure on HTTPS connections even when “WEBUI_AUTH_COOKIE_SECURE” is off. [#36728](https://github.com/open-webui/open-webui/pull/36728)",
+          "signed": true,
+          "publishedAt": "2026-12-18",
+          "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.14.3",
+          "security": {
+            "advisory": "CVE-2026-137199",
+            "severity": "critical",
+            "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.3.package.json"
+        },
         {
           "version": "0.14.2",
           "line": "0",
@@ -3798,6 +3813,16 @@
             "severity": "critical",
             "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
           },
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.2.package.json"
         },
         {
@@ -3818,7 +3843,7 @@
             {
               "id": "CVE-2026-137199",
               "severity": "critical",
-              "fixed": "0.14.2",
+              "fixed": "0.14.3",
               "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
@@ -3842,13 +3867,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154790",
               "severity": "medium",
               "fixed": "0.14.1",
@@ -3861,6 +3879,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.0.package.json"
@@ -3881,13 +3906,6 @@
           },
           "vulnerable": true,
           "advisories": [
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
             {
               "id": "CVE-2026-154673",
               "severity": "medium",
@@ -3929,6 +3947,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.5.package.json"
@@ -3949,13 +3974,6 @@
           },
           "vulnerable": true,
           "advisories": [
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
             {
               "id": "CVE-2026-154673",
               "severity": "medium",
@@ -4039,6 +4057,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.4.package.json"
@@ -4054,13 +4079,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -4143,6 +4161,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.3.package.json"
@@ -4158,13 +4183,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -4247,6 +4265,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.2.package.json"
@@ -4268,13 +4293,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -4357,6 +4375,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.1.package.json"
@@ -4378,13 +4403,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -4495,6 +4513,13 @@
               "fixed": "0.14.1",
               "summary": "Revoked users keep getting channel messages and note edits via a connection joined with their token",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-vv6c-whfg-7c7f"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.13.0.package.json"
@@ -4516,13 +4541,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -4633,6 +4651,13 @@
               "fixed": "0.13.0",
               "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.5.package.json"
@@ -4654,13 +4679,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -4778,6 +4796,13 @@
               "fixed": "0.13.0",
               "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.4.package.json"
@@ -4792,13 +4817,6 @@
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.3",
           "vulnerable": true,
           "advisories": [
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
             {
               "id": "CVE-2026-154672",
               "severity": "medium",
@@ -4952,6 +4970,13 @@
               "fixed": "0.13.0",
               "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.3.package.json"
@@ -4973,13 +4998,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -5125,6 +5143,13 @@
               "fixed": "0.13.0",
               "summary": "Revoked users keep receiving knowledge base file records via an open pending-files stream",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-xq59-mj6h-rmgr"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.2.package.json"
@@ -5139,13 +5164,6 @@
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.12.1",
           "vulnerable": true,
           "advisories": [
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
             {
               "id": "CVE-2026-154672",
               "severity": "medium",
@@ -5299,6 +5317,13 @@
               "fixed": "0.12.2",
               "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.1.package.json"
@@ -5320,13 +5345,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -5479,6 +5497,13 @@
               "fixed": "0.12.2",
               "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.12.0.package.json"
@@ -5500,13 +5525,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -5708,6 +5726,13 @@
               "fixed": "0.12.2",
               "summary": "Channel members can post messages shown as a webhook via client-supplied message metadata",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.4.package.json"
@@ -5723,13 +5748,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -6064,6 +6082,13 @@
               "fixed": "0.11.4",
               "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.3.package.json"
@@ -6079,13 +6104,6 @@
           "vulnerable": true,
           "advisories": [
             {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
-            {
               "id": "CVE-2026-154672",
               "severity": "medium",
               "fixed": "0.13.4",
@@ -6420,6 +6438,13 @@
               "fixed": "0.11.4",
               "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.2.package.json"
@@ -6434,13 +6459,6 @@
           "releaseNotesUrl": "https://github.com/open-webui/open-webui/releases/tag/v0.11.1",
           "vulnerable": true,
           "advisories": [
-            {
-              "id": "CVE-2026-137199",
-              "severity": "critical",
-              "fixed": "0.14.2",
-              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-            },
             {
               "id": "CVE-2026-154672",
               "severity": "medium",
@@ -6769,6 +6787,13 @@
               "fixed": "0.11.4",
               "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
               "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
+            },
+            {
+              "id": "CVE-2026-137199",
+              "severity": "critical",
+              "fixed": "0.14.3",
+              "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
             }
           ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.11.1.package.json"
@@ -6779,7 +6804,7 @@
           "id": "0",
           "label": "0",
           "channel": "stable",
-          "version": "0.14.2",
+          "version": "0.14.3",
           "status": "active",
           "maintained": true,
           "recommended": true,
@@ -6789,7 +6814,7 @@
             "severity": "critical",
             "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.2.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.openwebui.app/0.14.3.package.json"
         }
       ],
       "sourceUrl": "https://openwebui.com/",
@@ -6805,15 +6830,6 @@
         "AI Assistant"
       ],
       "securityAdvisories": [
-        {
-          "id": "CVE-2026-137199",
-          "severity": "critical",
-          "introduced": "0.0.0",
-          "fixed": "0.14.2",
-          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
-          "publishedAt": "2026-12-18",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
-        },
         {
           "id": "CVE-2026-154672",
           "severity": "medium",
@@ -7489,6 +7505,15 @@
           "summary": "Stored XSS via user-authored tool-call embeds in the Markdown renderer",
           "publishedAt": "2026-09-27",
           "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
+        },
+        {
+          "id": "CVE-2026-137199",
+          "severity": "critical",
+          "introduced": "0.0.0",
+          "fixed": "0.14.3",
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files ### Impact On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it. A batch",
+          "publishedAt": "2026-12-18",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199"
         }
       ],
       "rating": null,
@@ -7503,7 +7528,7 @@
       "services": [
         {
           "id": "main",
-          "image": "ghcr.io/open-webui/open-webui@sha256:61c582c36a63cc69b43787a596a026882df69a110bb3d0a51ce34a707f62ab2e"
+          "image": "ghcr.io/open-webui/open-webui@sha256:2d24491fbd95f0a331d7e24ea1a12d9e88f50eaa0bc6fbe1f02d35d599367b7d"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.openwebui.app/assets/icon.png",
@@ -23384,7 +23409,7 @@
       }
     ]
   },
-  "catalogVersion": 157,
-  "expires": "2027-01-17T12:54:20Z",
+  "catalogVersion": 159,
+  "expires": "2027-01-17T17:36:16Z",
   "trustVersion": 3
 }
