@@ -140,6 +140,15 @@
   },
   "securityAdvisories": [
     {
+      "id": "CVE-2026-140252",
+      "severity": "high",
+      "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
+      "introduced": "0.0.0",
+      "fixed": "1.0.7",
+      "publishedAt": "2026-12-18",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
+    },
+    {
       "id": "CVE-2026-153026",
       "severity": "high",
       "summary": "Dashboard git review routes pass the `base`/`ref` query value to git as an option, allowing arbitrary file overwrite/truncation via `--output=` (cross-site GET in gated mode)",
@@ -174,15 +183,6 @@
       ],
       "publishedAt": "2026-11-19",
       "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
-    },
-    {
-      "id": "CVE-2026-140252",
-      "severity": "high",
-      "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
-      "introduced": "0.0.0",
-      "fixed": "1.0.7",
-      "publishedAt": "2026-12-18",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140252"
     }
   ]
 }
