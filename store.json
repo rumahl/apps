@@ -2828,10 +2828,10 @@
     {
       "id": "com.ollama.server",
       "title": "Ollama",
-      "version": "0.40.24",
+      "version": "0.40.25",
       "summary": "Run language models on your own hardware.",
       "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
-      "releaseNotes": "## MolmoWeb2\r\n\r\nAi2's [molmoweb2](https://ollama.com/library/molmoweb2) is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots.\r\n\r\n```\r\nollama pull molmoweb2:9b\r\n```\r\n\r\nNote: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page.\r\n\r\n## What's Changed\r\n\r\n* Clef 2 now runs on Windows and Linux by [@dhiltgen](https://github.com/dhiltgen) in [#20602](https://github.com/ollama/ollama/pull/20602)\r\n* `ollama launch pi` now sets up Pi through the Ollama plugin by [@hoyyeva](https://github.com/hoyyeva) in [#19798](https://github.com/ollama/ollama/pull/19798)\r\n* More reliable tool calling through the OpenAI-compatible API by [@Sampsonyu](https://github.com/Sampsonyu) in [#20564](https://github.com/ollama/ollama/pull/20564) and [@milennalim](https://github.com/milennalim) in [#20587](https://github.com/ollama/ollama/pull/20587)\r\n* Qwen models no longer return an error when a reply contains a malformed tool call and no tools were requested by [@jaingaurav](https://github.com/jaingaurav) in [#20597](https://github.com/ollama/ollama/pull/20597)\r\n* Fixed a crash when loading Qwen4 with a draft model on Apple silicon by [@jaingaurav](https://github.com/jaingaurav) in [#20592](https://github.com/ollama/ollama/pull/20592)\r\n* Better memory tracking on macOS by [@Lanqiao-Luca](https://github.com/Lanqiao-Luca) in [#19897](https://github.com/ollama/ollama/pull/19897)\r\n* Updated dependencies by [@pdevine](https://github.com/pdevine) in [#20635](https://github.com/ollama/ollama/pull/20635)\r\n\r\n## New Contributors\r\n* @Sampsonyu made their first contribution in https://github.com/ollama/ollama/pull/20564\r\n* @Lanqiao-Luca made their first contribution in https://github.com/ollama/ollama/pull/19897\r\n* @jayd609 made their first contribution in https://github.com/ollama/ollama/pull/20606\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.23...v0.40.24-rc0",
+      "releaseNotes": "## What's Changed\r\n* mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590\r\n* mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649\r\n* cmd: skip opening a browser for signin on headless Linux by @BruceMacD in https://github.com/ollama/ollama/pull/20662\r\n* mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in https://github.com/ollama/ollama/pull/20661\r\n* llama.cpp: version bump b13494 by @pdevine in https://github.com/ollama/ollama/pull/20676\r\n* Add muse-glimmer-1.5 by @pdevine in https://github.com/ollama/ollama/pull/20680\r\n\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.24...v0.40.25-rc0",
       "publisher": "rumahl",
       "developer": "Ollama",
       "developerGithub": "",
@@ -2840,8 +2840,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.24.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.25.package.json",
       "versionHistory": [
+        {
+          "version": "0.40.25",
+          "line": "0",
+          "channel": "stable",
+          "releaseNotes": "## What's Changed\r\n* mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590\r\n* mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649\r\n* cmd: skip opening a browser for signin on headless Linux by @BruceMacD in https://github.com/ollama/ollama/pull/20662\r\n* mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in https://github.com/ollama/ollama/pull/20661\r\n* llama.cpp: version bump b13494 by @pdevine in https://github.com/ollama/ollama/pull/20676\r\n* Add muse-glimmer-1.5 by @pdevine in https://github.com/ollama/ollama/pull/20680\r\n\r\n\r\n**Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.24...v0.40.25-rc0",
+          "signed": true,
+          "publishedAt": "2026-12-19",
+          "releaseNotesUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+          "security": {
+            "advisory": "CVE-2026-104846",
+            "severity": "critical",
+            "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat"
+          },
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.25.package.json"
+        },
         {
           "version": "0.40.24",
           "line": "0",
@@ -2855,6 +2870,16 @@
             "severity": "critical",
             "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat"
           },
+          "vulnerable": true,
+          "advisories": [
+            {
+              "id": "CVE-2026-104846",
+              "severity": "critical",
+              "fixed": "0.40.25",
+              "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
+            }
+          ],
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.24.package.json"
         },
         {
@@ -2875,7 +2900,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -2900,7 +2925,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -2920,7 +2945,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -2940,7 +2965,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -2960,7 +2985,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -2980,7 +3005,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3000,7 +3025,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3020,7 +3045,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3040,7 +3065,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3060,7 +3085,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3080,7 +3105,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3100,7 +3125,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3120,7 +3145,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3140,7 +3165,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3160,7 +3185,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3180,7 +3205,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3200,7 +3225,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3220,7 +3245,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3240,7 +3265,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3260,7 +3285,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3280,7 +3305,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3300,7 +3325,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3320,7 +3345,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3340,7 +3365,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3360,7 +3385,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3380,7 +3405,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3400,7 +3425,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3420,7 +3445,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3440,7 +3465,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3460,7 +3485,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3480,7 +3505,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3500,7 +3525,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3520,7 +3545,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3540,7 +3565,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3560,7 +3585,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3580,7 +3605,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3600,7 +3625,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3620,7 +3645,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3640,7 +3665,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3660,7 +3685,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3680,7 +3705,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3700,7 +3725,7 @@
             {
               "id": "CVE-2026-104846",
               "severity": "critical",
-              "fixed": "0.40.24",
+              "fixed": "0.40.25",
               "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
               "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
             }
@@ -3713,17 +3738,17 @@
           "id": "0",
           "label": "0",
           "channel": "stable",
-          "version": "0.40.24",
+          "version": "0.40.25",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-17",
+          "publishedAt": "2026-12-19",
           "security": {
             "advisory": "CVE-2026-104846",
             "severity": "critical",
             "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.24.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.25.package.json"
         }
       ],
       "sourceUrl": "https://ollama.com/",
@@ -3741,9 +3766,9 @@
           "id": "CVE-2026-104846",
           "severity": "critical",
           "introduced": "0.0.0",
-          "fixed": "0.40.24",
+          "fixed": "0.40.25",
           "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat",
-          "publishedAt": "2026-12-18",
+          "publishedAt": "2026-12-19",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104846"
         }
       ],
@@ -3759,7 +3784,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/ollama/ollama@sha256:f9a92abdf334d4b28a0f4549ba42b155382ed8cfb154e9a88411daa61fad8c60"
+          "image": "docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/icon.png",
@@ -23409,7 +23434,7 @@
       }
     ]
   },
-  "catalogVersion": 161,
-  "expires": "2027-01-17T22:05:15Z",
+  "catalogVersion": 163,
+  "expires": "2027-01-18T21:06:13Z",
   "trustVersion": 3
 }

@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "com.ollama.server",
-    "version": "0.40.24",
+    "version": "0.40.25",
     "displayName": "Ollama",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "main",
-          "image": "docker.io/ollama/ollama@sha256:f9a92abdf334d4b28a0f4549ba42b155382ed8cfb154e9a88411daa61fad8c60",
+          "image": "docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
           "environment": [
             {
               "name": "OLLAMA_HOST",
