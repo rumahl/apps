@@ -11376,10 +11376,10 @@
           "publishedAt": "2026-11-02",
           "releaseNotesUrl": "https://github.com/actualbudget/actual/releases/tag/v26.11.0",
           "security": {
-            "advisory": "GHSA-hfxx-qc34-gqcw",
-            "severity": "low",
-            "summary": "EnableBanking /configure: any authenticated user overwrites instance-global bank credentials (no admin/owner check)",
-            "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-hfxx-qc34-gqcw"
+            "advisory": "GHSA-97j5-6g5r-42v5",
+            "severity": "high",
+            "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
+            "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-97j5-6g5r-42v5"
           },
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.actualbudget.server/26.11.0.package.json"
         },
@@ -11393,6 +11393,27 @@
           "releaseNotesUrl": "https://github.com/actualbudget/actual/releases/tag/v26.10.0",
           "vulnerable": true,
           "advisories": [
+            {
+              "id": "GHSA-97j5-6g5r-42v5",
+              "severity": "high",
+              "fixed": "26.11.0",
+              "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-97j5-6g5r-42v5"
+            },
+            {
+              "id": "GHSA-p34v-m2gp-w3jm",
+              "severity": "medium",
+              "fixed": "26.11.0",
+              "summary": "A Commerzbank payee name made of spaces hangs the whole sync server",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p34v-m2gp-w3jm"
+            },
+            {
+              "id": "GHSA-ppcp-hx2h-fm35",
+              "severity": "low",
+              "fixed": "26.11.0",
+              "summary": "One-time OAuth authorization codes logged verbatim to stdout via requestLoggerMiddleware",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-ppcp-hx2h-fm35"
+            },
             {
               "id": "GHSA-hfxx-qc34-gqcw",
               "severity": "low",
@@ -11421,6 +11442,27 @@
           "vulnerable": true,
           "advisories": [
             {
+              "id": "GHSA-97j5-6g5r-42v5",
+              "severity": "high",
+              "fixed": "26.11.0",
+              "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-97j5-6g5r-42v5"
+            },
+            {
+              "id": "GHSA-p34v-m2gp-w3jm",
+              "severity": "medium",
+              "fixed": "26.11.0",
+              "summary": "A Commerzbank payee name made of spaces hangs the whole sync server",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p34v-m2gp-w3jm"
+            },
+            {
+              "id": "GHSA-ppcp-hx2h-fm35",
+              "severity": "low",
+              "fixed": "26.11.0",
+              "summary": "One-time OAuth authorization codes logged verbatim to stdout via requestLoggerMiddleware",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-ppcp-hx2h-fm35"
+            },
+            {
               "id": "GHSA-hfxx-qc34-gqcw",
               "severity": "low",
               "fixed": "26.11.0",
@@ -11448,6 +11490,27 @@
           "vulnerable": true,
           "advisories": [
             {
+              "id": "GHSA-97j5-6g5r-42v5",
+              "severity": "high",
+              "fixed": "26.11.0",
+              "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-97j5-6g5r-42v5"
+            },
+            {
+              "id": "GHSA-p34v-m2gp-w3jm",
+              "severity": "medium",
+              "fixed": "26.11.0",
+              "summary": "A Commerzbank payee name made of spaces hangs the whole sync server",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p34v-m2gp-w3jm"
+            },
+            {
+              "id": "GHSA-ppcp-hx2h-fm35",
+              "severity": "low",
+              "fixed": "26.11.0",
+              "summary": "One-time OAuth authorization codes logged verbatim to stdout via requestLoggerMiddleware",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-ppcp-hx2h-fm35"
+            },
+            {
               "id": "GHSA-hfxx-qc34-gqcw",
               "severity": "low",
               "fixed": "26.11.0",
@@ -11474,6 +11537,27 @@
           "releaseNotesUrl": "https://github.com/actualbudget/actual/releases/tag/v26.8.0",
           "vulnerable": true,
           "advisories": [
+            {
+              "id": "GHSA-97j5-6g5r-42v5",
+              "severity": "high",
+              "fixed": "26.11.0",
+              "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-97j5-6g5r-42v5"
+            },
+            {
+              "id": "GHSA-p34v-m2gp-w3jm",
+              "severity": "medium",
+              "fixed": "26.11.0",
+              "summary": "A Commerzbank payee name made of spaces hangs the whole sync server",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p34v-m2gp-w3jm"
+            },
+            {
+              "id": "GHSA-ppcp-hx2h-fm35",
+              "severity": "low",
+              "fixed": "26.11.0",
+              "summary": "One-time OAuth authorization codes logged verbatim to stdout via requestLoggerMiddleware",
+              "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-ppcp-hx2h-fm35"
+            },
             {
               "id": "GHSA-hfxx-qc34-gqcw",
               "severity": "low",
@@ -11516,6 +11600,42 @@
         "Money"
       ],
       "securityAdvisories": [
+        {
+          "id": "GHSA-97j5-6g5r-42v5",
+          "severity": "high",
+          "introduced": "0.0.0",
+          "fixed": "26.11.0",
+          "vulnerableRanges": [
+            "< 26.11.0"
+          ],
+          "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
+          "publishedAt": "2026-12-20",
+          "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-97j5-6g5r-42v5"
+        },
+        {
+          "id": "GHSA-p34v-m2gp-w3jm",
+          "severity": "medium",
+          "introduced": "0.0.0",
+          "fixed": "26.11.0",
+          "vulnerableRanges": [
+            "< 26.11.0"
+          ],
+          "summary": "A Commerzbank payee name made of spaces hangs the whole sync server",
+          "publishedAt": "2026-12-20",
+          "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p34v-m2gp-w3jm"
+        },
+        {
+          "id": "GHSA-ppcp-hx2h-fm35",
+          "severity": "low",
+          "introduced": "0.0.0",
+          "fixed": "26.11.0",
+          "vulnerableRanges": [
+            "< 26.11.0"
+          ],
+          "summary": "One-time OAuth authorization codes logged verbatim to stdout via requestLoggerMiddleware",
+          "publishedAt": "2026-12-20",
+          "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-ppcp-hx2h-fm35"
+        },
         {
           "id": "GHSA-hfxx-qc34-gqcw",
           "severity": "low",
@@ -23469,7 +23589,7 @@
       }
     ]
   },
-  "catalogVersion": 171,
-  "expires": "2027-01-19T12:27:36Z",
+  "catalogVersion": 173,
+  "expires": "2027-01-19T21:40:46Z",
   "trustVersion": 3
 }
