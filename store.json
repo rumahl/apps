@@ -793,10 +793,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/screenshot-1.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/screenshot-2.webp"
       ],
-      "detailPath": "catalog/apps/io.home-assistant.app/0f5f86ab824b8944a20d0475f30b26b37fc280362d724f5258ba9207c157f950.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/io.home-assistant.app/0f5f86ab824b8944a20d0475f30b26b37fc280362d724f5258ba9207c157f950.json",
-      "detailSha256": "0f5f86ab824b8944a20d0475f30b26b37fc280362d724f5258ba9207c157f950",
-      "detailBytes": 111459
+      "detailPath": "catalog/apps/io.home-assistant.app/8736006d0aaa2261a9ea9485222e965b70604b3eecec9cebc4486a26e9025fa0.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/io.home-assistant.app/8736006d0aaa2261a9ea9485222e965b70604b3eecec9cebc4486a26e9025fa0.json",
+      "detailSha256": "8736006d0aaa2261a9ea9485222e965b70604b3eecec9cebc4486a26e9025fa0",
+      "detailBytes": 116511
     },
     {
       "id": "io.mealie.server",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 179,
-  "expires": "2027-01-20T10:32:55Z",
+  "catalogVersion": 181,
+  "expires": "2027-01-20T12:27:05Z",
   "trustVersion": 3
 }
