@@ -541,7 +541,7 @@ const LINE_STATUS = new Set(["active", "lts", "deprecated", "eol"]);
 const SECURITY_SEVERITIES = new Set(["critical", "high", "medium", "low"]);
 
 function advisoryFixedVersions(advisory) {
-  return advisory.fixedIn ? [advisory.fixed, ...advisory.fixedIn] : [advisory.fixed];
+  return [advisory.fixed, ...(advisory.fixedIn ?? [])].filter((version) => typeof version === "string" && version);
 }
 
 function minorLine(version) {
@@ -564,10 +564,9 @@ function advisoryNearestFix(advisory, version) {
   const candidates = advisoryFixedVersions(advisory)
     .filter((fixed) => compareVersions(fixed, version) > 0)
     .sort(compareVersions);
+  if (!candidates.length) return undefined;
   const major = version.split(".")[0];
-  return candidates.find((fixed) => fixed.split(".")[0] === major)
-    ?? candidates[0]
-    ?? advisory.fixed;
+  return candidates.find((fixed) => fixed.split(".")[0] === major) ?? candidates[0];
 }
 
 function securityAdvisories(value, file) {
@@ -588,8 +587,8 @@ function securityAdvisories(value, file) {
       throw new ValidationError(`${field}.severity`, "must be critical, high, medium or low");
     }
     const introduced = raw.introduced === undefined ? "0.0.0" : validateVersion(raw.introduced, `${field}.introduced`);
-    const fixed = validateVersion(raw.fixed, `${field}.fixed`);
-    if (compareVersions(introduced, fixed) >= 0) {
+    const fixed = raw.fixed === undefined ? "" : validateVersion(raw.fixed, `${field}.fixed`);
+    if (fixed && compareVersions(introduced, fixed) >= 0) {
       throw new ValidationError(`${field}.fixed`, "must be newer than introduced");
     }
     const excludedLines = [];
@@ -615,6 +614,7 @@ function securityAdvisories(value, file) {
     }
     const fixedIn = [];
     if (raw.fixedIn !== undefined) {
+      if (!fixed) throw new ValidationError(`${field}.fixed`, "is required when fixedIn is set");
       if (!Array.isArray(raw.fixedIn) || raw.fixedIn.length > 32) {
         throw new ValidationError(`${field}.fixedIn`, "must contain at most 32 versions");
       }
@@ -634,7 +634,7 @@ function securityAdvisories(value, file) {
       id,
       severity,
       introduced,
-      fixed,
+      ...(fixed ? {fixed} : {}),
       ...(fixedIn.length ? {fixedIn} : {}),
       ...(vulnerableRanges.length ? {vulnerableRanges} : {}),
       ...(excludedLines.length ? {excludedLines} : {}),
@@ -1028,13 +1028,16 @@ export async function loadApps(root, trust) {
         ...(advisories.length
           ? {
               vulnerable: true,
-              advisories: advisories.map((advisory) => ({
-                id: advisory.id,
-                severity: advisory.severity,
-                fixed: advisoryNearestFix(advisory, release.version),
-                ...(advisory.summary ? {summary: advisory.summary} : {}),
-                ...(advisory.url ? {url: advisory.url} : {}),
-              })),
+              advisories: advisories.map((advisory) => {
+                const nearest = advisoryNearestFix(advisory, release.version);
+                return {
+                  id: advisory.id,
+                  severity: advisory.severity,
+                  ...(nearest ? {fixed: nearest} : {}),
+                  ...(advisory.summary ? {summary: advisory.summary} : {}),
+                  ...(advisory.url ? {url: advisory.url} : {}),
+                };
+              }),
             }
           : {}),
       };

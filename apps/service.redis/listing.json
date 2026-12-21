@@ -82,5 +82,150 @@
     "7.2.16": "2026-10-21",
     "7.2.15": "2026-08-05",
     "7.2.14": "2026-07-14"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-23479",
+      "severity": "high",
+      "summary": "Use-After-Free in unblock client flow may lead to remote code execution",
+      "introduced": "7.2.0",
+      "vulnerableRanges": [
+        ">= 7.2"
+      ],
+      "publishedAt": "2026-05-05",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-93m2-935m-8rj3"
+    },
+    {
+      "id": "CVE-2026-23631",
+      "severity": "medium",
+      "summary": "Lua Use-After-Free may lead to remote code execution",
+      "introduced": "7.0.0",
+      "vulnerableRanges": [
+        ">= 7.0.0"
+      ],
+      "publishedAt": "2026-05-05",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-8ghh-qpmp-7826"
+    },
+    {
+      "id": "CVE-2026-25243",
+      "severity": "high",
+      "summary": "Invalid Memory Access in Redis RESTORE Command May Lead to Remote Code Execution",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "All"
+      ],
+      "publishedAt": "2026-05-05",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-c8h9-259x-jff4"
+    },
+    {
+      "id": "CVE-2025-46817",
+      "severity": "high",
+      "summary": "Lua library commands may lead to integer overflow and potential RCE",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "All"
+      ],
+      "publishedAt": "2025-10-03",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-m8fj-85cg-7vhp"
+    },
+    {
+      "id": "CVE-2025-46818",
+      "severity": "medium",
+      "summary": "Running Lua function as a different user",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "All"
+      ],
+      "publishedAt": "2025-10-03",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-qrv7-wcrx-q5jp"
+    },
+    {
+      "id": "CVE-2025-46819",
+      "severity": "medium",
+      "summary": "Out of bound read due to a bug in LUA",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "All"
+      ],
+      "publishedAt": "2025-10-03",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-4c68-q8q8-3g4f"
+    },
+    {
+      "id": "CVE-2025-32023",
+      "severity": "high",
+      "summary": "Out of bounds write in hyperloglog commands leads to RCE",
+      "introduced": "2.8.0",
+      "vulnerableRanges": [
+        ">= 2.8"
+      ],
+      "publishedAt": "2025-07-06",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-rp2m-q4j6-gr43"
+    },
+    {
+      "id": "CVE-2025-48367",
+      "severity": "high",
+      "summary": "Redis DoS Vulnerability due to bad connection error handling",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "All"
+      ],
+      "publishedAt": "2025-07-06",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-4q32-c38c-pwgq"
+    },
+    {
+      "id": "GHSA-2r7g-8hpc-rpq9",
+      "severity": "high",
+      "summary": "Multi-bulk commands sent by clients can lead to DoS",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "<= 8.0"
+      ],
+      "publishedAt": "2025-07-06",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-2r7g-8hpc-rpq9"
+    },
+    {
+      "id": "CVE-2025-27151",
+      "severity": "medium",
+      "summary": "redis-check-aof may lead to stack overflow and potential RCE",
+      "introduced": "7.0.0",
+      "vulnerableRanges": [
+        ">= 7.0.0"
+      ],
+      "publishedAt": "2025-05-27",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-5453-q98w-cmvm"
+    },
+    {
+      "id": "CVE-2025-21605",
+      "severity": "high",
+      "summary": "Redis DoS Vulnerability due to unlimited growth of output buffers abused by unauthenticated client",
+      "introduced": "2.6.0",
+      "vulnerableRanges": [
+        ">= 2.6"
+      ],
+      "publishedAt": "2025-04-23",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-r67f-p999-2gff"
+    },
+    {
+      "id": "CVE-2024-46981",
+      "severity": "high",
+      "summary": "Lua library commands may lead to remote code execution",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "All"
+      ],
+      "publishedAt": "2025-01-06",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-39h2-x6c4-6w4c"
+    },
+    {
+      "id": "CVE-2024-51741",
+      "severity": "medium",
+      "summary": "Denial-of-service due to malformed ACL selectors",
+      "introduced": "7.0.0",
+      "vulnerableRanges": [
+        ">= 7.0.0"
+      ],
+      "publishedAt": "2025-01-06",
+      "url": "https://github.com/redis/redis/security/advisories/GHSA-prpq-rh5h-46g9"
+    }
+  ]
 }

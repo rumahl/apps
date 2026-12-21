@@ -119,12 +119,14 @@ export function advisoryFromGithub(raw, {existing = null, publishedFixes = [], p
   const usable = [...fixes]
     .filter((version) => version && compareVersions(version, introduced || "0.0.0") > 0)
     .sort(compareVersions);
-  if (!usable.length) return null;
   // Keep the upstream lower bound. An advisory without one covers every
   // version before the first fix, even when only one line got a backport.
   const vulnerableRanges = vulnerabilities
     .map((entry) => text(entry?.vulnerable_version_range, 200))
     .filter(Boolean);
+  // An advisory without a fix is still actionable: versions in its range are
+  // marked as affected and the UI says that no fixed release is known yet.
+  if (!usable.length && !vulnerableRanges.length) return null;
   const major = affectedMajor(raw.description);
   const introduction = major
     ? (compareVersions(introduced || "0.0.0", `${major}.0.0`) >= 0 ? introduced : `${major}.0.0`)
@@ -139,7 +141,7 @@ export function advisoryFromGithub(raw, {existing = null, publishedFixes = [], p
     severity,
     ...(summary ? {summary} : {}),
     introduced: introduction,
-    fixed: usable[0],
+    ...(usable.length ? {fixed: usable[0]} : {}),
     ...(vulnerableRanges.length ? {vulnerableRanges} : {}),
     ...(excluded.length ? {excludedLines: excluded} : {}),
     ...(usable.length > 1 ? {fixedIn: usable.slice(1)} : {}),

@@ -17,7 +17,10 @@ GitHub's per-line ranges are converted into the catalog model:
 
 - `introduced` is the lowest version covered by the range;
 - `fixed` and `fixedIn` are the versions listed in `patched_versions`, a
-  release the updater already marked, or the existing listing;
+  release the updater already marked, or the existing listing. An advisory
+  without a known fix (for example `patched_versions: "TBD"`) is kept with no
+  fixed version, so every published version in its range is marked affected
+  and the store says that no fixed release is known yet;
 - `vulnerableRanges` keeps the original range so a release line that upstream
   never mentions is not marked as affected.
 

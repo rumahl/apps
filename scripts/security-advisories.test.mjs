@@ -122,6 +122,25 @@ test("ignores advisories for another package in the same repository", () => {
   assert.equal(advisory, null);
 });
 
+test("keeps an advisory without a known fix and marks its range affected", () => {
+  const advisory = advisoryFromGithub({
+    cve_id: "CVE-2026-23631",
+    severity: "medium",
+    summary: "Lua use-after-free",
+    published_at: "2026-05-05T13:58:51Z",
+    html_url: "https://github.com/redis/redis/security/advisories/GHSA-8ghh-qpmp-7826",
+    vulnerabilities: [{
+      package: {ecosystem: "other", name: "redis-server"},
+      vulnerable_version_range: ">= 7.0.0",
+      patched_versions: "TBD",
+    }],
+  }, {packageHints: ["redis"]});
+  assert.equal(advisory.fixed, undefined);
+  assert.equal(affectsRelease("7.4.12", advisory), true);
+  assert.equal(affectsRelease("8.12.2", advisory), true);
+  assert.equal(advisoryRelevantTo(advisory, ["8.12.2"]), true);
+});
+
 test("keeps an advisory when a published release is its fix", () => {
   const advisory = {id: "CVE-2026-91131", introduced: "0.0.0", fixed: "2026.8.0", fixedIn: [], vulnerableRanges: ["< 2026.8.0"]};
   assert.equal(advisoryRelevantTo(advisory, ["2026.12.3", "2026.8.0"]), true);

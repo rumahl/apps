@@ -50,5 +50,73 @@
     "12.2.0": "https://github.com/jellyfin/jellyfin/releases/tag/v12.2",
     "12.1.0": "https://github.com/jellyfin/jellyfin/releases/tag/v12.1",
     "12.0.0": "https://github.com/jellyfin/jellyfin/releases/tag/v12.0"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "GHSA-4vx8-xhc9-qg6x",
+      "severity": "medium",
+      "summary": "Broken access control in session remote-control API",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "<= 12.0-RC5"
+      ],
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/jellyfin/jellyfin/security/advisories/GHSA-4vx8-xhc9-qg6x"
+    },
+    {
+      "id": "GHSA-6828-c7cx-hvqm",
+      "severity": "critical",
+      "summary": "Path traversal in the virtual-folder management endpoints allows deletion and relocation of arbitrary directories",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "< 12.0"
+      ],
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/jellyfin/jellyfin/security/advisories/GHSA-6828-c7cx-hvqm"
+    },
+    {
+      "id": "GHSA-9x85-gx46-6522",
+      "severity": "medium",
+      "summary": "Potential IDOR in playlist management",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "<12.0"
+      ],
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/jellyfin/jellyfin/security/advisories/GHSA-9x85-gx46-6522"
+    },
+    {
+      "id": "GHSA-c39p-cgf8-866g",
+      "severity": "low",
+      "summary": "Potential path transversal exposure in PluginsController.cs",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "< 12.0"
+      ],
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/jellyfin/jellyfin/security/advisories/GHSA-c39p-cgf8-866g"
+    },
+    {
+      "id": "GHSA-cf3c-8m59-2vhx",
+      "severity": "high",
+      "summary": "Memory exhaustion and SSRF via external references in user-supplied SVG images",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "< 12.0"
+      ],
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/jellyfin/jellyfin/security/advisories/GHSA-cf3c-8m59-2vhx"
+    },
+    {
+      "id": "GHSA-hw73-62vp-9gxf",
+      "severity": "medium",
+      "summary": "Potential path transversal exposure in HlsSegmentController.cs",
+      "introduced": "0.0.0",
+      "vulnerableRanges": [
+        "< 12.0"
+      ],
+      "publishedAt": "2026-09-22",
+      "url": "https://github.com/jellyfin/jellyfin/security/advisories/GHSA-hw73-62vp-9gxf"
+    }
+  ]
 }
