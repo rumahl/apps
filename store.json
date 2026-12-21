@@ -86,7 +86,7 @@
     {
       "id": "com.adguard.home.server",
       "title": "AdGuard Home",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "summary": "Network-wide privacy protection for your home.",
       "description": "AdGuard Home is a network-wide DNS filter. Block ads and trackers, inspect query logs and keep the filtering policy on your own hardware.",
       "publisher": "rumahl",
@@ -97,18 +97,18 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.2.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.3.package.json",
       "releaseLines": [
         {
           "id": "1",
           "label": "1",
           "channel": "stable",
-          "version": "1.0.2",
+          "version": "1.0.3",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-07",
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.2.package.json"
+          "publishedAt": "2026-12-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.adguard.home.server/1.0.3.package.json"
         },
         {
           "id": "0",
@@ -146,7 +146,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/adguard/adguardhome@sha256:bf07bd1fcdc47c4b5878897442d77ff8ed103de9cbe65c6b1d868829bf86d152"
+          "image": "docker.io/adguard/adguardhome@sha256:3b4649c9b1488ba0f4aca57c9a054bf70af1d712d34accd061c7d6fb7e450eb5"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/icon.png",
@@ -154,10 +154,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/screenshot-1.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.adguard.home.server/assets/screenshot-2.webp"
       ],
-      "detailPath": "catalog/apps/com.adguard.home.server/137b20054d673d0211a4940de62d51554a5e6256ec33bf66b594ae240dd909a7.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.adguard.home.server/137b20054d673d0211a4940de62d51554a5e6256ec33bf66b594ae240dd909a7.json",
-      "detailSha256": "137b20054d673d0211a4940de62d51554a5e6256ec33bf66b594ae240dd909a7",
-      "detailBytes": 17143
+      "detailPath": "catalog/apps/com.adguard.home.server/9ecd4299efd7a6be42afc970ec5eb315094e8bef215630c5db1d8ebbea4838aa.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.adguard.home.server/9ecd4299efd7a6be42afc970ec5eb315094e8bef215630c5db1d8ebbea4838aa.json",
+      "detailSha256": "9ecd4299efd7a6be42afc970ec5eb315094e8bef215630c5db1d8ebbea4838aa",
+      "detailBytes": 23156
     },
     {
       "id": "com.nextcloud.server",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 181,
-  "expires": "2027-01-20T12:27:05Z",
+  "catalogVersion": 183,
+  "expires": "2027-01-20T14:06:01Z",
   "trustVersion": 3
 }
