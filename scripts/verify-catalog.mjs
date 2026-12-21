@@ -50,6 +50,15 @@ for (const app of catalog.apps) {
   if (detail.id !== app.id) throw new Error(`${app.detailPath}: app id mismatch`);
   if (!Array.isArray(detail.versionHistory)) throw new Error(`${app.detailPath}: versionHistory is missing`);
   if (!Array.isArray(detail.securityAdvisories)) throw new Error(`${app.detailPath}: securityAdvisories is missing`);
+  if (typeof detail.releaseNotes !== "string") throw new Error(`${app.detailPath}: releaseNotes is missing`);
+  // Every listing field in the index must be byte-for-byte the same in the
+  // detail file; only the heavy fields are removed from the index.
+  for (const [key, value] of Object.entries(app)) {
+    if (["detailPath", "detailUrl", "detailSha256", "detailBytes"].includes(key)) continue;
+    if (JSON.stringify(detail[key]) !== JSON.stringify(value)) {
+      throw new Error(`${app.detailPath}: index field ${key} differs from detail`);
+    }
+  }
   referenced.add(app.detailPath);
 }
 const catalogRoot = path.join(root, "catalog", "apps");
