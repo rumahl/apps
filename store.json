@@ -544,7 +544,7 @@
     {
       "id": "com.paperless-ngx.server",
       "title": "Paperless-ngx",
-      "version": "3.6.2",
+      "version": "3.6.3",
       "summary": "Turn scans and PDFs into a searchable document archive.",
       "description": "Bring invoices, receipts and letters into one archive by uploading files, using a watched folder or setting up email import. OCR makes the text in scans searchable, so you can find a document even when you do not remember its filename. Use tags, correspondents and document types to organise the archive, and save views for searches you run often.",
       "publisher": "rumahl",
@@ -555,18 +555,18 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.2.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.3.package.json",
       "releaseLines": [
         {
           "id": "3",
           "label": "3",
           "channel": "stable",
-          "version": "3.6.2",
+          "version": "3.6.3",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-17",
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.2.package.json"
+          "publishedAt": "2026-12-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.paperless-ngx.server/3.6.3.package.json"
         }
       ],
       "sourceUrl": "https://docs.paperless-ngx.com/",
@@ -592,7 +592,7 @@
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628",
+          "image": "ghcr.io/paperless-ngx/paperless-ngx@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517",
           "dependsOn": [
             "cache"
           ]
@@ -611,10 +611,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/screenshot-2.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.paperless-ngx.server/assets/screenshot-3.webp"
       ],
-      "detailPath": "catalog/apps/com.paperless-ngx.server/3d31c7e60eadc0f9ee6122c9dd7239c959ad8f51df765c5d056a13a2637f78be.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.paperless-ngx.server/3d31c7e60eadc0f9ee6122c9dd7239c959ad8f51df765c5d056a13a2637f78be.json",
-      "detailSha256": "3d31c7e60eadc0f9ee6122c9dd7239c959ad8f51df765c5d056a13a2637f78be",
-      "detailBytes": 102962
+      "detailPath": "catalog/apps/com.paperless-ngx.server/9daadfe2a4becfd5387df3ce804b2f5f673e3c69a25c1f80b0e6a32692475629.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.paperless-ngx.server/9daadfe2a4becfd5387df3ce804b2f5f673e3c69a25c1f80b0e6a32692475629.json",
+      "detailSha256": "9daadfe2a4becfd5387df3ce804b2f5f673e3c69a25c1f80b0e6a32692475629",
+      "detailBytes": 104774
     },
     {
       "id": "com.tailscale.server",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 183,
-  "expires": "2027-01-20T14:06:01Z",
+  "catalogVersion": 185,
+  "expires": "2027-01-20T19:36:21Z",
   "trustVersion": 3
 }
