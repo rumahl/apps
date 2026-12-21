@@ -1185,10 +1185,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-3.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.jellyfin.server/assets/screenshot-4.webp"
       ],
-      "detailPath": "catalog/apps/org.jellyfin.server/3d16a0a02dd982031f6bfced60483a9ef7461240b7e0766152d739607555e4f0.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/org.jellyfin.server/3d16a0a02dd982031f6bfced60483a9ef7461240b7e0766152d739607555e4f0.json",
-      "detailSha256": "3d16a0a02dd982031f6bfced60483a9ef7461240b7e0766152d739607555e4f0",
-      "detailBytes": 20367
+      "detailPath": "catalog/apps/org.jellyfin.server/32980c22b543a02eb13c3eeb8679cb28b81ce634558aef35b9c6081f165fb00e.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/org.jellyfin.server/32980c22b543a02eb13c3eeb8679cb28b81ce634558aef35b9c6081f165fb00e.json",
+      "detailSha256": "32980c22b543a02eb13c3eeb8679cb28b81ce634558aef35b9c6081f165fb00e",
+      "detailBytes": 23429
     },
     {
       "id": "service.mariadb",
@@ -1582,10 +1582,10 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.redis/assets/icon.png",
       "screenshots": [],
-      "detailPath": "catalog/apps/service.redis/29eac5495842d273aabb985c282b38580e515808702ed2626fc64d0394177eea.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.redis/29eac5495842d273aabb985c282b38580e515808702ed2626fc64d0394177eea.json",
-      "detailSha256": "29eac5495842d273aabb985c282b38580e515808702ed2626fc64d0394177eea",
-      "detailBytes": 13812
+      "detailPath": "catalog/apps/service.redis/0b611f7d069fe2218cfa095de9490485592066c58dd22b6bd6719bbab5a94382.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.redis/0b611f7d069fe2218cfa095de9490485592066c58dd22b6bd6719bbab5a94382.json",
+      "detailSha256": "0b611f7d069fe2218cfa095de9490485592066c58dd22b6bd6719bbab5a94382",
+      "detailBytes": 144876
     },
     {
       "id": "service.valkey",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 177,
-  "expires": "2027-01-20T10:25:40Z",
+  "catalogVersion": 179,
+  "expires": "2027-01-20T10:32:55Z",
   "trustVersion": 3
 }
