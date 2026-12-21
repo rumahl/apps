@@ -111,8 +111,8 @@ jobs:
               owner, repo, pull_number: number, per_page: 100,
             });
             const changed = files.map((file) => file.filename);
-            if (changed.some((file) => /^(store\.json|packages\/|theme-packages\/)/.test(file))) {
-              await reply("Remove `store.json`, `packages/` and `theme-packages/` from this pull request; the catalog bot regenerates them on main.");
+            if (changed.some((file) => /^(store\.json|catalog\/|packages\/|theme-packages\/)/.test(file))) {
+              await reply("Remove `store.json`, `catalog/`, `packages/` and `theme-packages/` from this pull request; the catalog bot regenerates them on main.");
               return;
             }
             const trust = changed.includes("trust/trust-store.json");

@@ -256,6 +256,30 @@
       "url": "https://github.com/immich-app/immich/security/advisories/GHSA-xm8q-2hq2-gpxg"
     },
     {
+      "id": "CVE-2026-119328",
+      "severity": "medium",
+      "summary": "Unauthenticated filesystem path injection (arbitrary directory write + recursive delete) in the machine-learning service",
+      "introduced": "0.0.0",
+      "fixed": "3.3.0",
+      "vulnerableRanges": [
+        "<= 3.0.3"
+      ],
+      "publishedAt": "2026-10-19",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-72rm-x7xr-v679"
+    },
+    {
+      "id": "CVE-2026-119330",
+      "severity": "low",
+      "summary": "A regular user can create SharedLink for album/asset belonging to another user through CreateSharedLink API",
+      "introduced": "0.0.0",
+      "fixed": "3.2.0",
+      "vulnerableRanges": [
+        "<=3.1.0"
+      ],
+      "publishedAt": "2026-10-19",
+      "url": "https://github.com/immich-app/immich/security/advisories/GHSA-g4w3-c888-cr93"
+    },
+    {
       "id": "CVE-2026-105764",
       "severity": "high",
       "summary": "Authenticated SVG upload reaches ImageMagick coders and enables RCE",

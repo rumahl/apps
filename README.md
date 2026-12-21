@@ -87,7 +87,8 @@ themes/<theme-id>/
 
 packages/<app-id>/<version>.package.json      generated app package document
 theme-packages/<id>/<version>.theme.json      generated inline theme package
-store.json                                    generated public catalog
+catalog/apps/<app-id>/<sha256>.json           generated immutable app detail (history + advisories)
+store.json                                    generated signed catalog index
 store.config.json                             store name, raw base URL and app source repositories
 upstream.json                                 upstream release and image mappings
 editorial.json                                shared hero, featured apps, collections
@@ -95,7 +96,7 @@ editorial/                                    shared editorial artwork
 trust/trust-store.json                        accepted publisher keys + revocations
 ```
 
-`store.json`, `packages/`, and `theme-packages/` are generated. Edit only
+`store.json`, `catalog/`, `packages/`, and `theme-packages/` are generated. Edit only
 `apps/`, `themes/`, `editorial.json`, `editorial/`, `showcase.json`,
 `showcase-editorial.json`, `showcase/`, and `trust/`, then let the catalog
 workflow regenerate the rest.
@@ -451,7 +452,7 @@ Validation checks:
 - generated package size against the rumahl OS package transport limit;
 - theme ids, versions, modes, inline assets, and remote resource use.
 
-The build regenerates `store.json`, `packages/`, and `theme-packages/`. It is
+The build regenerates `store.json`, `catalog/`, `packages/`, and `theme-packages/`. It is
 deterministic; no timestamp is written.
 
 Set `STORE_RAW_BASE_URL` when building for a fork or a preview branch:
@@ -463,8 +464,17 @@ STORE_RAW_BASE_URL=https://raw.githubusercontent.com/example/apps/my-branch \
 
 ## Catalog shape
 
-The root `store.json` uses `storeVersion: 1`, so a GitHub source can consume it
-directly. It contains the OS-compatible `apps` array plus a `themes` array used
+The root `store.json` uses `storeVersion: 1` and `catalogFormat: 2`, so a
+GitHub source can consume the index directly. It stays small (a few dozen KiB):
+each app entry carries the listing fields plus a pointer to an immutable,
+content-addressed detail file under `catalog/apps/<app-id>/<sha256>.json` that
+contains the full `versionHistory`, `releaseNotes` and `securityAdvisories`.
+`detailPath`, `detailUrl`, `detailSha256` and `detailBytes` let a client fetch
+and verify the detail file on demand and cache it forever because its path
+changes only when its content changes. The signed `store.json` covers every
+detail hash.
+
+The index contains the OS-compatible `apps` array plus a `themes` array used
 by the storefront:
 
 ```json
@@ -501,6 +511,10 @@ by the storefront:
       "publisher": "Example",
       "submittedBy": "rumahl",
       "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.example.notes/1.0.0.package.json",
+      "detailPath": "catalog/apps/com.example.notes/<sha256>.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.example.notes/<sha256>.json",
+      "detailSha256": "<sha256>",
+      "detailBytes": 12345,
       "sourceUrl": "https://github.com/example/notes",
       "categories": ["Productivity"],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.example.notes/assets/icon.png",

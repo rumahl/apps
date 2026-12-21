@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   advisoryFromGithub,
+  advisoryRelevantTo,
   affectsRelease,
   mergeSecurityAdvisories,
   parseLowerBound,
@@ -118,6 +119,29 @@ test("ignores advisories for another package in the same repository", () => {
       patched_versions: "3.4.0",
     }],
   }, {packageHints: ["immichserver"]});
+  assert.equal(advisory, null);
+});
+
+test("keeps an advisory when a published release is its fix", () => {
+  const advisory = {id: "CVE-2026-91131", introduced: "0.0.0", fixed: "2026.8.0", fixedIn: [], vulnerableRanges: ["< 2026.8.0"]};
+  assert.equal(advisoryRelevantTo(advisory, ["2026.12.3", "2026.8.0"]), true);
+  assert.equal(advisoryRelevantTo(advisory, ["2026.12.3"]), false);
+  assert.equal(advisoryRelevantTo(advisory, []), true);
+});
+
+test("ignores mobile companion advisories for a server image", () => {
+  const advisory = advisoryFromGithub({
+    cve_id: "CVE-2026-66061",
+    severity: "high",
+    summary: "Companion app NFC scan",
+    published_at: "2026-07-31T11:33:29Z",
+    html_url: "https://github.com/advisories/GHSA-j23v-9672-677j",
+    vulnerabilities: [{
+      package: {ecosystem: "ios", name: "Home Assistant Companion app"},
+      vulnerable_version_range: "< 2026.5.0",
+      patched_versions: "2026.5.0",
+    }],
+  }, {packageHints: ["homeassistant"]});
   assert.equal(advisory, null);
 });
 

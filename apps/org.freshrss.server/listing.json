@@ -55,6 +55,54 @@
   },
   "securityAdvisories": [
     {
+      "id": "GHSA-g5jg-qcfw-5jpw",
+      "severity": "high",
+      "summary": "Unauthenticated ReDoS via search filter evaluation in improperly protected action",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<=1.29.2"
+      ],
+      "publishedAt": "2026-11-05",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-g5jg-qcfw-5jpw"
+    },
+    {
+      "id": "GHSA-pm58-g35h-w85q",
+      "severity": "medium",
+      "summary": "A ~1.6 KB search string burns tens of seconds of server CPU (two super-linear query parsers)",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<1.30.0"
+      ],
+      "publishedAt": "2026-10-25",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-pm58-g35h-w85q"
+    },
+    {
+      "id": "GHSA-3mcm-w43v-qvvq",
+      "severity": "medium",
+      "summary": "A cross-site form post can create an account and silently log the victim into it (login CSRF)",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<1.30.0"
+      ],
+      "publishedAt": "2026-10-24",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-3mcm-w43v-qvvq"
+    },
+    {
+      "id": "GHSA-rv9c-qhwg-9j55",
+      "severity": "high",
+      "summary": "A missing `switch` case makes FreshRSS write downloaded web pages into SimplePie's `unserialize()` cache (PHP object injection)",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<1.30.0"
+      ],
+      "publishedAt": "2026-10-24",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-rv9c-qhwg-9j55"
+    },
+    {
       "id": "GHSA-347f-rp68-x4jf",
       "severity": "medium",
       "summary": "WebSub: first subscriber pre-claims a feed's hub; push with forged self-URL rewrites other users' feed URL while keeping their HTTP auth credentials",
@@ -79,6 +127,78 @@
       "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-5pmx-x7q6-hv7m"
     },
     {
+      "id": "GHSA-8pvw-w7w8-vjj7",
+      "severity": "critical",
+      "summary": "Authentication bypass via downgrade to DES in `password_verify()` (form auth)",
+      "introduced": "1.11.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "1.11.0-1.29.1"
+      ],
+      "publishedAt": "2026-10-21",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-8pvw-w7w8-vjj7"
+    },
+    {
+      "id": "GHSA-94h5-9h74-7c4q",
+      "severity": "high",
+      "summary": "Incomplete fix / bypass of GHSA-w3m8-wcf4-h8vm via SimplePie/OPML CURLOPT_HTTPHEADER path",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<=1.29.1"
+      ],
+      "publishedAt": "2026-10-21",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-94h5-9h74-7c4q"
+    },
+    {
+      "id": "GHSA-cgqh-mxr9-mx7h",
+      "severity": "high",
+      "summary": "API account takeover via CSRF-token hijacking (form=/formaction=)",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<= 1.29.1"
+      ],
+      "publishedAt": "2026-10-21",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-cgqh-mxr9-mx7h"
+    },
+    {
+      "id": "GHSA-hx52-rwx7-wg87",
+      "severity": "medium",
+      "summary": "Stored HTML Injection via Unescaped Fields in JSON Article Import",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<= 1.29.1"
+      ],
+      "publishedAt": "2026-10-21",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-hx52-rwx7-wg87"
+    },
+    {
+      "id": "GHSA-w7h3-x83g-x9gm",
+      "severity": "medium",
+      "summary": "Stored XSS via RSS Item javascript: Link URI",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<=1.29.1"
+      ],
+      "publishedAt": "2026-10-21",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-w7h3-x83g-x9gm"
+    },
+    {
+      "id": "GHSA-wmcc-46r3-6q5f",
+      "severity": "medium",
+      "summary": "public shared OPML exposes feed request secrets",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "1.29.1"
+      ],
+      "publishedAt": "2026-10-21",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-wmcc-46r3-6q5f"
+    },
+    {
       "id": "GHSA-xw7h-4v58-4p3p",
       "severity": "medium",
       "summary": "SSRF Guard Bypass via Missing RFC 8215 NAT64 Local-Use Prefix",
@@ -89,6 +209,45 @@
       ],
       "publishedAt": "2026-10-21",
       "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-xw7h-4v58-4p3p"
+    },
+    {
+      "id": "GHSA-3fw6-j8m4-82vj",
+      "severity": "low",
+      "summary": "Stored XSS via javascript: URI in feed enclosure download links (disabled CSP only)",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<= 1.29.1"
+      ],
+      "publishedAt": "2026-09-26",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-3fw6-j8m4-82vj"
+    },
+    {
+      "id": "GHSA-fv9v-wcrw-mhg6",
+      "severity": "high",
+      "summary": "Post-Auth SSRF when adding new RSS Feed",
+      "introduced": "0.0.0",
+      "fixed": "1.30.0",
+      "vulnerableRanges": [
+        "<=1.29.1"
+      ],
+      "publishedAt": "2026-09-26",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-fv9v-wcrw-mhg6"
+    },
+    {
+      "id": "CVE-2025-46341",
+      "severity": "high",
+      "summary": "Privilege escalation via SSRF when using HTTP auth",
+      "introduced": "0.0.0",
+      "fixed": "1.26.2",
+      "vulnerableRanges": [
+        "<=1.26.1"
+      ],
+      "fixedIn": [
+        "1.30.0"
+      ],
+      "publishedAt": "2025-06-03",
+      "url": "https://github.com/FreshRSS/FreshRSS/security/advisories/GHSA-w3m8-wcf4-h8vm"
     }
   ]
 }

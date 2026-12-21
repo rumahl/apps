@@ -104,5 +104,19 @@
     "2026.8.1": "https://github.com/home-assistant/core/releases/tag/2026.8.1",
     "2026.8.0": "https://github.com/home-assistant/core/releases/tag/2026.8.0",
     "2026.12.3": "https://github.com/home-assistant/core/releases/tag/2026.12.3"
-  }
+  },
+  "securityAdvisories": [
+    {
+      "id": "CVE-2026-91131",
+      "severity": "medium",
+      "summary": "SSRF in Service Discovery Protocol service (SSDP)",
+      "introduced": "0.0.0",
+      "fixed": "2026.8.0",
+      "vulnerableRanges": [
+        "< 2026.8.0"
+      ],
+      "publishedAt": "2026-10-29",
+      "url": "https://github.com/home-assistant/core/security/advisories/GHSA-6456-4qg9-cqpj"
+    }
+  ]
 }

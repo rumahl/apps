@@ -139,11 +139,11 @@ jobs:
           RUMAHL_CATALOG_SIGNING_KEY_ID: rumahl-catalog-2026-1
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- apps store.json store.sig.json packages theme-packages)" ]; then
+          if [ -z "$(git status --porcelain -- apps store.json store.sig.json packages theme-packages catalog)" ]; then
             echo "No update to publish for ${APP}."
             exit 0
           fi
-          git add apps store.json store.sig.json packages theme-packages
+          git add apps store.json store.sig.json packages theme-packages catalog
           git commit -m "chore(apps): update ${APP} from upstream [skip catalog]"
           for attempt in 1 2 3; do
             git fetch origin main
@@ -161,7 +161,7 @@ jobs:
               --key "$RUMAHL_CATALOG_SIGNING_KEY" \
               --key-id "$RUMAHL_CATALOG_SIGNING_KEY_ID"
             node scripts/validate.mjs
-            git add apps store.json store.sig.json packages theme-packages
+            git add apps store.json store.sig.json packages theme-packages catalog
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
             fi

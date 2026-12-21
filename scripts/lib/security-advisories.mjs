@@ -97,8 +97,11 @@ function packageMatches(name, hints) {
   return hints.some((hint) => hint && (packageId.includes(hint) || hint.includes(packageId)));
 }
 
+const NON_SERVER_ECOSYSTEMS = new Set(["ios", "android", "swift", "cocoapods"]);
+
 export function advisoryFromGithub(raw, {existing = null, publishedFixes = [], packageHints = []} = {}) {
   const vulnerabilities = (Array.isArray(raw?.vulnerabilities) ? raw.vulnerabilities : [])
+    .filter((entry) => !NON_SERVER_ECOSYSTEMS.has(String(entry?.package?.ecosystem ?? "").toLowerCase()))
     .filter((entry) => packageMatches(entry?.package?.name, packageHints));
   if (!vulnerabilities.length) return null;
   const id = text(existing?.id, 128) || text(raw.cve_id, 128) || text(raw.ghsa_id, 128);
@@ -239,4 +242,15 @@ export function affectsRelease(version, advisory) {
   }
   if (compareVersions(version, advisory.introduced) < 0) return false;
   return Boolean(fixedInLine);
+}
+
+/**
+ * Keeps an advisory when it affects a published version or when a published
+ * release is the one that fixes it. The second case is how a project like
+ * Home Assistant still shows the CVE fixed by its oldest available version.
+ */
+export function advisoryRelevantTo(advisory, versions) {
+  if (!versions.length) return true;
+  if (versions.some((version) => affectsRelease(version, advisory))) return true;
+  return [advisory.fixed, ...(advisory.fixedIn ?? [])].some((version) => versions.includes(version));
 }

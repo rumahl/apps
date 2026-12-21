@@ -1526,8 +1526,10 @@ export async function writePackages(root, {rawBaseUrl, catalogVersion, expires, 
   const {catalog, apps, themes} = await buildCatalog(root, {rawBaseUrl});
   const packagesRoot = path.join(root, "packages");
   const themesRoot = path.join(root, "theme-packages");
+  const catalogRoot = path.join(root, "catalog");
   await resetDirectory(packagesRoot);
   await resetDirectory(themesRoot);
+  await resetDirectory(catalogRoot);
 
   for (const app of apps) {
     for (const release of app.releases) {
@@ -1557,8 +1559,32 @@ export async function writePackages(root, {rawBaseUrl, catalogVersion, expires, 
     await writeBytes(path.join(themesRoot, theme.id, `${theme.release}.theme.json`), document);
   }
 
+  // Heavy per-version data lives in immutable, content-addressed files. The
+  // root store.json stays a small signed index whose entries point at them.
+  const indexApps = [];
+  for (const app of catalog.apps) {
+    const detailBytes = Buffer.from(JSON.stringify(app), "utf8");
+    const hash = sha256(detailBytes);
+    const detailPath = `catalog/apps/${app.id}/${hash}.json`;
+    const detailFile = path.join(root, detailPath);
+    await fs.mkdir(path.dirname(detailFile), {recursive: true});
+    await writeBytes(detailFile, detailBytes);
+    const summary = {...app};
+    delete summary.versionHistory;
+    delete summary.securityAdvisories;
+    delete summary.releaseNotes;
+    indexApps.push({
+      ...summary,
+      detailPath,
+      detailUrl: `${rawBaseUrl}/${detailPath}`,
+      detailSha256: hash,
+      detailBytes: detailBytes.length,
+    });
+  }
   const document = {
     ...catalog,
+    catalogFormat: 2,
+    apps: indexApps,
     ...(Number.isInteger(catalogVersion) ? {catalogVersion} : {}),
     ...(typeof expires === "string" ? {expires} : {}),
     ...(Number.isInteger(trustVersion) ? {trustVersion} : {}),

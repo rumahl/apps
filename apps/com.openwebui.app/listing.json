@@ -780,6 +780,211 @@
       ],
       "publishedAt": "2026-09-27",
       "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-9wj4-mcm3-ppj6"
+    },
+    {
+      "id": "CVE-2026-88006",
+      "severity": "medium",
+      "summary": "Users denied by the OAuth role policy can still sign in via token exchange",
+      "introduced": "0.8.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.8.0, < 0.11.1",
+        ">= 0.8.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-09-09",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wvm9-9g5j-623f"
+    },
+    {
+      "id": "CVE-2026-87011",
+      "severity": "high",
+      "summary": "Unauthenticated requests can stall the server via uncached OIDC fetches in back-channel logout",
+      "introduced": "0.9.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.9.0, <= 0.11.0"
+      ],
+      "publishedAt": "2026-09-04",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3g9q-v48f-hh9w"
+    },
+    {
+      "id": "CVE-2026-87012",
+      "severity": "medium",
+      "summary": "Any authenticated user can suppress calendar alerts instance-wide via a non-numeric alert value",
+      "introduced": "0.9.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.9.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-09-04",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-v39v-59xw-j98g"
+    },
+    {
+      "id": "CVE-2026-87013",
+      "severity": "medium",
+      "summary": "Any authenticated user can start a non-terminating request via a folder parent cycle",
+      "introduced": "0.10.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.10.0, <= 0.11.0"
+      ],
+      "publishedAt": "2026-09-04",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-8r35-5x5r-hv74"
+    },
+    {
+      "id": "CVE-2026-87014",
+      "severity": "medium",
+      "summary": "Admin demoted through SSO role sync keeps read and write access to all users' notes",
+      "introduced": "0.9.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.9.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-09-04",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wjwr-xfp9-r66p"
+    },
+    {
+      "id": "CVE-2026-87015",
+      "severity": "medium",
+      "summary": "A user's session cookies are sent to tool servers configured for bearer authentication",
+      "introduced": "0.6.27",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.6.27, < 0.11.1"
+      ],
+      "publishedAt": "2026-09-04",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p78m-89r6-pgf7"
+    },
+    {
+      "id": "CVE-2026-87016",
+      "severity": "high",
+      "summary": "Sign-in as another user via wildcard characters in the OAuth subject claim on SQLite",
+      "introduced": "0.6.41",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.6.41, < 0.11.1"
+      ],
+      "publishedAt": "2026-09-04",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-wpmr-8h3q-fwj7"
+    },
+    {
+      "id": "CVE-2026-87017",
+      "severity": "medium",
+      "summary": "Inaccessible knowledge bases are exposed through the built-in knowledge tool on most vector backends",
+      "introduced": "0.7.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.7.0, <= 0.11.0"
+      ],
+      "publishedAt": "2026-08-31",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-pcvc-8vrv-8q6w"
+    },
+    {
+      "id": "CVE-2026-87994",
+      "severity": "medium",
+      "summary": "Channel members can overwrite another member's message via the chat completions endpoint",
+      "introduced": "0.9.5",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.9.5, < 0.11.1"
+      ],
+      "publishedAt": "2026-08-31",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-fmqh-xp37-5hr8"
+    },
+    {
+      "id": "CVE-2026-87995",
+      "severity": "high",
+      "summary": "Same-origin XSS to account takeover via terminal port-preview iframe hardcoding allow-same-origin",
+      "introduced": "0.8.11",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.8.11, <= 0.11.0"
+      ],
+      "publishedAt": "2026-08-31",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jmc6-2wr8-h3wj"
+    },
+    {
+      "id": "CVE-2026-87996",
+      "severity": "high",
+      "summary": "SSRF into internal services via DNS rebinding in the Playwright web loader",
+      "introduced": "0.9.6",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.9.6, < 0.11.1"
+      ],
+      "publishedAt": "2026-08-31",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-4v28-j6q3-5m4r"
+    },
+    {
+      "id": "CVE-2026-87997",
+      "severity": "medium",
+      "summary": "Any authenticated user can inject chats into another user's folder via chat completions",
+      "introduced": "0.10.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.10.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-08-30",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3pf7-q2g3-wj28"
+    },
+    {
+      "id": "CVE-2026-87998",
+      "severity": "high",
+      "summary": "Non-admin users can delete admin-owned external knowledge connections via knowledge base deletion",
+      "introduced": "0.10.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.10.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-08-30",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-2724-6cpj-gf3v"
+    },
+    {
+      "id": "CVE-2026-87999",
+      "severity": "high",
+      "summary": "Any authenticated user can reach the Azure platform channel via server-side web fetch",
+      "introduced": "0.0.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        "< 0.11.1"
+      ],
+      "publishedAt": "2026-08-30",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-34r3-9m95-vq73"
+    },
+    {
+      "id": "CVE-2026-88000",
+      "severity": "medium",
+      "summary": "Any authenticated user can hang the server via message deletion in a cyclic chat tree",
+      "introduced": "0.10.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.10.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-08-29",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-3cgp-3cqx-j8w2"
+    },
+    {
+      "id": "CVE-2026-88001",
+      "severity": "medium",
+      "summary": "Server-side fetches reach blocked and internal hosts via unvalidated HTTP redirect targets",
+      "introduced": "0.9.5",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.9.5, <= 0.11.0"
+      ],
+      "publishedAt": "2026-08-29",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-5x7x-4c3c-qf5w"
+    },
+    {
+      "id": "CVE-2026-88002",
+      "severity": "medium",
+      "summary": "Any authenticated user can hang the server via a cyclic chat message history",
+      "introduced": "0.5.0",
+      "fixed": "0.11.1",
+      "vulnerableRanges": [
+        ">= 0.5.0, < 0.11.1"
+      ],
+      "publishedAt": "2026-08-29",
+      "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-jqhh-cjmq-vmv6"
     }
   ],
   "securityReleases": {

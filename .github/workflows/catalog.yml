@@ -8,6 +8,7 @@ on:
       - store.sig.json
       - packages/**
       - theme-packages/**
+      - catalog/**
   workflow_dispatch:
   schedule:
     # Refresh the catalog expiry and version even when nothing else changes.
@@ -81,13 +82,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- store.json packages theme-packages)" ]; then
+          if [ -z "$(git status --porcelain -- store.json packages theme-packages catalog)" ]; then
             echo "Catalog is already current."
             echo "### Catalog" >> "$GITHUB_STEP_SUMMARY"
             echo "Already current." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git add store.json store.sig.json packages theme-packages
+          git add store.json store.sig.json packages theme-packages catalog
           if git diff --cached --quiet; then
             echo "Catalog is already current."
             exit 0
@@ -105,7 +106,7 @@ jobs:
             fi
             node scripts/build.mjs
             node scripts/sign-catalog.mjs --key "$RUNNER_TEMP/catalog.pem" --key-id rumahl-catalog-2026-1
-            git add store.json store.sig.json packages theme-packages
+            git add store.json store.sig.json packages theme-packages catalog
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
             fi

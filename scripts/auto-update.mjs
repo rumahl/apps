@@ -727,7 +727,7 @@ async function main() {
     return;
   }
 
-  run("git", ["add", "apps", "store.json", "store.sig.json", "packages", "theme-packages"]);
+  run("git", ["add", "apps", "store.json", "store.sig.json", "packages", "theme-packages", "catalog"]);
   let staged = true;
   try {
     git(["diff", "--cached", "--quiet"]);

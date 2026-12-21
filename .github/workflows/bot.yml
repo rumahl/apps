@@ -81,7 +81,7 @@ jobs:
             const trust = changed.includes("trust/trust-store.json");
             const tooling = changed.some((file) => file.startsWith("scripts/") || file.startsWith(".github/")
               || file === "store.config.json" || file === "package.json");
-            const generated = changed.some((file) => /^(store\.json|packages\/|theme-packages\/)/.test(file));
+            const generated = changed.some((file) => /^(store\.json|catalog\/|packages\/|theme-packages\/)/.test(file));
             const docs = changed.length > 0 && changed.every((file) => /(\.md|\.txt)$/.test(file) || file.startsWith("docs/"));
             const passed = conclusion === "success";
             const pending = !["success", "failure", "cancelled", "timed_out", "action_required", "stale"].includes(conclusion);
@@ -99,7 +99,7 @@ jobs:
               `**Themes:** ${items(themes)}`,
               `**Trust store:** ${trust ? "changed — a maintainer must review the key and add `security-approved`" : "unchanged"}`,
               `**Tooling:** ${tooling ? "validator/workflow changes — `security-approved` required" : "unchanged"}`,
-              `**Generated files:** ${generated ? "edited in this PR — remove `store.json`, `packages/` and `theme-packages/`; the catalog bot regenerates them on main" : "none"}`,
+              `**Generated files:** ${generated ? "edited in this PR — remove `store.json`, `catalog/`, `packages/` and `theme-packages/`; the catalog bot regenerates them on main" : "none"}`,
               "",
             ];
             if (pending) {

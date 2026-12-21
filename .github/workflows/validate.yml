@@ -29,8 +29,8 @@ jobs:
           set -o pipefail
           git fetch origin "${{ github.base_ref }}" --depth=1
           changed="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
-          if printf '%s\n' "$changed" | grep -E '^(store\.json|packages/|theme-packages/)'; then
-            echo "store.json, packages/ and theme-packages/ are generated on main; do not edit them in a pull request." >&2
+          if printf '%s\n' "$changed" | grep -E '^(store\.json|catalog/|packages/|theme-packages/)'; then
+            echo "store.json, catalog/, packages/ and theme-packages/ are generated on main; do not edit them in a pull request." >&2
             exit 1
           fi
       - name: Validate packages, signatures and listings

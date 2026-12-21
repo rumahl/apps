@@ -14,7 +14,7 @@
 import {promises as fs} from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import {advisoryFromGithub, affectsRelease, mergeSecurityAdvisories} from "./lib/security-advisories.mjs";
+import {advisoryFromGithub, advisoryRelevantTo, mergeSecurityAdvisories} from "./lib/security-advisories.mjs";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -157,7 +157,7 @@ for (const [appId, entry] of Object.entries(config.apps ?? {})) {
     ];
     const advisory = advisoryFromGithub(raw, {existing: current, publishedFixes: fixes, packageHints: imageHints});
     if (!advisory) continue;
-    if (versions.length && !versions.some((version) => affectsRelease(version, advisory))) continue;
+    if (!advisoryRelevantTo(advisory, versions)) continue;
     incoming.push(advisory);
   }
 

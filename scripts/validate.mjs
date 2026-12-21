@@ -10,7 +10,7 @@ const root = process.cwd();
 async function rejectPrivateKeys(directory) {
   const entries = await fs.readdir(directory, {withFileTypes: true});
   for (const entry of entries) {
-    if (["node_modules", ".git", "packages", "theme-packages"].includes(entry.name)) continue;
+    if (["node_modules", ".git", "packages", "theme-packages", "catalog"].includes(entry.name)) continue;
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       await rejectPrivateKeys(absolute);

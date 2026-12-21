@@ -118,7 +118,7 @@ jobs:
           RUMAHL_CATALOG_SIGNING_KEY_ID: rumahl-catalog-2026-1
         run: |
           set -euo pipefail
-          git add apps store.json store.sig.json packages theme-packages
+          git add apps store.json store.sig.json packages theme-packages catalog
           git commit -m "chore(security): sync advisory ranges [skip catalog]"
           for attempt in 1 2 3; do
             git fetch origin main
@@ -130,7 +130,7 @@ jobs:
             node scripts/build.mjs
             node scripts/sign-catalog.mjs --key "$RUMAHL_CATALOG_SIGNING_KEY" --key-id "$RUMAHL_CATALOG_SIGNING_KEY_ID"
             node scripts/validate.mjs
-            git add apps store.json store.sig.json packages theme-packages
+            git add apps store.json store.sig.json packages theme-packages catalog
             if ! git diff --cached --quiet; then
               git commit --amend --no-edit
             fi
