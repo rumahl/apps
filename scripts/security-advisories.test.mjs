@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   advisoryFromGithub,
+  advisoryFromHomeAssistantAlert,
   advisoryRelevantTo,
   affectsRelease,
   mergeSecurityAdvisories,
@@ -139,6 +140,30 @@ test("keeps an advisory without a known fix and marks its range affected", () =>
   assert.equal(affectsRelease("7.4.12", advisory), true);
   assert.equal(affectsRelease("8.12.2", advisory), true);
   assert.equal(advisoryRelevantTo(advisory, ["8.12.2"]), true);
+});
+
+test("converts a security alert from the Home Assistant feed", () => {
+  const advisory = advisoryFromHomeAssistantAlert({
+    id: "orjson",
+    title: "Update Home Assistant Core to address orjson vulnerabilities",
+    created: "2026-12-11T00:06:59.000Z",
+    alert_url: "https://alerts.home-assistant.io/alerts/orjson/",
+    filename: "orjson.md",
+    homeassistant: {package: "homeassistant", resolved_in_version: "2026.12.2", max: "2026.12.2"},
+  }, "If you run Home Assistant Core 2026.12.1 or earlier, update to 2026.12.2. Version 2026.12.2 replaces orjson, a library affected by critical security vulnerabilities.");
+  assert.equal(advisory.id, "HA-ALERT-orjson");
+  assert.equal(advisory.severity, "critical");
+  assert.equal(advisory.fixed, "2026.12.2");
+  assert.equal(affectsRelease("2026.12.1", advisory), true);
+  assert.equal(affectsRelease("2026.12.2", advisory), false);
+  assert.equal(advisoryRelevantTo(advisory, ["2026.12.3", "2026.12.2", "2026.12.1"]), true);
+
+  const outage = advisoryFromHomeAssistantAlert({
+    id: "bmw_connected_drive",
+    title: "BMW APIs blocked",
+    homeassistant: {package: "homeassistant", min: "2024.1.0"},
+  }, "BMW enforced additional security checks within the MyBMW app.");
+  assert.equal(outage, null);
 });
 
 test("keeps an advisory when a published release is its fix", () => {

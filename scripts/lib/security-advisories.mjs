@@ -256,3 +256,41 @@ export function advisoryRelevantTo(advisory, versions) {
   if (versions.some((version) => affectsRelease(version, advisory))) return true;
   return [advisory.fixed, ...(advisory.fixedIn ?? [])].some((version) => versions.includes(version));
 }
+
+/**
+ * Converts a Home Assistant Alerts entry into a catalog advisory. The official
+ * alerts feed covers library-level fixes that Home Assistant deliberately does
+ * not publish as repository advisories (for example the orjson swap).
+ */
+export function advisoryFromHomeAssistantAlert(alert, body) {
+  if (!alert || typeof alert !== "object") return null;
+  const home = alert.homeassistant;
+  if (!home || typeof home !== "object") return null;
+  const title = text(alert.title, 500);
+  const textValue = `${title}\n${String(body ?? "")}`;
+  if (!/(vulnerabilit|CVE-\d{4}-\d+|security (?:update|advisory|release|fix))/i.test(textValue)) return null;
+  const fixed = home.resolved_in_version ? normalizeSecurityVersion(home.resolved_in_version) : "";
+  const introduced = home.affected_from_version || home.min
+    ? normalizeSecurityVersion(home.affected_from_version || home.min)
+    : "0.0.0";
+  if (fixed && compareVersions(introduced || "0.0.0", fixed) >= 0) return null;
+  const cve = /CVE-\d{4}-\d+/i.exec(textValue)?.[0]?.toUpperCase();
+  const alertId = text(alert.id, 64).replace(/[^A-Za-z0-9._-]/g, "");
+  const id = cve || (alertId ? `HA-ALERT-${alertId}` : "");
+  if (!id) return null;
+  const severity = /critical/i.test(textValue) ? "critical" : /high/i.test(textValue) ? "high" : "medium";
+  const publishedAt = typeof alert.created === "string" && /^\d{4}-\d{2}-\d{2}/.test(alert.created)
+    ? alert.created.slice(0, 10)
+    : "";
+  const url = typeof alert.alert_url === "string" && alert.alert_url.startsWith("https://") ? alert.alert_url : "";
+  return {
+    id,
+    severity,
+    ...(title ? {summary: title} : {}),
+    introduced: introduced || "0.0.0",
+    ...(fixed ? {fixed} : {}),
+    ...(fixed ? {vulnerableRanges: [`< ${fixed}`]} : {}),
+    ...(publishedAt ? {publishedAt} : {}),
+    ...(url ? {url} : {}),
+  };
+}

@@ -133,6 +133,11 @@
           "repository": "ghcr.io/home-assistant/home-assistant",
           "tag": "{version}"
         }
+      },
+      "securityFeed": {
+        "type": "home-assistant-alerts",
+        "url": "https://alerts.home-assistant.io/alerts.json",
+        "sourceBase": "https://raw.githubusercontent.com/home-assistant/alerts.home-assistant.io/master/alerts"
       }
     },
     "io.mealie.server": {

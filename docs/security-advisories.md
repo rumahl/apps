@@ -11,7 +11,11 @@ advisories for every app repository. A repository comes from
 
 - `source.repository` when the source is a GitHub release;
 - `securityRepository` for services that track Docker tags, for example
-  `valkey-io/valkey` or `MariaDB/server`.
+  `valkey-io/valkey` or `MariaDB/server`;
+- `securityFeed` with type `home-assistant-alerts` for the official Home
+  Assistant alerts feed. It covers library-level fixes that Home Assistant does
+  not publish as repository advisories, such as the orjson replacement in
+  `2026.12.2`. Non-security alerts (API shutdowns, for example) are ignored.
 
 GitHub's per-line ranges are converted into the catalog model:
 

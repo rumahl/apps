@@ -14,7 +14,7 @@
 import {promises as fs} from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import {advisoryFromGithub, advisoryRelevantTo, mergeSecurityAdvisories} from "./lib/security-advisories.mjs";
+import {advisoryFromGithub, advisoryFromHomeAssistantAlert, advisoryRelevantTo, mergeSecurityAdvisories} from "./lib/security-advisories.mjs";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -98,6 +98,44 @@ async function githubAdvisories(repository) {
   return advisories;
 }
 
+async function fetchTextWithRetry(url, headers = {}) {
+  let last = "";
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(url, {headers, signal: AbortSignal.timeout(30_000)});
+      if (response.ok) return await response.text();
+      last = `HTTP ${response.status}`;
+      if (response.status !== 403 && response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      last = error.message;
+    }
+    if (attempt < 3) await sleep(attempt * 2_000);
+  }
+  throw new Error(`${url} returned ${last || "an invalid response"}`);
+}
+
+async function homeAssistantAlerts(entry) {
+  const feed = entry.securityFeed;
+  if (feed?.type !== "home-assistant-alerts") return [];
+  const url = typeof feed.url === "string" ? feed.url : "https://alerts.home-assistant.io/alerts.json";
+  const sourceBase = typeof feed.sourceBase === "string"
+    ? feed.sourceBase.replace(/\/$/, "")
+    : "https://raw.githubusercontent.com/home-assistant/alerts.home-assistant.io/master/alerts";
+  const alerts = JSON.parse(await fetchTextWithRetry(url));
+  if (!Array.isArray(alerts)) throw new Error("Home Assistant alerts feed is invalid");
+  const advisories = [];
+  for (const alert of alerts) {
+    if (!alert?.filename || !alert.homeassistant || typeof alert.filename !== "string") continue;
+    const integrations = Array.isArray(alert.integrations) ? alert.integrations : [];
+    if (integrations.length && !integrations.some((item) => item?.package === "homeassistant")) continue;
+    const filename = alert.filename.replace(/\.markdown$/i, ".md");
+    const body = await fetchTextWithRetry(`${sourceBase}/${encodeURIComponent(filename)}`);
+    const advisory = advisoryFromHomeAssistantAlert(alert, body);
+    if (advisory) advisories.push(advisory);
+  }
+  return advisories;
+}
+
 function repositoryFor(entry) {
   if (typeof entry.securityRepository === "string" && entry.securityRepository.trim()) {
     return entry.securityRepository.trim();
@@ -137,6 +175,13 @@ for (const [appId, entry] of Object.entries(config.apps ?? {})) {
   }
   fetched += 1;
   const existing = Array.isArray(listing.securityAdvisories) ? listing.securityAdvisories : [];
+  let alertAdvisories = [];
+  try {
+    alertAdvisories = await homeAssistantAlerts(entry);
+  } catch (error) {
+    console.warn(`- ${appId}: ${error.message}`);
+    failed += 1;
+  }
   const fixesByAdvisory = publishedFixes(listing);
   const imageHints = [...new Set(Object.values(entry.images ?? {})
     .map((image) => String(image?.repository ?? "").split("/").at(-1) ?? "")
@@ -157,6 +202,10 @@ for (const [appId, entry] of Object.entries(config.apps ?? {})) {
     ];
     const advisory = advisoryFromGithub(raw, {existing: current, publishedFixes: fixes, packageHints: imageHints});
     if (!advisory) continue;
+    if (!advisoryRelevantTo(advisory, versions)) continue;
+    incoming.push(advisory);
+  }
+  for (const advisory of alertAdvisories) {
     if (!advisoryRelevantTo(advisory, versions)) continue;
     incoming.push(advisory);
   }

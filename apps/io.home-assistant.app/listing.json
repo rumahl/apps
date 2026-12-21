@@ -107,6 +107,18 @@
   },
   "securityAdvisories": [
     {
+      "id": "HA-ALERT-orjson",
+      "severity": "critical",
+      "summary": "Update Home Assistant Core to address orjson vulnerabilities",
+      "introduced": "0.0.0",
+      "fixed": "2026.12.2",
+      "vulnerableRanges": [
+        "< 2026.12.2"
+      ],
+      "publishedAt": "2026-12-11",
+      "url": "https://alerts.home-assistant.io/alerts/orjson/"
+    },
+    {
       "id": "CVE-2026-91131",
       "severity": "medium",
       "summary": "SSRF in Service Discovery Protocol service (SSDP)",
