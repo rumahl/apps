@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "com.nousresearch.hermes.server",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "displayName": "Hermes Agent",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "main",
-          "image": "docker.io/nousresearch/hermes-agent@sha256:33935c28e77a282086c6e976adb9887221b846fa7f8ef775a93b8b5d47f0c84e",
+          "image": "docker.io/nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f",
           "environment": [
             {
               "name": "TZ",

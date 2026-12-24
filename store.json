@@ -326,7 +326,7 @@
     {
       "id": "com.nousresearch.hermes.server",
       "title": "Hermes Agent",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "summary": "A self-hosted AI agent with memory and skills.",
       "description": "Hermes Agent is a self-hosted AI agent by Nous Research. It keeps memory across sessions, builds reusable skills and connects to local or hosted model providers while the workspace stays on your hardware.",
       "publisher": "rumahl",
@@ -337,23 +337,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.1.package.json",
       "releaseLines": [
         {
           "id": "1",
           "label": "1",
           "channel": "stable",
-          "version": "1.1.0",
+          "version": "1.1.1",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-23",
+          "publishedAt": "2026-12-24",
           "security": {
             "advisory": "CVE-2026-140252",
             "severity": "high",
             "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.0.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.1.package.json"
         },
         {
           "id": "0",
@@ -390,7 +390,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/nousresearch/hermes-agent@sha256:33935c28e77a282086c6e976adb9887221b846fa7f8ef775a93b8b5d47f0c84e"
+          "image": "docker.io/nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/icon.png",
@@ -398,10 +398,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-2.png"
       ],
-      "detailPath": "catalog/apps/com.nousresearch.hermes.server/42724df212c64d3b5f9a199936c665d74314d2537c5ab69995550f67e4021d67.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/42724df212c64d3b5f9a199936c665d74314d2537c5ab69995550f67e4021d67.json",
-      "detailSha256": "42724df212c64d3b5f9a199936c665d74314d2537c5ab69995550f67e4021d67",
-      "detailBytes": 137116
+      "detailPath": "catalog/apps/com.nousresearch.hermes.server/89a58a77e22c065517fc2dade60982ab16a63393df366a62babb1d0f909f2058.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/89a58a77e22c065517fc2dade60982ab16a63393df366a62babb1d0f909f2058.json",
+      "detailSha256": "89a58a77e22c065517fc2dade60982ab16a63393df366a62babb1d0f909f2058",
+      "detailBytes": 139580
     },
     {
       "id": "com.ollama.server",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 191,
-  "expires": "2027-01-23T14:11:03Z",
+  "catalogVersion": 193,
+  "expires": "2027-01-23T20:50:58Z",
   "trustVersion": 3
 }
