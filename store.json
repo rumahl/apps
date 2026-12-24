@@ -398,9 +398,9 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-2.png"
       ],
-      "detailPath": "catalog/apps/com.nousresearch.hermes.server/89a58a77e22c065517fc2dade60982ab16a63393df366a62babb1d0f909f2058.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/89a58a77e22c065517fc2dade60982ab16a63393df366a62babb1d0f909f2058.json",
-      "detailSha256": "89a58a77e22c065517fc2dade60982ab16a63393df366a62babb1d0f909f2058",
+      "detailPath": "catalog/apps/com.nousresearch.hermes.server/7725a32f20270204065bb295dde5cfc4f0ffd6012d1b7d29c27ace8991d3e2dc.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/7725a32f20270204065bb295dde5cfc4f0ffd6012d1b7d29c27ace8991d3e2dc.json",
+      "detailSha256": "7725a32f20270204065bb295dde5cfc4f0ffd6012d1b7d29c27ace8991d3e2dc",
       "detailBytes": 139580
     },
     {
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 193,
-  "expires": "2027-01-23T20:50:58Z",
+  "catalogVersion": 195,
+  "expires": "2027-01-23T23:00:21Z",
   "trustVersion": 3
 }
