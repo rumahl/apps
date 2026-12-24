@@ -1063,7 +1063,7 @@
     {
       "id": "org.freshrss.server",
       "title": "FreshRSS",
-      "version": "1.31.0",
+      "version": "1.31.1",
       "summary": "Read your favourite websites in one self-hosted feed reader.",
       "description": "Follow RSS and Atom feeds without visiting each site separately. Group subscriptions by topic, save articles as favourites and search your collected articles from the web interface. Import an OPML file to bring over subscriptions from another reader, or use a compatible client to read on another device.",
       "publisher": "rumahl",
@@ -1074,18 +1074,18 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.1.package.json",
       "releaseLines": [
         {
           "id": "1",
           "label": "1",
           "channel": "stable",
-          "version": "1.31.0",
+          "version": "1.31.1",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-11-23",
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.0.package.json"
+          "publishedAt": "2026-12-24",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/org.freshrss.server/1.31.1.package.json"
         }
       ],
       "sourceUrl": "https://freshrss.org/",
@@ -1111,7 +1111,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/freshrss/freshrss@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066"
+          "image": "docker.io/freshrss/freshrss@sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.freshrss.server/assets/icon.png",
@@ -1119,10 +1119,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.freshrss.server/assets/screenshot-1.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.freshrss.server/assets/screenshot-2.webp"
       ],
-      "detailPath": "catalog/apps/org.freshrss.server/c85dc226ecc60a6139a81b4801fc3af924143b3161cf7db096e614e0a9747e63.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/org.freshrss.server/c85dc226ecc60a6139a81b4801fc3af924143b3161cf7db096e614e0a9747e63.json",
-      "detailSha256": "c85dc226ecc60a6139a81b4801fc3af924143b3161cf7db096e614e0a9747e63",
-      "detailBytes": 34835
+      "detailPath": "catalog/apps/org.freshrss.server/e7aa235e1ef043553ae989771509b701539c0a39734b348a258531000a846ba1.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/org.freshrss.server/e7aa235e1ef043553ae989771509b701539c0a39734b348a258531000a846ba1.json",
+      "detailSha256": "e7aa235e1ef043553ae989771509b701539c0a39734b348a258531000a846ba1",
+      "detailBytes": 47493
     },
     {
       "id": "org.jellyfin.server",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 189,
-  "expires": "2027-01-22T23:04:42Z",
+  "catalogVersion": 191,
+  "expires": "2027-01-23T14:11:03Z",
   "trustVersion": 3
 }

@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "org.freshrss.server",
-    "version": "1.31.0",
+    "version": "1.31.1",
     "displayName": "FreshRSS",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "main",
-          "image": "docker.io/freshrss/freshrss@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066",
+          "image": "docker.io/freshrss/freshrss@sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43",
           "environment": [
             {
               "name": "TZ",
@@ -57,6 +57,5 @@
         "reason": "Connect to the services and devices this app manages."
       }
     ]
-  },
-  "files": []
+  }
 }
