@@ -406,7 +406,7 @@
     {
       "id": "com.ollama.server",
       "title": "Ollama",
-      "version": "0.40.25",
+      "version": "0.40.26",
       "summary": "Run language models on your own hardware.",
       "description": "Ollama runs open language models locally. Prompts, documents and responses stay on your machine, and the same API can be used by local tools and agents.",
       "publisher": "rumahl",
@@ -417,23 +417,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.25.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.26.package.json",
       "releaseLines": [
         {
           "id": "0",
           "label": "0",
           "channel": "stable",
-          "version": "0.40.25",
+          "version": "0.40.26",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-19",
+          "publishedAt": "2026-12-24",
           "security": {
             "advisory": "CVE-2026-104846",
             "severity": "critical",
             "summary": "Seroval: `fromJSON()` Promise thenable assimilation invokes plugin-produced callables (bypass of GHSA-mv8w-475r-vwqw) A fulfilled Promise node deserialized by `fromJSON()` can trigger unintended invocation of a plugin-produced callable through native ECMAScript thenable assimilat"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.25.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.ollama.server/0.40.26.package.json"
         }
       ],
       "sourceUrl": "https://ollama.com/",
@@ -458,7 +458,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d"
+          "image": "docker.io/ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/icon.png",
@@ -466,10 +466,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/screenshot-1.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.ollama.server/assets/screenshot-2.webp"
       ],
-      "detailPath": "catalog/apps/com.ollama.server/a521e33a14f1e43f34647ea6b94480cb2e5cfea91f03ecaebb105acaac833105.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.ollama.server/a521e33a14f1e43f34647ea6b94480cb2e5cfea91f03ecaebb105acaac833105.json",
-      "detailSha256": "a521e33a14f1e43f34647ea6b94480cb2e5cfea91f03ecaebb105acaac833105",
-      "detailBytes": 81484
+      "detailPath": "catalog/apps/com.ollama.server/d018f050127e3f914386b9e64c86fcd129669c0d990ecd7380157954900de82a.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.ollama.server/d018f050127e3f914386b9e64c86fcd129669c0d990ecd7380157954900de82a.json",
+      "detailSha256": "d018f050127e3f914386b9e64c86fcd129669c0d990ecd7380157954900de82a",
+      "detailBytes": 86441
     },
     {
       "id": "com.openwebui.app",
@@ -1971,7 +1971,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 195,
-  "expires": "2027-01-23T23:00:21Z",
+  "catalogVersion": 197,
+  "expires": "2027-01-23T23:31:17Z",
   "trustVersion": 3
 }
