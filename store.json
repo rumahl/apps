@@ -1248,7 +1248,7 @@
     {
       "id": "service.mariadb",
       "title": "MariaDB",
-      "version": "11.8.10",
+      "version": "13.1.2",
       "summary": "Shared MySQL-compatible relational database for self-hosted apps.",
       "description": "MariaDB is a community-developed relational database that stays compatible with MySQL tools and drivers. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MariaDB build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
       "publisher": "rumahl",
@@ -1259,7 +1259,7 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mariadb/11.8.10.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mariadb/13.1.2.package.json",
       "releaseLines": [
         {
           "id": "13",
@@ -1268,7 +1268,7 @@
           "version": "13.1.2",
           "status": "active",
           "maintained": true,
-          "recommended": false,
+          "recommended": true,
           "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mariadb/13.1.2.package.json"
         },
@@ -1290,7 +1290,7 @@
           "version": "11.8.10",
           "status": "active",
           "maintained": true,
-          "recommended": true,
+          "recommended": false,
           "publishedAt": "2026-12-02",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mariadb/11.8.10.package.json"
         },
@@ -1322,7 +1322,7 @@
       "services": [
         {
           "id": "database",
-          "image": "docker.io/library/mariadb@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24",
+          "image": "docker.io/library/mariadb@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c",
           "kind": "mariadb",
           "shareable": true
         }
@@ -1333,10 +1333,10 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.mariadb/assets/icon.png",
       "screenshots": [],
-      "detailPath": "catalog/apps/service.mariadb/16fe7dc12b75595944ef5b2f4d2f8e41677316bcf2aab7908c8745c577beeb0b.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.mariadb/16fe7dc12b75595944ef5b2f4d2f8e41677316bcf2aab7908c8745c577beeb0b.json",
-      "detailSha256": "16fe7dc12b75595944ef5b2f4d2f8e41677316bcf2aab7908c8745c577beeb0b",
-      "detailBytes": 248311
+      "detailPath": "catalog/apps/service.mariadb/faae61ffc873bfa754216e0016ea7e53cab236af8cd9be98be4db17f8ff090b7.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.mariadb/faae61ffc873bfa754216e0016ea7e53cab236af8cd9be98be4db17f8ff090b7.json",
+      "detailSha256": "faae61ffc873bfa754216e0016ea7e53cab236af8cd9be98be4db17f8ff090b7",
+      "detailBytes": 248309
     },
     {
       "id": "service.mongodb",
@@ -2026,7 +2026,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 205,
-  "expires": "2027-01-24T18:57:18Z",
+  "catalogVersion": 207,
+  "expires": "2027-01-24T19:01:06Z",
   "trustVersion": 3
 }

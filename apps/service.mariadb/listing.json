@@ -6,7 +6,7 @@
   "description": "MariaDB is a community-developed relational database that stays compatible with MySQL tools and drivers. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MariaDB build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "11.8.10",
+  "release": "13.1.2",
   "categories": [
     "Services"
   ],
