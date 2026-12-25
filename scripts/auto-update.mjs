@@ -91,22 +91,39 @@ function git(commandArgs, options = {}) {
   return execFileSync("git", commandArgs, {encoding: "utf8", ...options});
 }
 
+function sleep(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
 async function fetchJson(url, headers = {}) {
-  const response = await fetch(url, {
-    headers: {
-      accept: "application/json",
-      "user-agent": "rumahl-apps-auto-update",
-      ...headers,
-    },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) {
+  let last = "";
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: {
+          accept: "application/json",
+          "user-agent": "rumahl-apps-auto-update",
+          ...headers,
+        },
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch (error) {
+      last = error.message;
+      if (attempt < 4) await sleep(attempt * 2_000);
+      continue;
+    }
+    if (response.ok) return response.json();
+    last = `HTTP ${response.status}`;
     if (response.status === 403 && url.startsWith(githubApi)) {
       throw new UpstreamError("GitHub API returned 403; set GITHUB_TOKEN to avoid the anonymous rate limit");
     }
-    throw new UpstreamError(`${url} returned HTTP ${response.status}`);
+    if (response.status !== 429 && response.status < 500) {
+      throw new UpstreamError(`${url} returned HTTP ${response.status}`);
+    }
+    if (attempt < 4) await sleep(attempt * 2_000);
   }
-  return response.json();
+  throw new UpstreamError(`${url} returned ${last || "an invalid response"}`);
 }
 
 function githubHeaders() {

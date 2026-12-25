@@ -249,12 +249,6 @@
           "tag": "{version}"
         }
       },
-      "allowMajor": false,
-      "lines": [
-        "7",
-        "8",
-        "9"
-      ],
       "securityRepository": "valkey-io/valkey"
     },
     "service.mongodb": {
