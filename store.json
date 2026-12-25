@@ -1652,6 +1652,17 @@
           "recommended": false,
           "publishedAt": "2026-11-24",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/7.4.12.package.json"
+        },
+        {
+          "id": "6",
+          "label": "6",
+          "channel": "stable",
+          "version": "6.2.24",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-12-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.redis/6.2.24.package.json"
         }
       ],
       "sourceUrl": "https://redis.io/",
@@ -1681,10 +1692,10 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.redis/assets/icon.png",
       "screenshots": [],
-      "detailPath": "catalog/apps/service.redis/0b611f7d069fe2218cfa095de9490485592066c58dd22b6bd6719bbab5a94382.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.redis/0b611f7d069fe2218cfa095de9490485592066c58dd22b6bd6719bbab5a94382.json",
-      "detailSha256": "0b611f7d069fe2218cfa095de9490485592066c58dd22b6bd6719bbab5a94382",
-      "detailBytes": 144876
+      "detailPath": "catalog/apps/service.redis/652d5389287c648cae19fb6d447af486b5b922bd6e8b76488896d198b0416597.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.redis/652d5389287c648cae19fb6d447af486b5b922bd6e8b76488896d198b0416597.json",
+      "detailSha256": "652d5389287c648cae19fb6d447af486b5b922bd6e8b76488896d198b0416597",
+      "detailBytes": 149150
     },
     {
       "id": "service.valkey",
@@ -2070,7 +2081,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 211,
-  "expires": "2027-01-24T19:04:02Z",
+  "catalogVersion": 212,
+  "expires": "2027-01-24T19:04:25Z",
   "trustVersion": 3
 }
