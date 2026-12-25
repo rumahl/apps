@@ -954,7 +954,7 @@
     {
       "id": "net.pi-hole.server",
       "title": "Pi-hole",
-      "version": "6.6.0",
+      "version": "2026.12.0",
       "summary": "Filter unwanted DNS requests for devices on your network.",
       "description": "Point your router or individual devices at Pi-hole to use it as their DNS resolver. The web dashboard shows which domains devices request and which were blocked, and client groups let you apply different rules to different devices. DNS filtering can block requests to unwanted domains, but it does not remove ads served from the same domain as the content you want.",
       "publisher": "rumahl",
@@ -965,16 +965,60 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/6.6.0.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/2026.12.0.package.json",
       "releaseLines": [
+        {
+          "id": "2026.12",
+          "label": "2026.12",
+          "channel": "stable",
+          "version": "2026.12.0",
+          "status": "active",
+          "maintained": true,
+          "recommended": true,
+          "publishedAt": "2026-12-20",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/2026.12.0.package.json"
+        },
+        {
+          "id": "2026.11",
+          "label": "2026.11",
+          "channel": "stable",
+          "version": "2026.11.0",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-11-11",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/2026.11.0.package.json"
+        },
+        {
+          "id": "2026.10",
+          "label": "2026.10",
+          "channel": "stable",
+          "version": "2026.10.1",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-10-31",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/2026.10.1.package.json"
+        },
+        {
+          "id": "2026.9",
+          "label": "2026.9",
+          "channel": "stable",
+          "version": "2026.09.0",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-09-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/2026.09.0.package.json"
+        },
         {
           "id": "6",
           "label": "6",
           "channel": "stable",
           "version": "6.6.0",
           "status": "active",
-          "maintained": true,
-          "recommended": true,
+          "maintained": false,
+          "recommended": false,
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/net.pi-hole.server/6.6.0.package.json"
         }
       ],
@@ -996,7 +1040,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/pihole/pihole@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778"
+          "image": "docker.io/pihole/pihole@sha256:dfc42061ef48df869b8ac128ff7a5d4af021d113419ac1458995f100f870d026"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/icon.png",
@@ -1004,10 +1048,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/screenshot-1.png",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/net.pi-hole.server/assets/screenshot-2.png"
       ],
-      "detailPath": "catalog/apps/net.pi-hole.server/af1d569abb2cd957c45772db33f8e8c873df85c92454235604e89b0a3005791a.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/net.pi-hole.server/af1d569abb2cd957c45772db33f8e8c873df85c92454235604e89b0a3005791a.json",
-      "detailSha256": "af1d569abb2cd957c45772db33f8e8c873df85c92454235604e89b0a3005791a",
-      "detailBytes": 1997
+      "detailPath": "catalog/apps/net.pi-hole.server/8db343027adab49957dcc6a6904f253f45e51f315e04a1ab23e79d07abccc6e3.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/net.pi-hole.server/8db343027adab49957dcc6a6904f253f45e51f315e04a1ab23e79d07abccc6e3.json",
+      "detailSha256": "8db343027adab49957dcc6a6904f253f45e51f315e04a1ab23e79d07abccc6e3",
+      "detailBytes": 4290
     },
     {
       "id": "org.actualbudget.server",
@@ -1982,7 +2026,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 200,
-  "expires": "2027-01-24T17:10:09Z",
+  "catalogVersion": 201,
+  "expires": "2027-01-24T17:10:29Z",
   "trustVersion": 3
 }

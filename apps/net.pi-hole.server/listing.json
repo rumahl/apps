@@ -6,7 +6,7 @@
   "description": "Point your router or individual devices at Pi-hole to use it as their DNS resolver. The web dashboard shows which domains devices request and which were blocked, and client groups let you apply different rules to different devices. DNS filtering can block requests to unwanted domains, but it does not remove ads served from the same domain as the content you want.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "6.6.0",
+  "release": "2026.12.0",
   "categories": [
     "Networking",
     "Security"
@@ -21,5 +21,12 @@
   "source": "https://pi-hole.net/",
   "releaseNotes": "",
   "submittedBy": "rumahl",
-  "developer": "Pi-hole"
+  "developer": "Pi-hole",
+  "releaseDates": {
+    "2026.09.0": "2026-09-19",
+    "2026.10.0": "2026-10-17",
+    "2026.10.1": "2026-10-31",
+    "2026.11.0": "2026-11-11",
+    "2026.12.0": "2026-12-20"
+  }
 }
