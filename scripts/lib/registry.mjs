@@ -27,6 +27,34 @@ const authCache = new Map();
 const manifestCache = new Map();
 const blobCache = new Map();
 
+function sleep(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
+async function registryFetch(url, options, label) {
+  let last = "";
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(url, options);
+    } catch (error) {
+      last = error.message;
+      if (attempt < 4) await sleep(attempt * 2_000);
+      continue;
+    }
+    if (response.ok) return response;
+    last = `HTTP ${response.status}`;
+    if (response.status !== 429 && response.status < 500) {
+      throw new RegistryError(`${label} returned HTTP ${response.status}`);
+    }
+    if (attempt < 4) {
+      const retryAfter = Number(response.headers.get("retry-after") || 0);
+      await sleep(Math.min(retryAfter > 0 ? retryAfter * 1_000 : attempt * 2_000, 15_000));
+    }
+  }
+  throw new RegistryError(`${label} returned ${last || "an invalid response"}`);
+}
+
 function registryUrl(registry) {
   if (registry === "docker.io") return "https://registry-1.docker.io";
   if (registry === "ghcr.io") return "https://ghcr.io";
@@ -44,8 +72,7 @@ async function registryToken(registry, repository) {
   } else {
     throw new RegistryError(`unsupported registry: ${registry}`);
   }
-  const response = await fetch(url, {signal: AbortSignal.timeout(30_000)});
-  if (!response.ok) throw new RegistryError(`${url} returned HTTP ${response.status}`);
+  const response = await registryFetch(url, {signal: AbortSignal.timeout(30_000)}, url);
   const data = await response.json();
   if (typeof data?.token !== "string" || !data.token) {
     throw new RegistryError(`no pull token for ${registry}/${repository}`);
@@ -65,14 +92,14 @@ async function readBounded(response, limit, label) {
 async function fetchManifest(registry, repository, reference, token) {
   const key = `${registry}/${repository}@${reference}`;
   if (manifestCache.has(key)) return manifestCache.get(key);
-  const response = await fetch(
+  const response = await registryFetch(
     `${registryUrl(registry)}/v2/${repository}/manifests/${encodeURIComponent(reference)}`,
     {
       headers: {authorization: `Bearer ${token}`, accept: MANIFEST_ACCEPT},
       signal: AbortSignal.timeout(30_000),
     },
+    `${registry}/${repository}@${reference}`,
   );
-  if (!response.ok) throw new RegistryError(`${registry}/${repository}@${reference} returned HTTP ${response.status}`);
   const bytes = await readBounded(response, MANIFEST_LIMIT, `${registry}/${repository} manifest`);
   let document;
   try {
@@ -92,14 +119,14 @@ async function fetchManifest(registry, repository, reference, token) {
 async function fetchConfig(registry, repository, digest, token) {
   const key = `${registry}/${repository}@${digest}`;
   if (blobCache.has(key)) return blobCache.get(key);
-  const response = await fetch(
+  const response = await registryFetch(
     `${registryUrl(registry)}/v2/${repository}/blobs/${encodeURIComponent(digest)}`,
     {
       headers: {authorization: `Bearer ${token}`},
       signal: AbortSignal.timeout(30_000),
     },
+    `${registry}/${repository} config`,
   );
-  if (!response.ok) throw new RegistryError(`${registry}/${repository} config returned HTTP ${response.status}`);
   const bytes = await readBounded(response, CONFIG_LIMIT, `${registry}/${repository} config`);
   let config;
   try {

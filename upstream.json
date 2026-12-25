@@ -13,8 +13,7 @@
           "repository": "ghcr.io/imagegenius/immich",
           "tag": "{version}"
         }
-      },
-      "allowMajor": false
+      }
     },
     "com.adguard.home.server": {
       "source": {
@@ -40,8 +39,7 @@
           "repository": "docker.io/library/nextcloud",
           "tag": "{version}-apache"
         }
-      },
-      "allowMajor": false
+      }
     },
     "com.nginxproxymanager.server": {
       "source": {
@@ -106,8 +104,7 @@
           "repository": "ghcr.io/paperless-ngx/paperless-ngx",
           "tag": "{version}"
         }
-      },
-      "allowMajor": false
+      }
     },
     "com.tailscale.server": {
       "source": {
@@ -151,8 +148,7 @@
           "repository": "ghcr.io/mealie-recipes/mealie",
           "tag": "v{version}"
         }
-      },
-      "allowMajor": false
+      }
     },
     "link.linkding.server": {
       "source": {
@@ -168,8 +164,17 @@
       }
     },
     "net.pi-hole.server": {
-      "enabled": false,
-      "note": "Pi-hole's app version (6.6.0) and its Docker image tag (2026.11.0) use different release trains; update this one manually."
+      "source": {
+        "type": "docker-tag",
+        "repository": "docker.io/pihole/pihole",
+        "tagPattern": "^\\d{4}\\.\\d+\\.\\d+$"
+      },
+      "images": {
+        "main": {
+          "repository": "docker.io/pihole/pihole",
+          "tag": "{version}"
+        }
+      }
     },
     "org.actualbudget.server": {
       "source": {
@@ -209,8 +214,7 @@
           "repository": "docker.io/jellyfin/jellyfin",
           "tag": "{major}.{minor}"
         }
-      },
-      "allowMajor": false
+      }
     },
     "service.postgresql": {
       "source": {
