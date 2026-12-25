@@ -6,7 +6,7 @@
   "description": "MySQL is the relational database many self-hosted apps expect by default. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MySQL build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "9.7.4",
+  "release": "26.10.0",
   "categories": [
     "Services"
   ],
@@ -73,6 +73,8 @@
     "8.0.33": "2023-07-22",
     "8.0.32": "2023-04-06",
     "8.0.31": "2022-12-07",
-    "8.0.30": "2022-10-07"
+    "8.0.30": "2022-10-07",
+    "26.7.0": "2026-10-19",
+    "26.10.0": "2026-12-22"
   }
 }

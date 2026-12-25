@@ -1423,7 +1423,7 @@
     {
       "id": "service.mysql",
       "title": "MySQL",
-      "version": "9.7.4",
+      "version": "26.10.0",
       "summary": "Shared relational database for self-hosted apps.",
       "description": "MySQL is the relational database many self-hosted apps expect by default. Install it once as a shared service and let apps that support sharing create their own isolated database and credentials inside it.\n\nApps that need a specific MySQL build, extra plugins or a pinned fork keep their own private database container and are marked as dedicated in the Store.",
       "publisher": "rumahl",
@@ -1434,8 +1434,19 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.4.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/26.10.0.package.json",
       "releaseLines": [
+        {
+          "id": "26",
+          "label": "26",
+          "channel": "stable",
+          "version": "26.10.0",
+          "status": "active",
+          "maintained": true,
+          "recommended": true,
+          "publishedAt": "2026-12-22",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/26.10.0.package.json"
+        },
         {
           "id": "9",
           "label": "MySQL 9",
@@ -1443,7 +1454,7 @@
           "version": "9.7.4",
           "status": "active",
           "maintained": true,
-          "recommended": true,
+          "recommended": false,
           "publishedAt": "2026-12-08",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.mysql/9.7.4.package.json"
         },
@@ -1475,7 +1486,7 @@
       "services": [
         {
           "id": "database",
-          "image": "docker.io/library/mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb",
+          "image": "docker.io/library/mysql@sha256:fc2e8fbc84d4faa389a761fa6033df1b4a40b21b4dc50b69eb5c2a8b0ac8adc3",
           "kind": "mysql",
           "shareable": true
         }
@@ -1486,10 +1497,10 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.mysql/assets/icon.png",
       "screenshots": [],
-      "detailPath": "catalog/apps/service.mysql/94002f8427327671223a94110f2716a3a2bfe0f69b1448150b734477dc8b7aaf.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.mysql/94002f8427327671223a94110f2716a3a2bfe0f69b1448150b734477dc8b7aaf.json",
-      "detailSha256": "94002f8427327671223a94110f2716a3a2bfe0f69b1448150b734477dc8b7aaf",
-      "detailBytes": 11973
+      "detailPath": "catalog/apps/service.mysql/dcb04e55218fc0983b8760793e59d8ef6643180050263e55550f1ac2efc4eb27.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.mysql/dcb04e55218fc0983b8760793e59d8ef6643180050263e55550f1ac2efc4eb27.json",
+      "detailSha256": "dcb04e55218fc0983b8760793e59d8ef6643180050263e55550f1ac2efc4eb27",
+      "detailBytes": 12676
     },
     {
       "id": "service.postgresql",
@@ -2026,7 +2037,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 207,
-  "expires": "2027-01-24T19:01:06Z",
+  "catalogVersion": 208,
+  "expires": "2027-01-24T19:01:29Z",
   "trustVersion": 3
 }
