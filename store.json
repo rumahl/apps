@@ -6,7 +6,7 @@
     {
       "id": "app.immich.server",
       "title": "Immich",
-      "version": "3.4.3",
+      "version": "4.0.1",
       "summary": "Back up and browse your phone photos and videos on your own server.",
       "description": "Choose which albums to upload from the Immich mobile app, and optionally mirror those albums on your server. Find photos by people or by describing what you remember, and browse geotagged photos on a map. Keep a separate backup of your library and database; phone upload alone is not a full disaster-recovery backup.",
       "publisher": "rumahl",
@@ -17,16 +17,27 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.3.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/4.0.1.package.json",
       "releaseLines": [
+        {
+          "id": "4",
+          "label": "4",
+          "channel": "stable",
+          "version": "4.0.1",
+          "status": "active",
+          "maintained": true,
+          "recommended": true,
+          "publishedAt": "2026-12-21",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/4.0.1.package.json"
+        },
         {
           "id": "3",
           "label": "3",
           "channel": "stable",
           "version": "3.4.3",
           "status": "active",
-          "maintained": true,
-          "recommended": true,
+          "maintained": false,
+          "recommended": false,
           "publishedAt": "2026-12-16",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/app.immich.server/3.4.3.package.json"
         }
@@ -55,7 +66,7 @@
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/imagegenius/immich@sha256:993e2004ccbff31d10e967119e99fbaa5a19715f8581bed5518f8e054c6444a4",
+          "image": "ghcr.io/imagegenius/immich@sha256:4aaec447532506e7f982897c64564e762a7648bcb5d52db03b000e2813d75b96",
           "dependsOn": [
             "database",
             "cache"
@@ -78,10 +89,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/screenshot-1.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/app.immich.server/assets/screenshot-2.webp"
       ],
-      "detailPath": "catalog/apps/app.immich.server/8efa6f67b552838f7af8f83f3445cd44d1282d69934ad8ad7de691077f792cfe.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/app.immich.server/8efa6f67b552838f7af8f83f3445cd44d1282d69934ad8ad7de691077f792cfe.json",
-      "detailSha256": "8efa6f67b552838f7af8f83f3445cd44d1282d69934ad8ad7de691077f792cfe",
-      "detailBytes": 73009
+      "detailPath": "catalog/apps/app.immich.server/7bf5f8bc14ff93ab81d7589adf964dd18521b66ad2db891bbd097f7bb9cbda3b.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/app.immich.server/7bf5f8bc14ff93ab81d7589adf964dd18521b66ad2db891bbd097f7bb9cbda3b.json",
+      "detailSha256": "7bf5f8bc14ff93ab81d7589adf964dd18521b66ad2db891bbd097f7bb9cbda3b",
+      "detailBytes": 84120
     },
     {
       "id": "com.adguard.home.server",
@@ -1971,7 +1982,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 199,
-  "expires": "2027-01-24T17:10:00Z",
+  "catalogVersion": 200,
+  "expires": "2027-01-24T17:10:09Z",
   "trustVersion": 3
 }

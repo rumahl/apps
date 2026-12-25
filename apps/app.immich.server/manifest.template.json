@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "app.immich.server",
-    "version": "3.4.3",
+    "version": "4.0.1",
     "displayName": "Immich",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "app",
-          "image": "ghcr.io/imagegenius/immich@sha256:993e2004ccbff31d10e967119e99fbaa5a19715f8581bed5518f8e054c6444a4",
+          "image": "ghcr.io/imagegenius/immich@sha256:4aaec447532506e7f982897c64564e762a7648bcb5d52db03b000e2813d75b96",
           "environment": [
             {
               "name": "TZ",
