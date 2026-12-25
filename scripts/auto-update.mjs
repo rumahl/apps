@@ -406,11 +406,9 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     try {
       targets.push(await planRelease(appId, entry, currentManifest, release));
     } catch (error) {
-      const mustResolve = history
-        && latest
-        && release.version === latest.version
-        && compareVersions(latest.version, currentVersion) > 0;
-      if (mustResolve) throw error;
+      // A missing image tag (for example a GitHub release without its
+      // container build yet) must not fail the whole history run. The bot
+      // retries the latest release on the next pass.
       console.warn(`- ${appId} ${release.version}: skipped (${error.message})`);
     }
   }
