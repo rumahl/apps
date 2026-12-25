@@ -229,12 +229,6 @@
           "tag": "{major}.{minor}"
         }
       },
-      "allowMajor": false,
-      "lines": [
-        "17",
-        "18",
-        "19"
-      ],
       "securityRepository": "postgres/postgres"
     },
     "service.valkey": {
@@ -263,12 +257,6 @@
           "tag": "{version}"
         }
       },
-      "allowMajor": false,
-      "lines": [
-        "7",
-        "8",
-        "9"
-      ],
       "securityRepository": "mongodb/mongo"
     },
     "service.mariadb": {
@@ -283,13 +271,6 @@
           "tag": "{version}"
         }
       },
-      "allowMajor": false,
-      "lines": [
-        "10",
-        "11",
-        "12",
-        "13"
-      ],
       "securityRepository": "MariaDB/server"
     },
     "service.mysql": {
@@ -304,11 +285,6 @@
           "tag": "{version}"
         }
       },
-      "allowMajor": false,
-      "lines": [
-        "8",
-        "9"
-      ],
       "securityRepository": "mysql/mysql-server"
     },
     "service.redis": {
@@ -323,11 +299,6 @@
           "tag": "{version}"
         }
       },
-      "allowMajor": false,
-      "lines": [
-        "7",
-        "8"
-      ],
       "securityRepository": "redis/redis"
     }
   }

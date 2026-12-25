@@ -202,6 +202,15 @@ async function releaseExists(appId, version) {
   }
 }
 
+async function publishedVersions(appId) {
+  try {
+    const entries = await fs.readdir(path.join(root, "apps", appId, "releases"), {withFileTypes: true});
+    return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  } catch {
+    return [];
+  }
+}
+
 async function resolveDigest(repository, tag) {
   const cacheKey = `${repository}@${tag}`;
   if (digestCache.has(cacheKey)) return digestCache.get(cacheKey);
@@ -300,6 +309,7 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   const latestOverall = available[0];
   const currentMajor = majorVersion(currentVersion);
   const lineIds = Array.isArray(entry.lines) && entry.lines.length ? new Set(entry.lines) : null;
+  const published = await publishedVersions(appId);
   const sameMajor = entry.allowMajor === false
     ? available.filter((release) => majorVersion(release.version) === currentMajor)
     : available;
@@ -359,7 +369,30 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     }
     candidates = [latest];
   }
+  const promoteExisting = async () => {
+    if (entry.allowMajor === false || lineIds) return null;
+    const newestPublished = [currentVersion, ...published].sort((left, right) => compareVersions(left, right)).at(-1);
+    if (!newestPublished || compareVersions(newestPublished, currentVersion) <= 0) return null;
+    const notes = listing.releaseNotesByVersion && typeof listing.releaseNotesByVersion === "object"
+      ? listing.releaseNotesByVersion[newestPublished]
+      : "";
+    return {
+      appId,
+      currentVersion,
+      latestVersion: newestPublished,
+      manifest: currentManifest,
+      listing: {
+        ...listing,
+        release: newestPublished,
+        ...(releaseNotes(notes) ? {releaseNotes: releaseNotes(notes)} : {}),
+      },
+      targets: [],
+      skipped: "",
+    };
+  };
   if (candidates.length === 0) {
+    const promoted = await promoteExisting();
+    if (promoted) return promoted;
     return {
       appId,
       currentVersion,
@@ -382,6 +415,8 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     }
   }
   if (targets.length === 0) {
+    const promoted = await promoteExisting();
+    if (promoted) return promoted;
     return {
       appId,
       currentVersion,
@@ -396,7 +431,8 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
   const recommendedTargets = entry.allowMajor === false
     ? targets.filter((target) => majorVersion(target.version) === majorVersion(currentVersion))
     : targets;
-  const newestVersion = [currentVersion, ...recommendedTargets.map((target) => target.version)]
+  const existing = entry.allowMajor === false || lineIds ? [] : published;
+  const newestVersion = [currentVersion, ...existing, ...recommendedTargets.map((target) => target.version)]
     .sort((left, right) => compareVersions(left, right))
     .at(-1);
   const newest = targets.find((target) => target.version === newestVersion) ?? null;
@@ -418,10 +454,15 @@ async function planApp(appId, entry, {history = false, since = ""} = {}) {
     if (notes) releaseNotesByVersion[target.version] = notes;
     if (target.url) releaseUrls[target.version] = target.url;
   }
+  const newestNotes = newest
+    ? releaseNotes(newest.notes)
+    : (listing.releaseNotesByVersion && typeof listing.releaseNotesByVersion === "object"
+      ? releaseNotes(listing.releaseNotesByVersion[newestVersion] ?? "")
+      : "");
   const nextListing = {
     ...listing,
     release: newestVersion,
-    ...(newest && releaseNotes(newest.notes) ? {releaseNotes: releaseNotes(newest.notes)} : {}),
+    ...(newestNotes ? {releaseNotes: newestNotes} : {}),
     ...(Object.keys(releaseDates).length ? {releaseDates} : {}),
     ...(Object.keys(releaseNotesByVersion).length ? {releaseNotesByVersion} : {}),
     ...(Object.keys(releaseUrls).length ? {releaseUrls} : {}),
