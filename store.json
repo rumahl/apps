@@ -1548,6 +1548,39 @@
           "recommended": false,
           "publishedAt": "2026-11-26",
           "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/17.12.0.package.json"
+        },
+        {
+          "id": "16",
+          "label": "16",
+          "channel": "stable",
+          "version": "16.16.0",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-12-22",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/16.16.0.package.json"
+        },
+        {
+          "id": "15",
+          "label": "15",
+          "channel": "stable",
+          "version": "15.20.0",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-12-19",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/15.20.0.package.json"
+        },
+        {
+          "id": "14",
+          "label": "14",
+          "channel": "stable",
+          "version": "14.25.0",
+          "status": "active",
+          "maintained": false,
+          "recommended": false,
+          "publishedAt": "2026-11-15",
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/service.postgresql/14.25.0.package.json"
         }
       ],
       "sourceUrl": "https://www.postgresql.org/",
@@ -1577,10 +1610,10 @@
       },
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/service.postgresql/assets/icon.png",
       "screenshots": [],
-      "detailPath": "catalog/apps/service.postgresql/802421392809c57bdfce3732f7966258af5a3c8dd69704bce91766a92ce891a0.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.postgresql/802421392809c57bdfce3732f7966258af5a3c8dd69704bce91766a92ce891a0.json",
-      "detailSha256": "802421392809c57bdfce3732f7966258af5a3c8dd69704bce91766a92ce891a0",
-      "detailBytes": 5079
+      "detailPath": "catalog/apps/service.postgresql/402da367b3df950c0166ee181efb11324c60c21be3b6ee6dc74b71e9c3aaabc3.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/service.postgresql/402da367b3df950c0166ee181efb11324c60c21be3b6ee6dc74b71e9c3aaabc3.json",
+      "detailSha256": "402da367b3df950c0166ee181efb11324c60c21be3b6ee6dc74b71e9c3aaabc3",
+      "detailBytes": 7911
     },
     {
       "id": "service.redis",
@@ -2037,7 +2070,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 210,
-  "expires": "2027-01-24T19:03:00Z",
+  "catalogVersion": 211,
+  "expires": "2027-01-24T19:04:02Z",
   "trustVersion": 3
 }
