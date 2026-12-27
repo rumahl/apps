@@ -71,6 +71,13 @@ secret, and delete the old key. The GitHub App private key never signs packages;
 curated package signing uses the separate `CURATED_SIGNING_KEY` CI secret and
 offline keys described in `signing-keys.md`.
 
+GitHub blocks `pull_request_target` on public repositories by default. The
+repository Actions policy `Allow app admission pull_request_target` (id `42248`)
+allows only `.github/workflows/app-admission.yml` to use `pull_request_target`
+and `issue_comment`, so the required `App admission` check can run for pull
+requests without opening that trigger to other workflows. Recreate this policy
+if the repository is recreated or the policy is removed.
+
 ## Verify
 
 After the first run, the bot's identity is visible in three places:
