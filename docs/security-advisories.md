@@ -36,6 +36,30 @@ Two extra guards keep imprecise upstream data from creating false findings:
   line" raises the lower bound and "8.0.x and 8.1.x lines are not affected"
   excludes those lines.
 
+## Store-bot interface
+
+The updater does not need direct SQLite access. Security Scanner Plus exposes
+an authenticated JSON endpoint on the store host:
+
+```http
+GET http://127.0.0.1:3100/api/store/security-advisories
+Authorization: Bearer <RUMAHL_SSP_TOKEN>
+```
+
+The response is keyed by GitHub repository (`owner/repo`) and contains the
+highest open finding with a known fix per repository. The updater maps
+`upstream.json` (`source.repository` or `securityRepository`) to the
+app id. Configure the bot with:
+
+```text
+RUMAHL_SSP_URL=http://127.0.0.1:3100/api/store/security-advisories
+RUMAHL_SSP_TOKEN=<token from SSP settings or STORE_BOT_API_TOKEN>
+# optional: RUMAHL_SSP_MIN_SEVERITY=high
+```
+
+When `RUMAHL_SSP_URL` is unset, the updater still accepts the legacy local
+JSON file at `RUMAHL_SECURITY_FEED`.
+
 ## Automatic runs
 
 - **Every release:** the `Upstream release` workflow refreshes the app's

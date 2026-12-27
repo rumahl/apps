@@ -70,6 +70,9 @@ const dispatchToken = process.env.RUMAHL_DISPATCH_TOKEN || "";
 const githubToken = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || dispatchToken;
 const dispatchRepository = process.env.RUMAHL_DISPATCH_REPOSITORY || "rumahl/apps";
 const securityFeedPath = process.env.RUMAHL_SECURITY_FEED || "/var/lib/rumahl/security-advisories.json";
+const sspUrl = (process.env.RUMAHL_SSP_URL || process.env.SSP_API_URL || "").replace(/\/$/, "");
+const sspToken = process.env.RUMAHL_SSP_TOKEN || process.env.SSP_API_TOKEN || "";
+const sspMinSeverity = (process.env.RUMAHL_SSP_MIN_SEVERITY || "").trim().toLowerCase();
 const appKeyPath = process.env.RUMAHL_APP_SIGNING_KEY || "";
 const appKeyId = process.env.RUMAHL_APP_SIGNING_KEY_ID || "rumahl-curated-2026-1";
 const catalogKeyPath = process.env.RUMAHL_CATALOG_SIGNING_KEY || "";
@@ -497,29 +500,102 @@ async function applyPlan(plan, appKey) {
   return written;
 }
 
+function normalizeSecurityEntry(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const advisory = typeof raw.advisory === "string" ? raw.advisory.trim().slice(0, 128) : "";
+  const severity = typeof raw.severity === "string" ? raw.severity.trim().toLowerCase() : "";
+  const summary = typeof raw.summary === "string" ? raw.summary.trim().slice(0, 500) : "";
+  if (!advisory && !severity && !summary) return null;
+  return {
+    ...(advisory ? {advisory} : {}),
+    ...(["critical", "high", "medium", "low"].includes(severity) ? {severity} : {}),
+    ...(summary ? {summary} : {}),
+  };
+}
+
+function securityRepositories(entry) {
+  const repositories = new Set();
+  if (typeof entry?.securityRepository === "string" && entry.securityRepository.trim()) {
+    repositories.add(entry.securityRepository.trim().toLowerCase());
+  }
+  if (entry?.source?.type === "github-release" && typeof entry.source.repository === "string" && entry.source.repository.trim()) {
+    repositories.add(entry.source.repository.trim().toLowerCase());
+  }
+  return [...repositories];
+}
+
 /**
- * Reads the optional local vulnerability feed. The feed is written on the
- * update host, never in this repository:
- *   { "<app id>": { "advisory", "severity", "summary" } }
+ * Reads the native Security Scanner Plus store-bot interface:
+ *   GET <RUMAHL_SSP_URL>
+ *   Authorization: Bearer <RUMAHL_SSP_TOKEN>
+ * The endpoint returns advisories keyed by GitHub repository. The upstream
+ * mapping translates them back to app ids.
  */
-async function readSecurityFeed() {
+async function fetchSspFeed(config) {
+  const url = new URL(sspUrl);
+  if (sspMinSeverity) url.searchParams.set("minSeverity", sspMinSeverity);
+  const headers = {accept: "application/json", "user-agent": "rumahl-apps-auto-update"};
+  if (sspToken) headers.authorization = `Bearer ${sspToken}`;
+  let last = "";
+  let data = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      const response = await fetch(url, {headers, signal: AbortSignal.timeout(20_000)});
+      if (response.ok) {
+        data = await response.json();
+        break;
+      }
+      last = `HTTP ${response.status}`;
+      if (response.status !== 403 && response.status !== 429 && response.status < 500) break;
+    } catch (error) {
+      last = error.message;
+    }
+    if (attempt < 3) await sleep(attempt * 2_000);
+  }
+  if (!data) throw new UpstreamError(`${url.origin}${url.pathname} returned ${last || "an invalid response"}`);
+  const source =
+    data && typeof data === "object" && !Array.isArray(data) && data.advisories && typeof data.advisories === "object"
+      ? data.advisories
+      : data;
+  if (!source || typeof source !== "object" || Array.isArray(source)) return {};
+
+  const byKey = new Map();
+  for (const [key, raw] of Object.entries(source)) {
+    const entry = normalizeSecurityEntry(raw);
+    if (entry) byKey.set(key.trim().toLowerCase(), entry);
+  }
+  const feed = {};
+  for (const [appId, entry] of Object.entries(config.apps ?? {})) {
+    if (!entry || typeof entry !== "object" || entry.enabled === false) continue;
+    const match =
+      byKey.get(appId.toLowerCase()) ??
+      securityRepositories(entry).map((repository) => byKey.get(repository)).find(Boolean);
+    if (match) feed[appId] = match;
+  }
+  return feed;
+}
+
+/**
+ * Reads the security feed from SSP's native interface. Without RUMAHL_SSP_URL
+ * the legacy local file is used as a compatibility fallback.
+ */
+async function readSecurityFeed(config) {
+  if (sspUrl) {
+    try {
+      return await fetchSspFeed(config);
+    } catch (error) {
+      console.warn(`SSP security feed ignored: ${error.message}`);
+      return {};
+    }
+  }
   try {
     const data = JSON.parse(await fs.readFile(securityFeedPath, "utf8"));
     if (!data || typeof data !== "object" || Array.isArray(data)) return {};
     const feed = {};
     for (const [appId, raw] of Object.entries(data)) {
-      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/.test(appId) || !raw || typeof raw !== "object" || Array.isArray(raw)) {
-        continue;
-      }
-      const advisory = typeof raw.advisory === "string" ? raw.advisory.trim().slice(0, 128) : "";
-      const severity = typeof raw.severity === "string" ? raw.severity.trim().toLowerCase() : "";
-      const summary = typeof raw.summary === "string" ? raw.summary.trim().slice(0, 500) : "";
-      if (!advisory && !severity && !summary) continue;
-      feed[appId] = {
-        ...(advisory ? {advisory} : {}),
-        ...(["critical", "high", "medium", "low"].includes(severity) ? {severity} : {}),
-        ...(summary ? {summary} : {}),
-      };
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$/.test(appId)) continue;
+      const entry = normalizeSecurityEntry(raw);
+      if (entry) feed[appId] = entry;
     }
     return feed;
   } catch (error) {
@@ -746,7 +822,7 @@ async function main() {
     console.error(`${rejected.length} update(s) blocked by compatibility checks; see compatibility-report.json.`);
   }
   if (dispatch) {
-    const security = await readSecurityFeed();
+    const security = await readSecurityFeed(config);
     for (const plan of accepted) {
       await dispatchUpdate(plan, {security: security[plan.appId] ?? null});
     }
