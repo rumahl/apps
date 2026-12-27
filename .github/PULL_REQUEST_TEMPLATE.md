@@ -21,6 +21,15 @@ Closes #
 - [ ] Icons and screenshots are real and use a supported image format.
 - [ ] The publisher owns the package and can be reached for security reports.
 
+## Reviewer checklist for a new app
+
+- [ ] The listing copy, icon, screenshots and categories are accurate.
+- [ ] The runtime, HTTP port, volumes, environment and permissions are appropriate.
+- [ ] I installed the app on rumahl OS and tested launch, the main flow and uninstall.
+- [ ] I tested the permission surface and that no unexpected host access is used.
+- [ ] I checked the upstream developer, license and security contact.
+- [ ] I commented `/approve-new-app <head-sha>` on the pull request after testing; the bot never merges.
+
 ## Theme checklist
 
 - [ ] `theme.json` is self-contained and has no remote URLs or network calls.

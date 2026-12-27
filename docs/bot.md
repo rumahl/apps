@@ -14,7 +14,7 @@ summary, so nothing breaks on a fork.
 | Workflow | Bot actions |
 | --- | --- |
 | `catalog.yml` | commits `store.json`, `packages/` and `theme-packages/` |
-| `submission.yml` | branch, commit, pull request and issue report |
+| `submission.yml` | branch, commit, pull request, issue report and new-app onboarding |
 | `repository-updater.yml` | imported release commit and review pull request |
 | `bot.yml` | sticky validation report and labels |
 | `merge-command.yml` | `/bot merge`, `/bot help`, auto-merge |
@@ -67,8 +67,9 @@ workflow uses the same `login`/`email`/`token` outputs.
    permission is enough.
 
 The private key is a credential. Rotate it in the App settings, update the
-secret, and delete the old key. It never signs packages; package signing stays
-offline and separate (`signing-keys.md`).
+secret, and delete the old key. The GitHub App private key never signs packages;
+curated package signing uses the separate `CURATED_SIGNING_KEY` CI secret and
+offline keys described in `signing-keys.md`.
 
 ## Verify
 
@@ -89,6 +90,10 @@ old fake identities.
   effective repository permission; a bot comment cannot approve itself.
 - Publisher keys, the trust store, the validator and workflow changes still
   need a human `security-approved` label.
+- New app pull requests additionally need the required `App admission` check: a
+  collaborator installs and tests the app in rumahl OS and comments
+  `/approve-new-app <head-sha>` for the exact commit. The bot never merges or
+  releases a new app without that human approval.
 - An installation token lives for one hour and only covers the installed
   repositories. It cannot read organization membership, so developer
   verification stays a maintainer CLI step (`developer-verification.md`).

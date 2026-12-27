@@ -12,7 +12,7 @@ import {promises as fs} from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import {readJson} from "./lib/util.mjs";
-import {parseIssueForm, submissionComment, submissionPlan} from "./submission.mjs";
+import {parseIssueForm, resolveAppId, submissionComment, submissionPlan} from "./submission.mjs";
 
 const root = process.cwd();
 
@@ -47,7 +47,8 @@ async function main() {
   const config = await readJson(path.join(root, "store.config.json"));
   const trust = await readJson(path.join(root, "trust", "trust-store.json"));
   const fields = parseIssueForm(body, kind);
-  const versions = await existingVersions(kind, String(fields.appId ?? "").trim());
+  const appId = kind === "app" ? resolveAppId(fields, config) : String(fields.appId ?? "").trim();
+  const versions = await existingVersions(kind, appId);
   const plan = submissionPlan({kind, body, config, trust, existingVersions: versions});
   const comment = submissionComment(plan);
 

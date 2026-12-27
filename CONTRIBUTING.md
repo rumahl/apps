@@ -8,22 +8,32 @@ request when the app is already configured; see
 
 ## Before you open a pull request
 
-- Open an **App submission** or **Theme submission** issue. The submission bot
-  validates it, posts a report with a maintainer checklist, and for a listed app
-  opens the import pull request.
+- Open an **App submission** or **Theme submission** issue. For a new container
+  app, provide the public GitHub repository and check the confirmations; the
+  bot resolves the release and image, fills the listing/manifest/assets, signs
+  the first package, adds `upstream.json` and opens a pull request. Optional
+  hints (image, app id, name, version, summary, description, categories, test
+  notes) override detection. Use `templates/app/` for a manual web/native
+  listing. The bot never merges a new app.
+- New app pull requests need the `App admission` check: a collaborator installs
+  and tests the app in rumahl OS and comments `/approve-new-app <head-sha>` for
+  the exact current commit before merging.
 - Use a stable reverse-DNS app ID derived from the project's own domain, for
   example `io.home-assistant.app`, `org.jellyfin.server` or `net.pi-hole.server`.
-  Do not use a generic `app.*` prefix. Optionally provide the developer's GitHub
+  Do not use a generic `app.*` prefix. When left empty the bot derives
+  `io.github.<owner>.<repo>`. Optionally provide the developer's GitHub
   account and organization; a maintainer verifies membership with the CLI and
   annotates the listing. Curated apps use the store as the signing
   publisher (`publisherId: com.rumahl`); the upstream project is the display
-  name and `submittedBy` is the maintainer.
-- Curated packages are signed after review with the store key (or the curated
-  CI key for an unsigned archive). You do not need a signing key for the
-  official store. Unsigned releases are allowed; the catalog marks them and
-  the device requires explicit consent to install. Independent publisher
-  keys (the future verified-publisher tier and community stores) are described
-  in [docs/signing-keys.md](docs/signing-keys.md).
+  name and `submittedBy` is the issue author.
+- Curated packages are signed with the store key in CI while the onboarding or
+  import workflow prepares the pull request. You do not need a signing key for
+  the official store. The package is not published until a maintainer reviews,
+  tests and approves the pull request and merges it. Unsigned releases are
+  allowed; the catalog marks them and the device requires explicit consent to
+  install. Independent publisher keys (the future verified-publisher tier and
+  community stores) are described in
+  [docs/signing-keys.md](docs/signing-keys.md).
 - **Upcoming releases are curated, not submitted.** Only a maintainer adds a
   showcase entry, and only for a larger established project or a known,
   verified developer. Each entry needs `curatedBy: "rumahl"` and either an
@@ -76,18 +86,23 @@ A maintainer checks:
 - that the package can be installed in rumahl OS;
 - that a removal or revocation is possible without breaking installed users.
 
-The `Validate submissions` workflow must pass before merge, and a maintainer
-approves the pull request. A passing workflow does not mean the app is
+The `Validate submissions` workflow must pass before merge, a maintainer
+approves the pull request, and a new app additionally needs `App admission`
+after testing in rumahl OS. A passing workflow does not mean the app is
 certified, reviewed for safety, or supported by rumahl.
 
 ## Updates
 
-Once an app is listed and its repository is in `store.config.json`, a published
-signed release updates the catalog automatically: the app repository dispatches
-`app-release`, `Repository updater` imports the signed asset, verifies every
-digest, and the catalog regenerates. No pull request is needed for that path.
+Once an app is listed, later stable upstream releases publish automatically.
+Onboarded apps use their `upstream.json` entry: the external update bot
+dispatches `upstream-release`, the workflow resolves the image digest, runs the
+compatibility gate, signs the package and catalog and pushes the release. Apps
+configured in `store.config.json` with a signed `release.tar.gz` can instead
+dispatch `app-release`; `Repository updater` imports the fixed asset, verifies
+every digest and updates the listing. No pull request is needed for either
+automatic release path.
 
-For a third-party app without the dispatch workflow:
+For a third-party app with a signed release archive on the issue route:
 
 - open an **App submission** issue with the new version; the Submission import
   workflow opens the import pull request, which a maintainer merges, or

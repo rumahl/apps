@@ -3,11 +3,13 @@ name: Submission import
 # Primary handler for App and Theme submission issues.
 #
 # The issue is untrusted input. The plan is computed by scripts/submission.mjs.
-# Apps: a known, trusted app is imported from the repository configured in
-# store.config.json; the normal importer and validator check the signature and
-# every digest. Themes: the bot validates the request and reports the package
-# layout for the pull request. Every issue gets a report with a maintainer
-# approval checklist; the bot never merges.
+# New container apps: scripts/onboard-app.mjs resolves the release/image,
+# scaffolds the listing and signed first package, adds upstream.json and opens a
+# pull request for testing and approval. Known apps: imported from the
+# repository configured in store.config.json; the importer, validator and
+# App admission check protect the release. Themes: validated and reported with
+# the package layout for a pull request. Every issue gets a report with a
+# maintainer approval checklist; the bot never merges.
 on:
   issues:
     types: [opened, edited]
@@ -100,6 +102,70 @@ jobs:
           git commit -m "feat(apps): add ${{ steps.plan.outputs.app }} ${{ steps.plan.outputs.version }}"
           git push --force origin "$branch"
 
+      - name: Prepare the new app automatically
+        id: prepare
+        if: steps.plan.outputs.action == 'onboard'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          CURATED_SIGNING_KEY: ${{ secrets.CURATED_SIGNING_KEY }}
+          CURATED_KEY_ID: rumahl-curated-2026-1
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="${{ steps.plan.outputs.branch }}"
+          git checkout -B "$branch"
+          node scripts/onboard-app.mjs
+          node scripts/validate.mjs | tee validation.log
+          git add apps upstream.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit -s -m "feat(apps): prepare new app from submission #${{ github.event.issue.number }}"
+          git push --force origin "$branch"
+
+      - name: Open the onboarding pull request
+        if: steps.plan.outputs.action == 'onboard' && steps.prepare.outcome == 'success'
+        id: pull-onboard
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token || secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ steps.plan.outputs.branch }}
+          APP: ${{ steps.prepare.outputs.app || steps.plan.outputs.app }}
+          VERSION: ${{ steps.prepare.outputs.version }}
+          ISSUE: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="$(gh pr list --head "$BRANCH" --json url --jq '.[0].url // empty')"
+          {
+            echo "Automated app onboarding for #$ISSUE."
+            echo
+            echo "The submission bot resolved the release and image, generated the listing, icon, manifest, signed first release and automatic update entry, and ran the validator."
+            echo
+            if [ -f onboard.md ]; then
+              sed '1{/^<!-- rumahl-onboard-bot -->$/d;}' onboard.md
+              echo
+            fi
+            echo "### Reviewer checklist"
+            echo
+            echo "- [ ] I installed the app on rumahl OS and tested launch, the main flow, permissions and uninstall."
+            echo "- [ ] The HTTP port, volumes, environment and permission surface are appropriate."
+            echo "- [ ] The listing copy, icon, screenshots, categories and developer are accurate."
+            echo "- [ ] I commented \`/approve-new-app <head-sha>\` after testing and approval."
+            echo
+            echo "A maintainer must install and test the app and comment \`/approve-new-app <head-sha>\` on this pull request before it can merge. The bot never merges."
+          } > "$RUNNER_TEMP/pull.md"
+          if [ -z "$url" ]; then
+            url="$(gh pr create --base main --head "$BRANCH" \
+              --title "feat(apps): add $APP $VERSION" \
+              --body-file "$RUNNER_TEMP/pull.md")"
+          else
+            gh pr edit "$url" --body-file "$RUNNER_TEMP/pull.md" >/dev/null
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
       - name: Open the import pull request
         if: steps.plan.outputs.action == 'import' && steps.import.outcome == 'success'
         id: pull
@@ -136,15 +202,17 @@ jobs:
       - name: Report on the issue
         uses: actions/github-script@v7
         env:
-          PULL_URL: ${{ steps.pull.outputs.url }}
+          PULL_URL: ${{ steps.pull.outputs.url || steps.pull-onboard.outputs.url }}
           IMPORT_OUTCOME: ${{ steps.import.outcome }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
           ACTION: ${{ steps.plan.outputs.action }}
         with:
           script: |
             const fs = require("node:fs");
             const marker = "<!-- rumahl-submission-bot -->";
             let comment = fs.readFileSync("comment.md", "utf8").trim();
-            if (process.env.ACTION === "import" && process.env.IMPORT_OUTCOME !== "success") {
+            const action = process.env.ACTION;
+            if (action === "import" && process.env.IMPORT_OUTCOME !== "success") {
               comment = [
                 marker,
                 "The signed release could not be imported.",
@@ -153,11 +221,27 @@ jobs:
                 "`release.tar.gz` asset, that the tag matches the version, and that the",
                 "signature and digests validate. The workflow log has the exact error.",
               ].join("\n");
-            } else if (process.env.PULL_URL) {
-              comment = comment.replace(
-                "The import pull request is being prepared.",
-                `The review happens in ${process.env.PULL_URL}.`,
-              );
+            } else if (action === "onboard" && process.env.PREPARE_OUTCOME !== "success") {
+              let detail = fs.existsSync("onboard-error.md") ? fs.readFileSync("onboard-error.md", "utf8").trim() : "";
+              if (!detail && fs.existsSync("validation.log")) {
+                const tail = fs.readFileSync("validation.log", "utf8").trim().split("\n").slice(-40).join("\n");
+                if (tail) detail = `### Validation failed\n\n\`\`\`text\n${tail}\n\`\`\``;
+              }
+              comment = [
+                marker,
+                detail || "The new app could not be prepared automatically.",
+                "",
+                "Update this issue with the requested details; the checks run again on every edit.",
+              ].join("\n");
+            } else {
+              if (process.env.PULL_URL) {
+                comment = comment
+                  .replace("The import pull request is being prepared.", `The review happens in ${process.env.PULL_URL}.`)
+                  .replace("The app is being prepared automatically in a pull request.", `The review happens in ${process.env.PULL_URL}.`);
+              }
+              if (action === "onboard" && fs.existsSync("onboard.md")) {
+                comment += "\n\n" + fs.readFileSync("onboard.md", "utf8").trim();
+              }
             }
             const {owner, repo} = context.repo;
             const issue_number = context.issue.number;
@@ -174,11 +258,18 @@ jobs:
         env:
           ACTION: ${{ steps.plan.outputs.action }}
           IMPORT_OUTCOME: ${{ steps.import.outcome }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
         with:
           script: |
-            const state = process.env.ACTION === "import" && process.env.IMPORT_OUTCOME !== "success"
+            const failed = (process.env.ACTION === "import" && process.env.IMPORT_OUTCOME !== "success")
+              || (process.env.ACTION === "onboard" && process.env.PREPARE_OUTCOME !== "success");
+            const state = failed
               ? "blocked"
-              : process.env.ACTION;
+              : process.env.ACTION === "import"
+                ? "imported"
+                : process.env.ACTION === "onboard"
+                  ? "review"
+                  : process.env.ACTION;
             const name = `submission:${state}`;
             const {owner, repo} = context.repo;
             try {

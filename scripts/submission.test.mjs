@@ -5,6 +5,7 @@ import {
   normalizeRepository,
   parseCategories,
   parseIssueForm,
+  resolveAppId,
   submissionComment,
   submissionPlan,
 } from "./submission.mjs";
@@ -64,8 +65,41 @@ test("a known app is imported and signed by the curated publisher", () => {
   assert.match(comment, /com\.rumahl/);
 });
 
-test("a new app needs a reviewed listing instead of an import", () => {
+test("a new app is prepared automatically instead of imported", () => {
   const plan = submissionPlan({body: body({"App ID": "com.example.notes", "Source or package URL": "https://github.com/example/notes"}), config, trust});
+  assert.equal(plan.action, "onboard");
+  assert.match(submissionComment(plan), /ready for automated preparation/);
+  assert.match(submissionComment(plan), /\/approve-new-app/);
+});
+
+test("the minimal form needs only a repository and confirmations", () => {
+  const minimal = [
+    "### GitHub repository\n\nhttps://github.com/example/notes",
+    "### Confirmations\n\n- [x] I own or maintain this package and can respond to security reports.\n- [x] I have the right to distribute this package and it contains no private keys, credentials or user data.\n- [x] I understand a maintainer reviews and tests the app before it can appear in the store.",
+  ].join("\n\n");
+  const plan = submissionPlan({body: minimal, config, trust});
+  assert.equal(plan.action, "onboard");
+  assert.equal(plan.appId, "io.github.example.notes");
+  assert.equal(plan.version, "");
+  assert.equal(plan.branch, "submission/io.github.example.notes-new");
+  assert.equal(plan.errors.length, 0);
+});
+
+test("configured repositories keep their app id and listed apps cannot be onboarded twice", () => {
+  const fields = {"repository": "https://github.com/rumahl/app-pihole"};
+  assert.equal(resolveAppId(fields, config), "net.pi-hole.server");
+  const duplicate = submissionPlan({
+    body: "### GitHub repository\n\nhttps://github.com/example/mealie\n\n### Confirmations\n\n- [x] one\n- [x] two\n- [x] three",
+    config,
+    trust,
+    existingVersions: ["1.0.0"],
+  });
+  assert.equal(duplicate.action, "blocked");
+  assert.ok(duplicate.errors.some((error) => error.includes("already listed")));
+});
+
+test("web and native app submissions fall back to a manual listing", () => {
+  const plan = submissionPlan({body: body({"App ID": "com.example.notes", "Source or package URL": "https://github.com/example/notes", Runtime: "Web"}), config, trust});
   assert.equal(plan.action, "needs-listing");
   assert.match(submissionComment(plan), /needs a reviewed listing/);
 });
@@ -154,13 +188,13 @@ test("app reports include the checks and the approval checklist", () => {
   assert.match(comment, /Install, launch and uninstall the package/);
 });
 
-test("a new app needs a listing and is signed by the store after review", () => {
+test("a new app is signed by the store after review", () => {
   const plan = submissionPlan({
     body: body({"App ID": "com.example.notes", "Developer": "Example", "Source or package URL": "https://github.com/example/notes"}),
     config,
     trust,
   });
-  assert.equal(plan.action, "needs-listing");
+  assert.equal(plan.action, "onboard");
   const comment = submissionComment(plan);
   assert.match(comment, /signs the curated package as `com\.rumahl`/);
   assert.match(comment, /no submitter key is needed/);

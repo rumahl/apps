@@ -1,12 +1,14 @@
 name: App admission
 
 # Runs trusted workflow code from the base branch, never from a PR checkout.
-# Once tested, require the App admission commit status on main. Keep the existing
-# release and catalog bot publishing paths out of this PR-only policy.
+# The App admission commit status is a required check on main. A new app needs
+# a collaborator to install and test it in rumahl OS and explicitly approve the
+# exact head commit with `/approve-new-app <sha>`. Keep the existing release and
+# catalog bot publishing paths out of this PR-only policy.
 on:
   pull_request_target:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, edited]
+    types: [opened, reopened, synchronize, ready_for_review]
   issue_comment:
     types: [created]
 
@@ -17,7 +19,7 @@ permissions:
 
 concurrency:
   group: app-admission-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
-  queue: max
+  cancel-in-progress: false
 
 jobs:
   admission:
@@ -44,7 +46,7 @@ jobs:
               const {data} = await github.rest.repos.getCollaboratorPermissionLevel({
                 owner, repo, username: event.comment.user.login,
               });
-              if (!["admin", "maintain"].includes(data.permission) && data.role_name !== "maintain") return;
+              if (!["admin", "maintain", "write"].includes(data.permission) && !["maintain", "write"].includes(data.role_name)) return;
               approved = true;
             } else if (event.pull_request.head.sha !== pr.head.sha) {
               return;
@@ -81,8 +83,8 @@ jobs:
                 await publish("success", "New apps approved by a maintainer for this commit");
               } else {
                 const instructions = "/approve-new-app " + pr.head.sha;
-                core.notice("New app IDs: " + newApps.join(", ") + ". After review, a maintainer comments: " + instructions);
-                await publish("failure", "New app: maintainer must approve the exact commit");
+                core.notice("New app IDs: " + newApps.join(", ") + ". Install and test the app in rumahl OS, then comment: " + instructions);
+                await publish("failure", "New app: test it in rumahl OS, then comment /approve-new-app <sha>");
               }
             } catch (error) {
               await publish("error", "App admission could not be verified");

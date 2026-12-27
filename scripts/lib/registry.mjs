@@ -107,8 +107,9 @@ async function fetchManifest(registry, repository, reference, token) {
   } catch {
     throw new RegistryError(`${registry}/${repository} returned an invalid manifest`);
   }
+  const headerDigest = response.headers.get("docker-content-digest") || "";
   const value = {
-    digest: response.headers.get("docker-content-digest") || reference,
+    digest: /^sha256:[0-9a-f]{64}$/.test(headerDigest) ? headerDigest : digestBytes(bytes),
     mediaType: document.mediaType || response.headers.get("content-type") || "",
     document,
   };
@@ -136,6 +137,17 @@ async function fetchConfig(registry, repository, digest, token) {
   }
   blobCache.set(key, config);
   return config;
+}
+
+/** Resolves a tag to the immutable manifest digest in a supported registry. */
+export async function resolveTagDigest(repository, tag) {
+  const parsed = parseImageRepository(repository);
+  const token = await registryToken(parsed.registry, parsed.repository);
+  const manifest = await fetchManifest(parsed.registry, parsed.repository, tag, token);
+  if (!/^sha256:[0-9a-f]{64}$/.test(manifest.digest)) {
+    throw new RegistryError(`${repository}:${tag} has no immutable digest`);
+  }
+  return manifest.digest;
 }
 
 /** Splits `repository@sha256:…` into registry, repository and digest. */

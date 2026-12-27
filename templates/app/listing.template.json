@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.owner.app",
+  "title": "Example App",
+  "summary": "One sentence for the store listing.",
+  "description": "A short plain-text description for the store page.",
+  "publisher": "rumahl",
+  "publisherId": "com.rumahl",
+  "release": "1.0.0",
+  "categories": ["Utilities"],
+  "icon": "assets/icon.png",
+  "screenshots": [],
+  "featured": false,
+  "permissions": [],
+  "source": "https://github.com/owner/app",
+  "releaseNotes": "",
+  "submittedBy": "owner",
+  "developer": "Example Developer",
+  "license": "MIT"
+}

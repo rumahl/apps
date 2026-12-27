@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "publisherId": "com.rumahl",
+  "app": {
+    "appId": "io.github.owner.app",
+    "version": "1.0.0",
+    "displayName": "Example App",
+    "runtime": {
+      "kind": "container",
+      "services": [
+        {
+          "id": "main",
+          "image": "ghcr.io/owner/app@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "environment": [
+            { "name": "TZ", "value": "UTC" }
+          ],
+          "volumes": [
+            { "name": "data", "path": "/data" }
+          ],
+          "user": "image",
+          "readOnlyRootfs": false
+        }
+      ],
+      "entrypoints": [
+        {
+          "id": "main",
+          "kind": "endpoint",
+          "service": "main",
+          "endpoint": "web",
+          "protocol": "http",
+          "port": 8080,
+          "path": "/",
+          "health": "/"
+        }
+      ]
+    },
+    "lifecycle": "always-on",
+    "permissions": [
+      {
+        "id": "com.rumahl.os.network",
+        "scope": "user-selected",
+        "required": true,
+        "reason": "Connect to the services and devices this app manages."
+      }
+    ]
+  },
+  "files": []
+}
