@@ -28,6 +28,18 @@ workflows fall back to `github-actions[bot]` and warn.
 - **Validate submissions** (`pull_request`, read-only) runs the full validator,
   keeps `store.json`, `packages/` and `theme-packages/` out of pull requests and
   writes the output to the job summary.
+- **Submission import** (`issues`) turns the minimal **App submission** form
+  into a prepared pull request. For a new container app it resolves the latest
+  stable release and container image, inspects the OCI config, fills the listing
+  and manifest, adds a signed first package and an `upstream.json` entry, runs
+  the validator and reports every choice and warning on the issue. The
+  submitter only provides the GitHub repository and rights confirmations;
+  optional hints override the detected metadata. The bot never merges.
+- **App admission** (`pull_request_target` / `issue_comment`) sets the required
+  `App admission` commit status. New app ids start blocked until a collaborator
+  installs and tests the app in rumahl OS and comments
+  `/approve-new-app <head-sha>` for the exact current commit. A new commit resets
+  the approval. Existing app updates and theme PRs pass automatically.
 - **Store bot** (`workflow_run`, after validation) posts one sticky report
   comment, adds `app`, `theme`, `trust-review`, `generated-files`,
   `validation-passed` or `validation-failed`, and links the validation run. It
@@ -211,16 +223,30 @@ with `app`, `version` and optionally `repository`.
 
 ## Submit an app or theme
 
-1. Open an issue using the **App submission** or **Theme submission** form.
-2. A maintainer reviews the request and asks for the signed package files, or
-   you open a pull request directly.
-3. Open a pull request that adds the listing, release directory, assets, and,
-   for a new publisher, the public key in `trust/trust-store.json`.
-4. The `Validate submissions` workflow runs the local validator. A pull request
-   is mergeable only when every signature, digest, path, and catalog field is
-   valid.
+1. Open an issue using the **App submission** or **Theme submission** form. For
+   an app, the only required input is the public GitHub repository plus the
+   ownership/rights/review confirmations; image, app id, name, version, summary,
+   description, categories and test notes are optional hints.
+2. The submission bot prepares a new container app automatically: it resolves
+   the latest stable release and container image, inspects ports and volumes,
+   searches the repository for an icon/screenshots and README text, writes
+   `listing.json`, `manifest.template.json`, assets and a signed first package,
+   adds `upstream.json` for future releases, validates everything and opens a
+   pull request. The issue report lists the detected values, warnings and test
+   checklist. Web/native apps and custom layouts can use `templates/app/` and a
+   manual pull request instead.
+3. A maintainer/collaborator installs the app in rumahl OS, tests launch, the
+   main flow, permissions and uninstall, and comments
+   `/approve-new-app <head-sha>` on the pull request. That sets the required
+   `App admission` status for the exact current commit. The bot never merges or
+   releases a new app automatically.
+4. The `Validate submissions` workflow runs the local validator and the
+   `Lint` workflow runs the tests. A pull request is mergeable only when every
+   signature, digest, path, catalog field, required check and approval is valid.
 5. After merge, the `Regenerate catalog` workflow rebuilds `store.json`,
-   `packages/`, and `theme-packages/` and commits the generated output.
+   `catalog/`, `packages/`, and `theme-packages/` and commits the generated
+   output. Later upstream releases publish automatically; see
+   [`docs/submission-workflow.md`](docs/submission-workflow.md).
 
 Use an issue for removal, revocation, ownership changes, or reports. A pull
 request is the reviewable change; an issue is the request and discussion.

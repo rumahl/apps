@@ -53,7 +53,7 @@ jobs:
                 await reply([
                   "### Store bot",
                   "",
-                  "- `/bot merge` — enable auto-merge after `Validate submissions` passed and `security-approved` is present when required.",
+                  "- `/bot merge` — enable auto-merge after `Validate submissions` passed; new apps additionally need `App admission` and tooling changes need `security-approved`.",
                   "- `/bot help` — show this message.",
                   "",
                   "The bot never approves key material or tooling changes and never merges without the required checks.",
@@ -135,7 +135,7 @@ jobs:
               await github.rest.reactions.createForIssueComment({
                 owner, repo, comment_id: comment.id, content: "+1"
               }).catch(() => {});
-              await reply("Auto-merge is enabled. The pull request merges as soon as every required check passes.");
+              await reply("Auto-merge is enabled. The pull request merges as soon as every required check passes (including `App admission` for a new app).");
             } catch (error) {
               await reply(`Auto-merge could not be enabled: ${String(error.message ?? error).slice(0, 500)}. A maintainer can merge manually, or enable auto-merge in the repository settings.`);
             }

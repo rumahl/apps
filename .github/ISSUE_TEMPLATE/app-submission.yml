@@ -1,86 +1,79 @@
 name: App submission
-description: Request an app submission or update for the public rumahl store.
+description: Submit a new app or update. Fill in the repository and let the bot prepare the rest.
 title: "[App] "
 labels: ["submission", "app"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this issue for a new app, an update, or a removal request. A maintainer reviews it and asks for a pull request with the package source and listing.
-        rumahl signs curated packages as the publisher after review, so you do not need a signing key. Do not paste private keys or credentials.
+        **Just start with the GitHub repository.** The submission bot reads the repository, resolves the latest stable release and container image, fills in the listing and manifest, signs the first package, and opens a pull request for review.
+
+        A maintainer installs and tests the app in rumahl OS and comments `/approve-new-app <head-sha>` on the pull request before it can merge and appear in the store. Do not paste private keys, tokens or user data.
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub repository
+      description: The public repository of the app or its container build.
+      placeholder: https://github.com/owner/app
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Container image
+      description: Optional. Example ghcr.io/owner/app or docker.io/owner/app. Leave empty and the bot probes GHCR and Docker Hub for the release tag.
+      placeholder: ghcr.io/owner/app
   - type: input
     id: app-id
     attributes:
       label: App ID
-      description: The stable reverse-domain ID from the package manifest, derived from the project's own domain (for example io.home-assistant.app or org.jellyfin.server).
-      placeholder: org.example.app
-    validations:
-      required: true
-  - type: input
-    id: developer
-    attributes:
-      label: Developer
-      description: The upstream project or author shown on the listing. rumahl is the signing publisher for curated apps.
-      placeholder: Example Project
-    validations:
-      required: true
-  - type: input
-    id: developer-github
-    attributes:
-      label: Developer GitHub account (optional)
-      description: The GitHub user who maintains the upstream project. Used to verify the developer.
-      placeholder: example
-  - type: input
-    id: developer-org
-    attributes:
-      label: GitHub organization (optional)
-      description: If the developer belongs to an organization, name it here. A maintainer verifies membership with the CLI.
-      placeholder: example-org
-  - type: input
-    id: version
-    attributes:
-      label: Version
-      placeholder: 1.0.0
-    validations:
-      required: true
+      description: Optional reverse-domain ID. Leave empty to derive io.github.owner.repo.
+      placeholder: io.github.owner.app
   - type: dropdown
     id: runtime
     attributes:
       label: Runtime
+      description: Optional. The bot automatically prepares container apps; Web and Native submissions use the manual template path.
       options:
-        - Web
         - Container
+        - Web
         - Native
-    validations:
-      required: true
   - type: input
-    id: repository
+    id: name
     attributes:
-      label: Source or package URL
-      description: A public repository or a pull request that contains the package.
-      placeholder: https://github.com/example/notes
-    validations:
-      required: true
-  - type: textarea
+      label: Display name
+      description: Optional. Defaults to the repository name.
+      placeholder: Example App
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Optional. Defaults to the latest stable GitHub release; the bot needs 1.2.3-style versions.
+      placeholder: 1.2.3
+  - type: input
     id: summary
     attributes:
       label: Summary
-      description: One or two sentences for the store listing.
-    validations:
-      required: true
+      description: Optional. Defaults to the GitHub repository description.
+      placeholder: One sentence for the store listing
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Optional. Defaults to the repository README in plain text.
+      placeholder: Longer description for the store listing
   - type: input
     id: categories
     attributes:
       label: Categories
-      description: Up to six comma-separated names.
+      description: Optional comma-separated categories; the bot otherwise infers them from the repository.
       placeholder: Productivity, Utilities
   - type: textarea
     id: testing
     attributes:
       label: What should a reviewer test?
-      description: The install, the main flow, a denied permission and an uninstall.
-    validations:
-      required: true
+      description: Optional. The bot supplies a default install, launch, permission and uninstall checklist.
+      placeholder: Open the app, create an item, restart and uninstall.
   - type: checkboxes
     id: confirmations
     attributes:
@@ -90,5 +83,5 @@ body:
           required: true
         - label: I have the right to distribute this package and it contains no private keys, credentials or user data.
           required: true
-        - label: The listing does not claim certification, review or support that does not exist.
+        - label: I understand a maintainer reviews and tests the app before it can appear in the store.
           required: true

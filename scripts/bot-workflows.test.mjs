@@ -82,3 +82,32 @@ test("the comment bot answers help and unknown commands", async () => {
   assert.match(text, /Unknown command/);
   assert.match(text, /comment\.user\?\.type === "Bot"/);
 });
+
+test("new-app onboarding prepares a pull request and never merges it", async () => {
+  const submission = await workflow("submission.yml");
+  assert.match(submission, /node scripts\/onboard-app\.mjs/);
+  assert.match(submission, /node scripts\/validate\.mjs/);
+  assert.match(submission, /upstream\.json/);
+  assert.match(submission, /approve-new-app/);
+  assert.doesNotMatch(submission, /gh pr merge|--auto|auto-merge|pullRequestAutoMerge/);
+});
+
+test("new apps require remote collaborator approval for the exact commit", async () => {
+  const admission = await workflow("app-admission.yml");
+  assert.match(admission, /context: "App admission"/);
+  assert.match(admission, /command\[1\] !== pr\.head\.sha/);
+  assert.match(admission, /getCollaboratorPermissionLevel/);
+  assert.match(admission, /\["admin", "maintain", "write"\]/);
+  assert.match(admission, /publish\("failure"/);
+});
+
+test("the app submission form stays minimal", async () => {
+  const form = await fs.readFile(path.join(root, ".github", "ISSUE_TEMPLATE", "app-submission.yml"), "utf8");
+  assert.match(form, /label: GitHub repository/);
+  assert.match(form, /label: Container image/);
+  assert.match(form, /\/approve-new-app/);
+  assert.match(form, /maintainer reviews and tests the app/);
+  const required = form.match(/^\s+required: true$/gm) ?? [];
+  // One required input (repository) plus the three required confirmations.
+  assert.equal(required.length, 4);
+});
