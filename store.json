@@ -337,7 +337,7 @@
     {
       "id": "com.nousresearch.hermes.server",
       "title": "Hermes Agent",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "summary": "A self-hosted AI agent with memory and skills.",
       "description": "Hermes Agent is a self-hosted AI agent by Nous Research. It keeps memory across sessions, builds reusable skills and connects to local or hosted model providers while the workspace stays on your hardware.",
       "publisher": "rumahl",
@@ -348,23 +348,23 @@
       "publisherId": "com.rumahl",
       "signed": true,
       "submittedBy": "rumahl",
-      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.1.package.json",
+      "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.2.package.json",
       "releaseLines": [
         {
           "id": "1",
           "label": "1",
           "channel": "stable",
-          "version": "1.1.1",
+          "version": "1.1.2",
           "status": "active",
           "maintained": true,
           "recommended": true,
-          "publishedAt": "2026-12-24",
+          "publishedAt": "2026-12-28",
           "security": {
-            "advisory": "CVE-2026-140252",
-            "severity": "high",
-            "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar"
+            "advisory": "CVE-2024-24576",
+            "severity": "critical",
+            "summary": "Rust is a programming language. The Rust Security Response WG was notified that the Rust standard library prior to version 1.77.2 did not properly escape arguments when invoking batch files (with the `bat` and `cmd` extensions) on Windows using the `Command`. An attacker able to"
           },
-          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.1.package.json"
+          "packageUrl": "https://raw.githubusercontent.com/rumahl/apps/main/packages/com.nousresearch.hermes.server/1.1.2.package.json"
         },
         {
           "id": "0",
@@ -401,7 +401,7 @@
       "services": [
         {
           "id": "main",
-          "image": "docker.io/nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f"
+          "image": "docker.io/nousresearch/hermes-agent@sha256:9f8dd7b15c93167a77a9fc0b72eca822d1ff35c322f5cdd0381c3bb18ca3d312"
         }
       ],
       "iconUrl": "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/icon.png",
@@ -409,10 +409,10 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-2.png"
       ],
-      "detailPath": "catalog/apps/com.nousresearch.hermes.server/7725a32f20270204065bb295dde5cfc4f0ffd6012d1b7d29c27ace8991d3e2dc.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/7725a32f20270204065bb295dde5cfc4f0ffd6012d1b7d29c27ace8991d3e2dc.json",
-      "detailSha256": "7725a32f20270204065bb295dde5cfc4f0ffd6012d1b7d29c27ace8991d3e2dc",
-      "detailBytes": 139580
+      "detailPath": "catalog/apps/com.nousresearch.hermes.server/9c183efd8939e591f03332c47eed60d410fd3846706188891ddb4085b3b0b23b.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/9c183efd8939e591f03332c47eed60d410fd3846706188891ddb4085b3b0b23b.json",
+      "detailSha256": "9c183efd8939e591f03332c47eed60d410fd3846706188891ddb4085b3b0b23b",
+      "detailBytes": 156967
     },
     {
       "id": "com.ollama.server",
@@ -2081,7 +2081,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 230,
-  "expires": "2027-01-26T20:42:24Z",
+  "catalogVersion": 232,
+  "expires": "2027-01-27T02:46:00Z",
   "trustVersion": 3
 }
