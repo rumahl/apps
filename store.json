@@ -409,9 +409,9 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-2.png"
       ],
-      "detailPath": "catalog/apps/com.nousresearch.hermes.server/9c183efd8939e591f03332c47eed60d410fd3846706188891ddb4085b3b0b23b.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/9c183efd8939e591f03332c47eed60d410fd3846706188891ddb4085b3b0b23b.json",
-      "detailSha256": "9c183efd8939e591f03332c47eed60d410fd3846706188891ddb4085b3b0b23b",
+      "detailPath": "catalog/apps/com.nousresearch.hermes.server/0a891f8f4a8e34ec946ac2f44eb54f63f82fa44f73a97337d978b368a76a1b8c.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/0a891f8f4a8e34ec946ac2f44eb54f63f82fa44f73a97337d978b368a76a1b8c.json",
+      "detailSha256": "0a891f8f4a8e34ec946ac2f44eb54f63f82fa44f73a97337d978b368a76a1b8c",
       "detailBytes": 156967
     },
     {
@@ -2081,7 +2081,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 232,
-  "expires": "2027-01-27T02:46:00Z",
+  "catalogVersion": 234,
+  "expires": "2027-01-27T06:47:31Z",
   "trustVersion": 3
 }

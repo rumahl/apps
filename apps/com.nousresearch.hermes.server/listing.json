@@ -172,6 +172,15 @@
   },
   "securityAdvisories": [
     {
+      "id": "CVE-2024-24576",
+      "severity": "critical",
+      "summary": "Rust is a programming language. The Rust Security Response WG was notified that the Rust standard library prior to version 1.77.2 did not properly escape arguments when invoking batch files (with the `bat` and `cmd` extensions) on Windows using the `Command`. An attacker able to",
+      "introduced": "0.0.0",
+      "fixed": "1.1.2",
+      "publishedAt": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24576"
+    },
+    {
       "id": "CVE-2026-140252",
       "severity": "high",
       "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) ### Summary When node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any ar",
@@ -215,15 +224,6 @@
       ],
       "publishedAt": "2026-11-19",
       "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-p22p-9ph6-gmrh"
-    },
-    {
-      "id": "CVE-2024-24576",
-      "severity": "critical",
-      "summary": "Rust is a programming language. The Rust Security Response WG was notified that the Rust standard library prior to version 1.77.2 did not properly escape arguments when invoking batch files (with the `bat` and `cmd` extensions) on Windows using the `Command`. An attacker able to",
-      "introduced": "0.0.0",
-      "fixed": "1.1.2",
-      "publishedAt": "2026-12-28",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-24576"
     }
   ]
 }
