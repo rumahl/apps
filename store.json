@@ -809,9 +809,9 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/screenshot-1.webp",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/io.home-assistant.app/assets/screenshot-2.webp"
       ],
-      "detailPath": "catalog/apps/io.home-assistant.app/6fe1051bb7130b0b743bb963aaf93e25d030cc6bc0f7c6bceb4180cecc9c8a07.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/io.home-assistant.app/6fe1051bb7130b0b743bb963aaf93e25d030cc6bc0f7c6bceb4180cecc9c8a07.json",
-      "detailSha256": "6fe1051bb7130b0b743bb963aaf93e25d030cc6bc0f7c6bceb4180cecc9c8a07",
+      "detailPath": "catalog/apps/io.home-assistant.app/cfeffd0469e5aff1fa18d1244cf787fe7fa39c7ff2901cd518d2ba80dd729cbf.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/io.home-assistant.app/cfeffd0469e5aff1fa18d1244cf787fe7fa39c7ff2901cd518d2ba80dd729cbf.json",
+      "detailSha256": "cfeffd0469e5aff1fa18d1244cf787fe7fa39c7ff2901cd518d2ba80dd729cbf",
       "detailBytes": 130578
     },
     {
@@ -2086,7 +2086,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 238,
-  "expires": "2027-01-27T22:22:26Z",
+  "catalogVersion": 240,
+  "expires": "2027-01-27T22:34:30Z",
   "trustVersion": 3
 }

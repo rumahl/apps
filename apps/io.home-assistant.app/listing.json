@@ -110,6 +110,15 @@
   },
   "securityAdvisories": [
     {
+      "id": "CVE-2026-15308",
+      "severity": "high",
+      "summary": "The incremental HTML parser (html.parser.HTMLParser) allows for CPU denial-of-service through repeated unterminated markup declarations when processing uncontrolled data.",
+      "introduced": "0.0.0",
+      "fixed": "2026.12.4",
+      "publishedAt": "2026-12-28",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15308"
+    },
+    {
       "id": "HA-ALERT-orjson",
       "severity": "critical",
       "summary": "Update Home Assistant Core to address orjson vulnerabilities",
@@ -132,15 +141,6 @@
       ],
       "publishedAt": "2026-10-29",
       "url": "https://github.com/home-assistant/core/security/advisories/GHSA-6456-4qg9-cqpj"
-    },
-    {
-      "id": "CVE-2026-15308",
-      "severity": "high",
-      "summary": "The incremental HTML parser (html.parser.HTMLParser) allows for CPU denial-of-service through repeated unterminated markup declarations when processing uncontrolled data.",
-      "introduced": "0.0.0",
-      "fixed": "2026.12.4",
-      "publishedAt": "2026-12-28",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15308"
     }
   ],
   "securityReleases": {
