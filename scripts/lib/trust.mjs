@@ -20,7 +20,7 @@ function validAppId(value) {
 }
 
 function validKeyId(value) {
-  return typeof value === "string" && value.length > 0 && value.length <= 64 && /^[A-Za-z0-9_-]+$/.test(value);
+  return typeof value === "string" && value.length > 0 && value.length <= 64 && /^[A-Za-z0-9._-]+$/.test(value);
 }
 
 export async function loadTrustStore(file) {

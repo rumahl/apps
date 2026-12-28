@@ -1,9 +1,21 @@
-# Signing keys and key IDs
+# Signing keys and publisher registration
 
-## Curated apps (default)
+Every package in the Store is signed with Ed25519 over the exact manifest bytes.
+The Store offers two publisher paths:
 
-The official store is **curated and signed by rumahl**. For a curated app you
-do **not** create or submit a signing key:
+- **Curated apps (default):** rumahl signs the package after review as
+  `publisherId: com.rumahl`. Submitters do not create or upload a key.
+- **Verified publisher:** an independent developer or organization keeps its
+  own Ed25519 private key, registers the public key with a signed request, and
+  signs its releases. The private key never leaves the publisher.
+
+Both paths end in the same device verification: a signed manifest, SHA-256
+payload digests, an explicit publisher key in the root-signed store trust
+document, and revocation support.
+
+## Curated apps
+
+For a curated app you do **not** create or submit a signing key:
 
 - the store is the signing publisher (`publisherId: com.rumahl`),
 - the upstream project is the `publisher` display name,
@@ -28,103 +40,238 @@ Signing is optional. An unsigned release is allowed: the catalog marks it as
 unsigned, the Store shows an "Unsigned package" warning, and the device asks
 for explicit consent before installing it. OS updates stay signature-only.
 
-The rest of this page is for **independent publishers** — the future verified
-publisher tier and community stores. The official curated store does not need
-it.
+The rest of this page is for **verified publishers** and community stores.
 
-## What a key ID is
+## 1. Download `rumahl-package`
 
-A key ID is a **short, stable label you choose** for one Ed25519 key pair, for
-example `example-1`, `com.example-2026-1` or `rumahl-apps-2026-2`. It is not
-derived from the key. The public key is registered under that ID in the trust
-store, and the same ID appears in the signed package and in the submission
-form.
+`rumahl-package` is the standalone signing CLI. It is a single Linux binary per
+architecture and needs no Rust toolchain, Node.js or source checkout.
 
-You do not apply for a key ID. You create a key pair, pick the ID, and a
-maintainer adds the public key to `trust/trust-store.json`.
-
-## Create a key
+Download the binary and checksums from the
+[`rumahl-package-v0.1.0` release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0):
 
 ```sh
-node scripts/new-signing-key.mjs \
-  --key-id example-1 \
-  --publisher com.example \
-  --out ~/keys/example-1.pem
+# Linux x86_64 (use rumahl-package-linux-aarch64 on ARM64)
+curl --fail --location --output rumahl-package \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+curl --fail --location --output SHA256SUMS \
+  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+sha256sum --check SHA256SUMS --ignore-missing
+chmod +x rumahl-package
+./rumahl-package --version
 ```
 
-The script:
+Put the binary somewhere on your `PATH`, for example `~/.local/bin/rumahl-package`.
+Keep the release tag and checksum with your build record. Repository
+contributors can also build the same tool from a checkout:
 
-- refuses to overwrite an existing file;
-- writes the private key with mode `0600`;
-- prints the trust-store entry:
+```sh
+cargo build --release -p rumahl-app-packages --bin rumahl-package
+```
+
+## 2. Create your key
+
+A key ID is a short, stable label for one Ed25519 key pair, for example
+`example-2026-1` or `com.example-2026-1`. It is not derived from the key. Never
+reuse a key ID for another key.
+
+```sh
+rumahl-package keygen \
+  --key-id com.example-2026-1 \
+  --publisher com.example \
+  --keystore ~/keys/com.example-2026-1.json
+```
+
+The command refuses to overwrite an existing keystore and writes it with mode
+`0600`. Back it up securely and keep it out of the repository, CI logs and
+issues. The keystore contains the private seed; anyone with the file can sign
+packages as your publisher identity.
+
+The public key is derived from the keystore during registration and signing.
+You never copy the private key into the Store, a PR or a workflow.
+
+## 3. Create a signed publisher registration
+
+A registration request proves that you control the private key and binds it to
+your GitHub account and optional organization.
+
+```sh
+rumahl-package register \
+  --keystore ~/keys/com.example-2026-1.json \
+  --publisher com.example \
+  --github alice \
+  --github-org example-org \
+  --out ~/keys/publisher-registration.json
+```
+
+Omit `--github-org` if the publisher is a personal account. The resulting
+document is safe to share:
 
 ```json
 {
-  "keyId": "example-1",
+  "formatVersion": 1,
+  "kind": "rumahl.publisher-registration.v1",
   "publisherId": "com.example",
-  "publicKey": "…"
+  "keyId": "com.example-2026-1",
+  "publicKey": "…32-byte Ed25519 key, base64url…",
+  "githubAccount": "alice",
+  "githubOrg": "example-org",
+  "createdAt": 1800000000,
+  "proof": "…Ed25519 signature over the canonical request…"
 }
 ```
 
-`node scripts/key-info.mjs ~/keys/example-1.pem --key-id example-1 --publisher com.example`
-prints the same entry for a key you already have.
+The proof signs these exact UTF-8 lines with the publisher key:
 
-Back up the private key and keep it outside the repository and CI. `.pem` files
-are ignored, and the validator rejects private key material anywhere in the
-repository.
+```text
+rumahl.publisher-registration.v1
+publisherId=com.example
+keyId=com.example-2026-1
+publicKey=<base64url public key>
+githubAccount=alice
+githubOrg=example-org
+createdAt=1800000000
+```
 
-## Register the public key (independent publishers)
+A trailing newline is included. `githubOrg` is empty when no organization was
+provided. The registration contains no private key material and expires with
+your key revocation, not a timestamp.
 
-Add the printed entry to `trust/trust-store.json` in the pull request that adds
-your listing:
+Verify the request locally before opening a PR:
+
+```sh
+rumahl-package verify-registration --file ~/keys/publisher-registration.json
+```
+
+## 4. Open the registration pull request
+
+Add the request to this repository at:
+
+```text
+publishers/<publisherId>/<keyId>.json
+```
+
+For example `publishers/com.example/com.example-2026-1.json`.
+
+The pull request must be opened from the GitHub account named in
+`githubAccount` (or a maintainer must confirm organization membership in
+review). The automated validation checks:
+
+- the JSON schema and limits (8 KiB maximum, unknown fields rejected),
+- the publisher ID and key ID format and path match,
+- the Ed25519 proof of possession against the public key,
+- no duplicate key ID,
+- no conflict with a key already registered in `trust/trust-store.json`.
+
+Automation proves key possession and integrity only. A maintainer verifies the
+GitHub identity and organization membership, reviews the publisher request and
+keeps the trust store change reviewable. Never commit a private keystore or
+`.pem` file; the validator rejects private key names anywhere in the repository.
+
+## 5. Maintainer approval and root signing
+
+Maintainers verify the request and update both trust files:
+
+```sh
+# Check proof, path and identity; dry run by default.
+node scripts/verify-publisher-registration.mjs \
+  --file publishers/com.example/com.example-2026-1.json
+node scripts/approve-publisher.mjs \
+  --request publishers/com.example/com.example-2026-1.json --apply
+```
+
+`approve-publisher.mjs` adds the public key to `trust/trust-store.json` and
+`trust/store-trust.json` and increments `version`. It deliberately does **not**
+sign the trust document. The offline root key does that:
+
+```sh
+node scripts/sign-store-trust.mjs \
+  --key /run/secrets/rumahl-store-root-2026-1.pem \
+  --key-id rumahl-store-root-2026-1
+node scripts/verify-store-trust.mjs
+node scripts/validate.mjs
+```
+
+The root-signed `trust/store-trust.json` is served byte-for-byte at
+`https://store.rumahl.com/api/trust` with its signature at
+`/api/trust-signature`. Devices verify the root signature, reject rollbacks
+and expired documents, and merge the publisher keys into their runtime trust
+store. New publisher keys therefore reach devices **without an OS update**,
+typically within the refresh interval (about six hours). A compromised
+storefront cannot add keys because it cannot sign the document.
+
+## 6. Sign a release
+
+Sign the package manifest with the publisher key:
+
+```sh
+rumahl-package sign \
+  --package dist/notes \
+  --manifest manifest.template.json \
+  --keystore ~/keys/com.example-2026-1.json
+```
+
+The signer reads the template, hashes every payload file in `--package`, writes
+the signed `package.json` and `package.sig.json`, and never writes the private
+key into the package. It preserves the complete supported manifest, including
+container `runtime.services[]`, `app.service`, settings `env`/`default`, shell
+`surfaces[]`, `streamPresentation` preferences and `distribution` metadata.
+Verify the exact files before publishing:
+
+```sh
+rumahl-package verify --package dist/notes --trust-store trust.json
+```
+
+`trust.json` may be the device trust store or a local file containing the
+matching public key entry, for example:
 
 ```json
 {
   "formatVersion": 1,
   "keys": [
-    { "keyId": "example-1", "publisherId": "com.example", "publicKey": "…" }
+    {
+      "keyId": "com.example-2026-1",
+      "publisherId": "com.example",
+      "publicKey": "…"
+    }
   ]
 }
 ```
 
-A maintainer reviews the publisher identity before merge. Once merged, the
-submission bot accepts the key ID, and `Validate submissions` verifies the
-signature of every release. This path is for the future verified-publisher
-tier and for community stores; curated apps use the store key.
+For an independent publisher, the release must be signed with the key ID
+registered above. The Store validator and rumahl OS both verify the manifest
+signature and payload digests against the root-signed trust document.
 
-An unregistered key is not an error in the first submission of a new app: the
-bot shows it as **pending** and the listing pull request is where it gets added.
-An update for an already listed app with an unknown key is blocked until the
-key is registered or rotated.
+The existing JavaScript helper scripts remain available for repository
+maintenance and legacy keys, but the standalone `rumahl-package` binary is the
+recommended publisher path.
 
-## Sign a release
+## 7. Rotation and revocation
 
-```sh
-node scripts/sign-release.mjs \
-  --release apps/com.example.notes/releases/1.0.0 \
-  --manifest apps/com.example.notes/manifest.template.json \
-  --key ~/keys/example-1.pem \
-  --key-id example-1
-```
+- Create a new key pair with a **new key ID**; never reuse an ID for a different
+  key.
+- Create and submit a registration request for the new key exactly like a first
+  registration. The old key can stay trusted while older releases remain
+  installable.
+- Sign the next release with the new key ID. Remove the old key from the trust
+  store only after no installable version depends on it.
+- A compromised key goes into `revokedKeys`; a compromised publisher identity
+  goes into `revokedPublishers`. Both lists live in `trust/trust-store.json` and
+  the root-signed `trust/store-trust.json`; bump `version`, sign offline and
+  verify.
+- Revocation blocks install, update, launch and start. Already-running processes
+  can still be stopped and the app can be uninstalled.
+- Back up the publisher keystore and protect it with owner-only permissions. A
+  lost key cannot be recovered; register a new key before the old one is
+  revoked if continuity matters.
 
-Enter the same key ID in the **Signing key ID** field of the submission form.
-
-## The device trust store
-
-Devices do not need a new OS image for a new publisher key. The device ships a
-small **root of trust** and fetches a **root-signed store trust document**:
+## Device trust documents
 
 | Document | Where | Signed by | Contents |
 | --- | --- | --- | --- |
 | `trust/root-keys.json` | Apps repo and OS image | — | Offline root public keys |
 | `trust/store-trust.json` | Apps repo, served at `/api/trust` | Root key | Publisher keys, catalog keys, revocations, version, expiry |
 | `/etc/rumahl/package-trust-store.json` | OS image | — | Built-in fallback keys |
-
-A device verifies the root signature, checks the version and expiry, merges the
-publisher keys with its built-in store and writes a runtime trust store that
-installation uses. New keys therefore reach devices **without an OS update**,
-typically within the refresh interval (about six hours). A compromised
-storefront cannot add keys because it cannot sign the document.
 
 What still needs an OS image:
 
@@ -137,41 +284,15 @@ What needs a **root signature**, not an OS update:
 - a key or publisher revocation,
 - a new catalog signing key.
 
-The maintainer updates `trust/store-trust.json`, bumps `version`, and signs it
-offline:
-
-```sh
-node scripts/sign-store-trust.mjs \
-  --key /run/secrets/rumahl-store-root-2026-1.pem \
-  --key-id rumahl-store-root-2026-1
-node scripts/verify-store-trust.mjs
-```
-
-`trust/trust-store.json` (used by the validator and the storefront) must stay in
-sync; the verifier fails otherwise. The signed document is served byte-for-byte
-at `https://store.rumahl.com/api/trust` with its signature at
-`/api/trust-signature`.
-
-Revocations propagate the same way. A device that never reaches the store keeps
-its last verified trust document; expired or rolled-back documents are rejected.
-
-## Rotation and revocation
-
-- Create a new key pair with a **new key ID**; never reuse an ID for a different
-  key.
-- Sign the next release with the new ID and add it to
-  `trust/trust-store.json` in the same pull request.
-- Keep the old key in the trust store while older releases are installable.
-- Remove the old key only after those releases no longer need to verify.
-- A compromised key goes into `revokedKeys`; that invalidates every package
-  signed with it and needs the same treatment in the device trust store.
-
 ## Checklist
 
-- [ ] Key pair created with `new-signing-key.mjs`, private key backed up with
-      mode `0600` and never committed.
-- [ ] Public key added to `trust/trust-store.json` in the listing pull request.
-- [ ] The key ID in the submission form, `package.sig.json` and the trust store
-      are identical.
-- [ ] The device trust store is updated or the release note says the app is not
-      installable on current images yet.
+- [ ] `rumahl-package` downloaded from the release and `SHA256SUMS` verified.
+- [ ] Private keystore created with mode `0600` and backed up outside the repo.
+- [ ] Registration created with `rumahl-package register` and locally verified.
+- [ ] `publishers/<publisherId>/<keyId>.json` added from the matching GitHub
+      account.
+- [ ] Maintainer verified proof and identity, ran `approve-publisher.mjs --apply`,
+      signed `store-trust.json` offline and ran `verify-store-trust.mjs`.
+- [ ] Release signed with `rumahl-package sign` and verified against the
+      matching trust store.
+- [ ] No private key, keystore or `.pem` committed or posted publicly.
