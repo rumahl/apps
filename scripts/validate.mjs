@@ -4,6 +4,7 @@ import path from "node:path";
 import process from "node:process";
 import {buildCatalog, validatePackageDocuments} from "./lib/catalog.mjs";
 import {readJson, ValidationError} from "./lib/util.mjs";
+import {validatePublisherRegistrations} from "./lib/publisher-registration.mjs";
 
 const root = process.cwd();
 
@@ -31,7 +32,11 @@ try {
   await rejectPrivateKeys(root);
   const {catalog} = await buildCatalog(root, {rawBaseUrl});
   await validatePackageDocuments(root, {rawBaseUrl});
+  const registrations = await validatePublisherRegistrations(root);
   console.log(`Validated ${catalog.apps.length} app(s) and ${catalog.themes.length} theme(s).`);
+  if (registrations.files > 0) {
+    console.log(`Publisher registrations: ${registrations.files} file(s), ${registrations.pending} pending approval.`);
+  }
   console.log(`Catalog: ${catalog.name}`);
 } catch (error) {
   if (error instanceof ValidationError) {

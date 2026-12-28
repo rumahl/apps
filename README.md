@@ -256,31 +256,46 @@ request is the reviewable change; an issue is the request and discussion.
 Never commit a private key or a keystore. The repository stores only public
 keys in `trust/trust-store.json`.
 
-You choose the key ID; it is a short, stable label for one Ed25519 key. Create
-the key and print the trust-store entry:
+The curated official store signs reviewed packages as `com.rumahl`; submitters
+do not need their own key. Independent publishers use the standalone
+`rumahl-package` CLI from the
+[`rumahl-package-v0.1.0` release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0)
+(a single Linux binary for x86_64 or aarch64, with `SHA256SUMS`):
 
 ```sh
-node scripts/new-signing-key.mjs \
-  --key-id example-1 --publisher com.example --out ~/keys/example-1.pem
+rumahl-package keygen \
+  --key-id com.example-2026-1 --publisher com.example \
+  --keystore ~/keys/com.example-2026-1.json
+
+rumahl-package register \
+  --keystore ~/keys/com.example-2026-1.json \
+  --publisher com.example --github alice --github-org example-org \
+  --out ~/keys/publisher-registration.json
+
+rumahl-package verify-registration --file ~/keys/publisher-registration.json
 ```
 
-Add the printed entry to `trust/trust-store.json` in your listing pull
-request, then sign a release directory:
+Open a pull request that adds the signed request as
+`publishers/<publisherId>/<keyId>.json`. A maintainer verifies the proof and
+GitHub identity, runs `node scripts/approve-publisher.mjs --request … --apply`,
+and signs `trust/store-trust.json` offline with the root key. Then sign a
+release directory:
 
 ```sh
-node scripts/sign-release.mjs \
-  --release apps/com.example.notes/releases/1.0.0 \
+rumahl-package sign \
+  --package apps/com.example.notes/releases/1.0.0 \
   --manifest apps/com.example.notes/manifest.template.json \
-  --key publisher.pem \
-  --key-id example-1
+  --keystore ~/keys/com.example-2026-1.json
 ```
 
 The signer writes `package.json` and `package.sig.json` into the release
-directory. The release directory must not contain a private key.
+directory and preserves all supported manifest fields. The release directory
+must not contain a private key.
 
-Read [docs/signing-keys.md](docs/signing-keys.md) for registration, rotation and
-the separate device trust store. A catalog key that is not in the device trust
-store can be reviewed and listed, but a device will reject the install.
+Read [docs/signing-keys.md](docs/signing-keys.md) for the registration,
+approval, rotation, revocation and device trust flows. A catalog key that is
+not in the device trust store can be reviewed and listed, but a device will
+reject the install.
 
 ### Container services
 

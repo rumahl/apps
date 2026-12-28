@@ -181,12 +181,20 @@ first.
 
 ## Publisher trust without an OS update
 
+Independent publishers keep their own Ed25519 key and prove possession with a
+signed registration request created by the downloadable `rumahl-package`
+binary. The request is added as `publishers/<publisherId>/<keyId>.json`; a
+maintainer verifies the proof and GitHub identity, adds the public key to both
+trust files with `scripts/approve-publisher.mjs --apply`, and signs
+`trust/store-trust.json` offline with the root key. The private key never
+leaves the publisher.
+
 `trust/store-trust.json` is signed by the offline root key and lists the
 publisher keys, catalog keys and revocations. Devices verify the root signature,
 reject rollbacks and expired documents, and merge the keys into their runtime
 trust store. A new publisher key therefore becomes installable without a new OS
-image; only a root key change needs one. See `docs/signing-keys.md` and
-`docs/store-trust.md` here and in the OS repository.
+image; only a root key change needs one. See `docs/signing-keys.md` for the
+complete flow, download links, rotation and revocation.
 
 ## Catalog signature
 
