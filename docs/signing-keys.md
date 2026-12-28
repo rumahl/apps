@@ -52,12 +52,13 @@ Download the binary and checksums from the
 
 ```sh
 # Linux x86_64 (use rumahl-package-linux-aarch64 on ARM64)
-curl --fail --location --output rumahl-package \
+curl --fail --location --output rumahl-package-linux-x86_64 \
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
   https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
-chmod +x rumahl-package
+chmod +x rumahl-package-linux-x86_64
+mv rumahl-package-linux-x86_64 rumahl-package
 ./rumahl-package --version
 ```
 
