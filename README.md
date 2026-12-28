@@ -259,7 +259,7 @@ keys in `trust/trust-store.json`.
 The curated official store signs reviewed packages as `com.rumahl`; submitters
 do not need their own key. Independent publishers use the standalone
 `rumahl-package` CLI from the
-[`rumahl-package-v0.1.0` release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0)
+[`rumahl-package-v0.1.0` release](https://github.com/rumahl/rumahl-package/releases/tag/rumahl-package-v0.1.0)
 (a single Linux binary for x86_64 or aarch64, with `SHA256SUMS`):
 
 ```sh

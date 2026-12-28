@@ -3,7 +3,7 @@
 This directory holds signed requests from independent publishers who want their
 own Ed25519 signing key trusted by rumahl OS.
 
-Create the request with the standalone [`rumahl-package`](https://github.com/rumahl/rumahl/releases)
+Create the request with the standalone [`rumahl-package`](https://github.com/rumahl/rumahl-package/releases)
 tool, then add it as:
 
 ```text

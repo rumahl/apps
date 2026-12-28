@@ -48,14 +48,14 @@ The rest of this page is for **verified publishers** and community stores.
 architecture and needs no Rust toolchain, Node.js or source checkout.
 
 Download the binary and checksums from the
-[`rumahl-package-v0.1.0` release](https://github.com/rumahl/rumahl/releases/tag/rumahl-package-v0.1.0):
+[`rumahl-package-v0.1.0` release](https://github.com/rumahl/rumahl-package/releases/tag/rumahl-package-v0.1.0):
 
 ```sh
 # Linux x86_64 (use rumahl-package-linux-aarch64 on ARM64)
 curl --fail --location --output rumahl-package-linux-x86_64 \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/rumahl-package-linux-x86_64
 curl --fail --location --output SHA256SUMS \
-  https://github.com/rumahl/rumahl/releases/download/rumahl-package-v0.1.0/SHA256SUMS
+  https://github.com/rumahl/rumahl-package/releases/download/rumahl-package-v0.1.0/SHA256SUMS
 sha256sum --check SHA256SUMS --ignore-missing
 chmod +x rumahl-package-linux-x86_64
 mv rumahl-package-linux-x86_64 rumahl-package
