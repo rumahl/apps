@@ -172,6 +172,67 @@
   },
   "securityAdvisories": [
     {
+      "id": "CVE-2026-153027",
+      "severity": "high",
+      "summary": "Dashboard /chat?learn= query parameter auto-submits cross-site input into the live embedded PTY (1-click host command and agent-turn execution)",
+      "introduced": "0.18.0",
+      "fixed": "0.23.4",
+      "vulnerableRanges": [
+        ">= 0.18.0, <= 0.23.3"
+      ],
+      "publishedAt": "2026-12-30",
+      "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-hg2m-hp4w-q3cf"
+    },
+    {
+      "id": "CVE-2026-153029",
+      "severity": "medium",
+      "summary": "Declined plugin activation is bypassed by the reserved model-providers name",
+      "introduced": "0.0.0",
+      "fixed": "0.23.4",
+      "vulnerableRanges": [
+        "<= 0.23.3"
+      ],
+      "publishedAt": "2026-12-30",
+      "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-wcx8-m8xm-m9hm"
+    },
+    {
+      "id": "CVE-2026-154436",
+      "severity": "medium",
+      "summary": "A model-provider plugin can load into the Hermes process under plugins.isolation: host, on the plugin's own say-so",
+      "introduced": "0.22.6",
+      "fixed": "1.0.1",
+      "vulnerableRanges": [
+        ">= 0.22.6, <= 1.0.0"
+      ],
+      "publishedAt": "2026-12-30",
+      "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-frvx-mmpx-494p"
+    },
+    {
+      "id": "CVE-2026-154437",
+      "severity": "high",
+      "summary": "Kanban worker imports Python from the task workspace: a repository used as a `dir:` workspace runs its own `hermes_bootstrap.py` at dispatch",
+      "introduced": "0.0.0",
+      "fixed": "1.0.0",
+      "vulnerableRanges": [
+        "<= 0.23.6"
+      ],
+      "publishedAt": "2026-12-30",
+      "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-48fj-w457-wgp8"
+    },
+    {
+      "id": "GHSA-2x44-5wj9-476c",
+      "severity": "high",
+      "summary": "`hermes sessions recover --allow-partial` runs shell commands and SQL embedded in the database being recovered (`sqlite3 .recover` output piped into an unrestricted `sqlite3` shell)",
+      "introduced": "0.21.6",
+      "fixed": "1.1.0",
+      "vulnerableRanges": [
+        ">= 2026.8.13, <= 2026.9.24",
+        ">= 0.21.6, <= 1.0.8"
+      ],
+      "publishedAt": "2026-12-29",
+      "url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-2x44-5wj9-476c"
+    },
+    {
       "id": "CVE-2024-24576",
       "severity": "critical",
       "summary": "Rust is a programming language. The Rust Security Response WG was notified that the Rust standard library prior to version 1.77.2 did not properly escape arguments when invoking batch files (with the `bat` and `cmd` extensions) on Windows using the `Command`. An attacker able to",
