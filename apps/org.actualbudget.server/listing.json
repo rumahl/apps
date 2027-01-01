@@ -6,7 +6,7 @@
   "description": "Assign the money you have to spending and savings categories, then follow the balances through the month. Record transactions manually or import a supported bank export. An Actual sync server can keep your budget available across devices; bank connections are optional and depend on where you live.",
   "publisher": "rumahl",
   "publisherId": "com.rumahl",
-  "release": "26.12.0",
+  "release": "27.1.0",
   "categories": [
     "Productivity"
   ],
@@ -17,7 +17,7 @@
   "featured": false,
   "permissions": [],
   "source": "https://actualbudget.org/",
-  "releaseNotes": "",
+  "releaseNotes": ":link: [View release notes](https://actualbudget.org/blog/release-27.1.0)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>",
   "submittedBy": "rumahl",
   "developer": "Actual Budget contributors",
   "license": "MIT",
@@ -27,7 +27,8 @@
     "26.8.1": "2026-08-07",
     "26.9.0": "2026-09-01",
     "26.10.0": "2026-10-02",
-    "26.11.0": "2026-11-02"
+    "26.11.0": "2026-11-02",
+    "27.1.0": "2027-01-01"
   },
   "searchTags": [
     "Budget",
@@ -41,7 +42,8 @@
     "26.10.0": ":link: [View release notes](https://actualbudget.org/blog/release-26.10.0)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>",
     "26.9.0": ":link: [View release notes](https://actualbudget.org/blog/release-26.9.0)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>",
     "26.8.1": ":link: [View release notes](https://actualbudget.org/blog/release-26.8.1)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>",
-    "26.8.0": ":link: [View release notes](https://actualbudget.org/blog/release-26.8.0)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>"
+    "26.8.0": ":link: [View release notes](https://actualbudget.org/blog/release-26.8.0)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>",
+    "27.1.0": ":link: [View release notes](https://actualbudget.org/blog/release-27.1.0)\r\n\r\n## Desktop releases\r\nPlease note: Microsoft store updates can sometimes lag behind the main release by a couple of days while they verify the new version.\r\n\r\n<p>\r\n  <a href=\"https://apps.microsoft.com/detail/9p2hmlhsdbrm?cid=Github+Releases&mode=direct\"><img src=\"https://get.microsoft.com/images/en-us%20dark.svg\" width=\"200\" /></a>\r\n  <img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"12\" height=\"1\" alt=\"\" />\r\n  <a href=\"https://flathub.org/apps/com.actualbudget.actual\"><img width=\"165\" style=\"margin-left:12px;\" alt=\"Get it on Flathub\" src=\"https://flathub.org/api/badge?locale=en\" /></a>\r\n</p>"
   },
   "releaseUrls": {
     "26.12.0": "https://github.com/actualbudget/actual/releases/tag/v26.12.0",
@@ -49,7 +51,8 @@
     "26.10.0": "https://github.com/actualbudget/actual/releases/tag/v26.10.0",
     "26.9.0": "https://github.com/actualbudget/actual/releases/tag/v26.9.0",
     "26.8.1": "https://github.com/actualbudget/actual/releases/tag/v26.8.1",
-    "26.8.0": "https://github.com/actualbudget/actual/releases/tag/v26.8.0"
+    "26.8.0": "https://github.com/actualbudget/actual/releases/tag/v26.8.0",
+    "27.1.0": "https://github.com/actualbudget/actual/releases/tag/v27.1.0"
   },
   "securityAdvisories": [
     {
@@ -111,6 +114,22 @@
       ],
       "publishedAt": "2026-11-02",
       "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p7p2-pm6f-rg6x"
+    },
+    {
+      "id": "CVE-2026-111497",
+      "severity": "critical",
+      "summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service,",
+      "introduced": "0.0.0",
+      "fixed": "27.1.0",
+      "publishedAt": "2027-01-01",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
     }
-  ]
+  ],
+  "securityReleases": {
+    "27.1.0": {
+      "advisory": "CVE-2026-111497",
+      "severity": "critical",
+      "summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service,"
+    }
+  }
 }

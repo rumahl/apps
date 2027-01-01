@@ -3,14 +3,14 @@
   "publisherId": "com.rumahl",
   "app": {
     "appId": "org.actualbudget.server",
-    "version": "26.12.0",
+    "version": "27.1.0",
     "displayName": "Actual Budget",
     "runtime": {
       "kind": "container",
       "services": [
         {
           "id": "main",
-          "image": "docker.io/actualbudget/actual-server@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316",
+          "image": "docker.io/actualbudget/actual-server@sha256:aba87f6e8ab3461654e1b634806fc46ff45358d39b27e00af8ba9a06c086ae89",
           "environment": [
             {
               "name": "TZ",
@@ -49,6 +49,5 @@
         "reason": "Connect to the services and devices this app manages."
       }
     ]
-  },
-  "files": []
+  }
 }
