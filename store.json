@@ -409,9 +409,9 @@
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-1.png",
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/com.nousresearch.hermes.server/assets/screenshot-2.png"
       ],
-      "detailPath": "catalog/apps/com.nousresearch.hermes.server/0f8dda380def272eb72a561a6674f8ce5833c6444f84e7cb2147402537925e83.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/0f8dda380def272eb72a561a6674f8ce5833c6444f84e7cb2147402537925e83.json",
-      "detailSha256": "0f8dda380def272eb72a561a6674f8ce5833c6444f84e7cb2147402537925e83",
+      "detailPath": "catalog/apps/com.nousresearch.hermes.server/73b2b756e13ae4c227fe08b37ea2f44306fb017c078e093aa22e4db4412265e7.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/com.nousresearch.hermes.server/73b2b756e13ae4c227fe08b37ea2f44306fb017c078e093aa22e4db4412265e7.json",
+      "detailSha256": "73b2b756e13ae4c227fe08b37ea2f44306fb017c078e093aa22e4db4412265e7",
       "detailBytes": 191480
     },
     {
@@ -1131,9 +1131,9 @@
       "screenshots": [
         "https://raw.githubusercontent.com/rumahl/apps/main/apps/org.actualbudget.server/assets/screenshot-1.webp"
       ],
-      "detailPath": "catalog/apps/org.actualbudget.server/f28bafcd75e1f3820c3756470f4fa3848a067966b3e250ef670b4a778188ea3f.json",
-      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/org.actualbudget.server/f28bafcd75e1f3820c3756470f4fa3848a067966b3e250ef670b4a778188ea3f.json",
-      "detailSha256": "f28bafcd75e1f3820c3756470f4fa3848a067966b3e250ef670b4a778188ea3f",
+      "detailPath": "catalog/apps/org.actualbudget.server/6cbb4542875b3a6478d5ea1060e3ba189daef7065b85cc68ae5bce0ea2b30127.json",
+      "detailUrl": "https://raw.githubusercontent.com/rumahl/apps/main/catalog/apps/org.actualbudget.server/6cbb4542875b3a6478d5ea1060e3ba189daef7065b85cc68ae5bce0ea2b30127.json",
+      "detailSha256": "6cbb4542875b3a6478d5ea1060e3ba189daef7065b85cc68ae5bce0ea2b30127",
       "detailBytes": 20847
     },
     {
@@ -2102,7 +2102,7 @@
     ]
   },
   "catalogFormat": 2,
-  "catalogVersion": 250,
-  "expires": "2027-01-31T19:31:10Z",
+  "catalogVersion": 252,
+  "expires": "2027-01-31T19:56:42Z",
   "trustVersion": 3
 }

@@ -56,6 +56,15 @@
   },
   "securityAdvisories": [
     {
+      "id": "CVE-2026-111497",
+      "severity": "critical",
+      "summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service,",
+      "introduced": "0.0.0",
+      "fixed": "27.1.0",
+      "publishedAt": "2027-01-01",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
+    },
+    {
       "id": "GHSA-97j5-6g5r-42v5",
       "severity": "high",
       "summary": "SSRF Guard Bypass via IPv6 Transition Addresses (NAT64/6to4/Teredo)",
@@ -114,15 +123,6 @@
       ],
       "publishedAt": "2026-11-02",
       "url": "https://github.com/actualbudget/actual/security/advisories/GHSA-p7p2-pm6f-rg6x"
-    },
-    {
-      "id": "CVE-2026-111497",
-      "severity": "critical",
-      "summary": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service,",
-      "introduced": "0.0.0",
-      "fixed": "27.1.0",
-      "publishedAt": "2027-01-01",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
     }
   ],
   "securityReleases": {
